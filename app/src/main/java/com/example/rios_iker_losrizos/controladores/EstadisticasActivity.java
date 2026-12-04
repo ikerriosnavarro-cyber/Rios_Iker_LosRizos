@@ -108,9 +108,8 @@ public class EstadisticasActivity extends PanelActivity {
         int mesActual = Integer.parseInt(Utilidades.hoy().substring(5, 7));
         String[] meses = new String[mesActual];
         int[] altas = new int[mesActual];
-        String[] nombresMes = new java.text.DateFormatSymbols(getResources().getConfiguration().getLocales().get(0)).getShortMonths();
         for (int m = 1; m <= mesActual; m++) {
-            meses[m - 1] = nombresMes[m - 1];
+            meses[m - 1] = Utilidades.mesCorto(this, m);
             altas[m - 1] = bd.numero("SELECT COUNT(*) FROM clientes WHERE substr(fecha_alta, 1, 7) = ?", anio + "-" + (m < 10 ? "0" + m : "" + m));
         }
         Utilidades.grafica(this, grafica(p), meses, altas, R.color.azul, "");

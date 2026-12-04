@@ -352,10 +352,15 @@
         <item quantity="many">%1$d présences</item>
         <item quantity="other">%1$d présences</item>
     </plurals>
-    <plurals name="n_canjes_pendientes">
-        <item quantity="one">%1$d échange · %2$d en attente</item>
-        <item quantity="many">%1$d échanges · %2$d en attente</item>
-        <item quantity="other">%1$d échanges · %2$d en attente</item>
+    <plurals name="n_canjes">
+        <item quantity="one">%1$d échange</item>
+        <item quantity="many">%1$d échanges</item>
+        <item quantity="other">%1$d échanges</item>
+    </plurals>
+    <plurals name="n_pendientes">
+        <item quantity="one">%1$d en attente</item>
+        <item quantity="many">%1$d en attente</item>
+        <item quantity="other">%1$d en attente</item>
     </plurals>
     <plurals name="n_clases">
         <item quantity="one">%1$d cours</item>

@@ -344,9 +344,13 @@
         <item quantity="one">%1$d asistentzia</item>
         <item quantity="other">%1$d asistentzia</item>
     </plurals>
-    <plurals name="n_canjes_pendientes">
-        <item quantity="one">%1$d truke · %2$d zain</item>
-        <item quantity="other">%1$d truke · %2$d zain</item>
+    <plurals name="n_canjes">
+        <item quantity="one">%1$d truke</item>
+        <item quantity="other">%1$d truke</item>
+    </plurals>
+    <plurals name="n_pendientes">
+        <item quantity="one">%1$d zain</item>
+        <item quantity="other">%1$d zain</item>
     </plurals>
     <plurals name="n_clases">
         <item quantity="one">%1$d klase</item>

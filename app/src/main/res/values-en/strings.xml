@@ -344,9 +344,13 @@
         <item quantity="one">%1$d attendance</item>
         <item quantity="other">%1$d attendances</item>
     </plurals>
-    <plurals name="n_canjes_pendientes">
-        <item quantity="one">%1$d redemption · %2$d pending</item>
-        <item quantity="other">%1$d redemptions · %2$d pending</item>
+    <plurals name="n_canjes">
+        <item quantity="one">%1$d redemption</item>
+        <item quantity="other">%1$d redemptions</item>
+    </plurals>
+    <plurals name="n_pendientes">
+        <item quantity="one">%1$d pending</item>
+        <item quantity="other">%1$d pending</item>
     </plurals>
     <plurals name="n_clases">
         <item quantity="one">%1$d class</item>
