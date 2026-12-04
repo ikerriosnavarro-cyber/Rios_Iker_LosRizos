@@ -177,7 +177,7 @@ Si estuviera en el código, cualquiera que viera el repositorio la tendría. Por
 
 | En la web | En la app | Por qué |
 |---|---|---|
-| Supabase (PostgreSQL en internet) | SQLite dentro del móvil | La app funciona sin internet y sin servidor |
+| Supabase (PostgreSQL en internet) | SQLite dentro del móvil y, si está puesta `API_URL`, la API de Render con Supabase (apartado 14) | Sin API la app funciona sola; con API todos los móviles ven los mismos datos |
 | Correo para recuperar la contraseña (Gmail, con enlace) | Correo real por SMTP con Gmail y un código de 6 cifras; si no se puede enviar, correo simulado en pantalla | Gmail no deja abrir la app desde un enlace; el código se escribe a mano |
 | Función de servidor `otorgar_puntos` (cada cierto tiempo) | `Consultas.otorgarPuntos()` se ejecuta al entrar, al abrir el inicio del cliente y la pantalla de premios | No hay servidor que lo lance |
 | Tipografías Barlow y JetBrains Mono | `sans-serif-condensed` y `monospace` del sistema | Se parecen mucho y no hace falta incluir archivos de fuentes |
@@ -189,3 +189,29 @@ Si estuviera en el código, cualquiera que viera el repositorio la tendría. Por
 - **Lint** de Android sin errores. Solo quedan 3 avisos que dicen que hay versiones más nuevas
   de Android/Gradle, que no se tocan para no romper el proyecto.
 - Probada en el emulador con los 4 roles, en todas las pantallas y en los 5 idiomas.
+
+## 14. La API y la sincronización
+
+Al final he hecho una API REST para que todos los móviles compartan la base de datos. Está explicada
+entera en [`api.md`](api.md); aquí solo pongo lo que cambia en la app.
+
+- **`ApiClient`** (paquete `bbdd`): hace las peticiones con `HttpURLConnection` y `org.json`, en un hilo aparte.
+  Guarda el token JWT en las `SharedPreferences`. Si no hay conexión devuelve código 0 y la pantalla
+  enseña «No se puede conectar con el servidor».
+- **`Sincronizacion`**: descarga `GET /api/sync` y cambia las tablas de SQLite por las del servidor en una sola
+  transacción. Si algo falla a mitad, no se queda la base de datos a medias.
+- **`Consultas`**: si hay `API_URL` y sesión de la API, los métodos que guardan cosas llaman a la API y luego
+  sincronizan. Los que leen no cambian. Así no he tenido que tocar las pantallas.
+- **`DBHelper.de(context)`**: ahora hay un solo `DBHelper` para toda la app. Antes cada pantalla abría uno y,
+  al sincronizar en otro hilo, salía «database is locked».
+- **`PanelActivity`**: al volver a una pantalla sincroniza en segundo plano y la vuelve a pintar. Si el token
+  ha caducado o lo han borrado, cierra la sesión.
+- **`network_security_config.xml`**: Android no deja usar `http://` sin cifrar. Solo lo permito para `10.0.2.2`
+  (mi PC visto desde el emulador). La API de Render va por HTTPS.
+- **`API_URL`** va en `local.properties` igual que el correo, y llega por `BuildConfig`. Si está vacía, la app
+  funciona como antes, solo con SQLite.
+
+Lo probé en el emulador contra la API de Render: reservé una clase y salió en el servidor, otro usuario
+llenó una clase desde la API y en el móvil salió llena, me apunté a la lista de espera, el otro canceló
+y me llegó la plaza con su notificación, canjeé un premio y con el wifi quitado la app seguía enseñando
+los datos y al reservar avisaba de que no había conexión.
