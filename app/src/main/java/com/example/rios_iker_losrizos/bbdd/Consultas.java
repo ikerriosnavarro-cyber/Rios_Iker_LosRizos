@@ -22,14 +22,23 @@ import java.util.ArrayList;
 import java.util.Random;
 import java.util.UUID;
 
-// Todas las consultas a la base de datos (SELECT, INSERT, UPDATE y DELETE).
-// Es lo que en la web hacía store.tsx contra Supabase.
-// Los métodos que pueden fallar devuelven null si todo va bien o el texto del error.
+/**
+ * Todas las consultas a la base de datos (SELECT, INSERT, UPDATE y DELETE).
+ * Es lo que en la web hacía store.tsx contra Supabase.
+ * Los métodos que pueden fallar devuelven null si todo va bien o el texto del error.
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class Consultas {
 
     private final DBHelper helper;
     private final Context ctx;
 
+    /**
+     * Prepara el acceso a la base de datos.
+     * @param context contexto de la app (para abrir la base de datos y leer los textos)
+     */
     public Consultas(Context context) {
         ctx = context;
         helper = new DBHelper(context);
@@ -38,7 +47,9 @@ public class Consultas {
     private SQLiteDatabase leer() { return helper.getReadableDatabase(); }
     private SQLiteDatabase escribir() { return helper.getWritableDatabase(); }
 
-    // Devuelve el primer número de una consulta (para los COUNT y SUM)
+    /**
+     * Devuelve el primer número de una consulta (para los COUNT y SUM)
+     */
     public int numero(String sql, String... args) {
         Cursor c = leer().rawQuery(sql, args);
         int n = 0;
@@ -47,7 +58,9 @@ public class Consultas {
         return n;
     }
 
-    // Devuelve el primer texto de una consulta (o "" si no hay)
+    /**
+     * Devuelve el primer texto de una consulta (o "" si no hay)
+     */
     public String texto(String sql, String... args) {
         Cursor c = leer().rawQuery(sql, args);
         String t = "";
@@ -68,8 +81,10 @@ public class Consultas {
             + "COALESCE((SELECT role FROM user_roles r WHERE r.user_id = u.id ORDER BY r.id DESC LIMIT 1), u.rol), "
             + "u.nombre, u.apellidos, u.telefono, u.estado FROM usuarios u ";
 
-    // La contraseña guardada está cifrada (ver Cifrado): se busca al usuario por el correo
-    // y luego se comprueba si la contraseña escrita coincide
+    /**
+     * La contraseña guardada está cifrada (ver Cifrado): se busca al usuario por el correo
+     * y luego se comprueba si la contraseña escrita coincide
+     */
     public Usuario login(String email, String password) {
         Usuario u = unUsuario(SELECT_USUARIO + "WHERE lower(u.email) = lower(?) AND u.estado = 'activo'", email.trim());
         if (u == null || !Cifrado.coincide(password, u.password)) return null;
@@ -77,6 +92,11 @@ public class Consultas {
         return u;
     }
 
+    /**
+     * Busca un usuario por su id.
+     * @param id id del usuario
+     * @return el usuario o null si no existe
+     */
     public Usuario buscarUsuario(int id) {
         Usuario u = unUsuario(SELECT_USUARIO + "WHERE u.id = ?", s(id));
         if (u != null) completarPerfil(u);
@@ -104,7 +124,9 @@ public class Consultas {
         return u;
     }
 
-    // Rellena los datos de su tabla de perfil (clientes, monitores o nutricionistas)
+    /**
+     * Rellena los datos de su tabla de perfil (clientes, monitores o nutricionistas)
+     */
     private void completarPerfil(Usuario u) {
         Cursor c;
         if (u.esCliente()) {
@@ -136,22 +158,41 @@ public class Consultas {
         c.close();
     }
 
+    /**
+     * Comprueba si ya hay otro usuario con ese correo.
+     * @param email correo que se quiere guardar
+     * @param menosUsuarioId id del usuario que se está editando (0 si es nuevo)
+     * @return true si el correo ya lo usa otra persona
+     */
     public boolean emailExiste(String email, int menosUsuarioId) {
         return numero("SELECT COUNT(*) FROM usuarios WHERE lower(email) = lower(?) AND id <> ?",
                 email.trim(), s(menosUsuarioId)) > 0;
     }
 
+    /**
+     * Comprueba la contraseña actual de un usuario (para cambiarla).
+     * @param usuarioId id del usuario
+     * @param password contraseña escrita
+     * @return true si coincide con la guardada
+     */
     public boolean passwordCorrecta(int usuarioId, String password) {
         return Cifrado.coincide(password, texto("SELECT password FROM usuarios WHERE id = ?", s(usuarioId)));
     }
 
+    /**
+     * Guarda una contraseña nueva cifrada con {@link com.example.rios_iker_losrizos.utilidades.Cifrado}.
+     * @param usuarioId id del usuario
+     * @param nueva contraseña nueva sin cifrar
+     */
     public void cambiarPassword(int usuarioId, String nueva) {
         ContentValues v = new ContentValues();
         v.put("password", Cifrado.cifrar(nueva));
         escribir().update("usuarios", v, "id = ?", new String[]{s(usuarioId)});
     }
 
-    // Datos comunes del perfil (nombre, apellidos, correo y teléfono)
+    /**
+     * Datos comunes del perfil (nombre, apellidos, correo y teléfono)
+     */
     public String actualizarDatosUsuario(Usuario u) {
         if (emailExiste(u.email, u.id)) return ctx.getString(R.string.err_email_duplicado);
         ContentValues v = new ContentValues();
@@ -163,12 +204,21 @@ public class Consultas {
         return null;
     }
 
+    /**
+     * Pasa un usuario de activo a inactivo o al revés.
+     * @param usuarioId id del usuario
+     */
     public void alternarEstado(int usuarioId) {
         escribir().execSQL("UPDATE usuarios SET estado = CASE estado WHEN 'activo' THEN 'inactivo' ELSE 'activo' END WHERE id = ?",
                 new Object[]{usuarioId});
     }
 
     // ---------- Sesión (tabla sesiones, 30 días como la web) ----------
+    /**
+     * Crea una sesión de 30 días para no tener que volver a entrar.
+     * @param usuarioId id del usuario que ha entrado
+     * @return el token de la sesión
+     */
     public String crearSesion(int usuarioId) {
         String token = UUID.randomUUID().toString().replace("-", "");
         ContentValues v = new ContentValues();
@@ -180,19 +230,27 @@ public class Consultas {
         return token;
     }
 
-    // Devuelve el usuario de la sesión si sigue valiendo (y está activo)
+    /**
+     * Devuelve el usuario de la sesión si sigue valiendo (y está activo)
+     */
     public Usuario usuarioDeSesion(String token) {
         int id = numero("SELECT s.usuario_id FROM sesiones s JOIN usuarios u ON u.id = s.usuario_id "
                 + "WHERE s.token = ? AND s.caduca_en > ? AND u.estado = 'activo'", token, String.valueOf(System.currentTimeMillis()));
         return id == 0 ? null : buscarUsuario(id);
     }
 
+    /**
+     * Borra la sesión guardada.
+     * @param token token de la sesión
+     */
     public void cerrarSesion(String token) {
         escribir().delete("sesiones", "token = ?", new String[]{token});
     }
 
     // ---------- Recuperar contraseña (tabla recuperaciones) ----------
-    // Devuelve el token (lo que en la web iba en el enlace del correo) o null si el correo no existe
+    /**
+     * Devuelve el token (lo que en la web iba en el enlace del correo) o null si el correo no existe
+     */
     public String crearRecuperacion(String email) {
         int id = numero("SELECT id FROM usuarios WHERE lower(email) = lower(?) AND estado = 'activo'", email.trim());
         if (id == 0) return null;
@@ -213,12 +271,16 @@ public class Consultas {
         return token;
     }
 
-    // Nombre del usuario de ese correo (para saludar en el correo de recuperación)
+    /**
+     * Nombre del usuario de ese correo (para saludar en el correo de recuperación)
+     */
     public String nombrePorEmail(String email) {
         return texto("SELECT nombre FROM usuarios WHERE lower(email) = lower(?)", email.trim());
     }
 
-    // "ok", "invalido", "usado" o "caducado"
+    /**
+     * "ok", "invalido", "usado" o "caducado"
+     */
     public String usarRecuperacion(String token, String nueva) {
         Cursor c = leer().rawQuery("SELECT id, usuario_id, usada, caduca_en FROM recuperaciones WHERE token = ?", new String[]{token.trim()});
         if (!c.moveToFirst()) {
@@ -239,7 +301,9 @@ public class Consultas {
     // CLIENTES (administrador)
     // ==================================================================
 
-    // estado: "" = todos, "activo" o "inactivo"
+    /**
+     * estado: "" = todos, "activo" o "inactivo"
+     */
     public ArrayList<Usuario> listaClientes(String busqueda, String estado) {
         ArrayList<Usuario> lista = new ArrayList<>();
         String b = "%" + busqueda.trim().toLowerCase(Locale.ROOT) + "%";
@@ -259,13 +323,20 @@ public class Consultas {
         return lista;
     }
 
+    /**
+     * Busca un cliente por el id de su ficha.
+     * @param clienteId id en la tabla clientes
+     * @return el cliente o null
+     */
     public Usuario buscarCliente(int clienteId) {
         int usuarioId = numero("SELECT usuario_id FROM clientes WHERE id = ?", s(clienteId));
         return usuarioId == 0 ? null : buscarUsuario(usuarioId);
     }
 
-    // Crea (si u.id == 0) o modifica un usuario de tipo cliente o monitor.
-    // La contraseña solo se cambia si viene escrita.
+    /**
+     * Crea (si u.id == 0) o modifica un usuario de tipo cliente o monitor.
+     * La contraseña solo se cambia si viene escrita.
+     */
     public String guardarUsuario(Usuario u) {
         if (emailExiste(u.email, u.id)) return ctx.getString(R.string.err_email_duplicado);
         SQLiteDatabase db = escribir();
@@ -307,12 +378,19 @@ public class Consultas {
         return null;
     }
 
-    // Al borrar el usuario, las claves foráneas (ON DELETE CASCADE) borran su perfil,
-    // reservas, lista de espera, clases (si es monitor), notificaciones...
+    /**
+     * Al borrar el usuario, las claves foráneas (ON DELETE CASCADE) borran su perfil,
+     * reservas, lista de espera, clases (si es monitor), notificaciones...
+     */
     public void borrarUsuario(int usuarioId) {
         escribir().delete("usuarios", "id = ?", new String[]{s(usuarioId)});
     }
 
+    /**
+     * Cuenta las reservas confirmadas de un cliente (se avisa antes de borrarlo).
+     * @param clienteId id del cliente
+     * @return número de reservas activas
+     */
     public int reservasActivasCliente(int clienteId) {
         return numero("SELECT COUNT(*) FROM reservas WHERE cliente_id = ? AND estado <> 'cancelada'", s(clienteId));
     }
@@ -321,6 +399,11 @@ public class Consultas {
     // MONITORES
     // ==================================================================
 
+    /**
+     * Lista de monitores, con búsqueda por nombre o correo.
+     * @param busqueda texto a buscar ("" = todos)
+     * @return los monitores encontrados
+     */
     public ArrayList<Usuario> listaMonitores(String busqueda) {
         ArrayList<Usuario> lista = new ArrayList<>();
         String b = "%" + busqueda.trim().toLowerCase(Locale.ROOT) + "%";
@@ -340,6 +423,13 @@ public class Consultas {
         return lista;
     }
 
+    /**
+     * Guarda los datos propios del monitor.
+     * @param monitorId id en la tabla monitores
+     * @param especialidad actividad en la que está especializado
+     * @param horario tramo de horario
+     * @param descripcion presentación del monitor
+     */
     public void guardarPerfilMonitor(int monitorId, String especialidad, String horario, String descripcion) {
         ContentValues v = new ContentValues();
         v.put("especialidad", especialidad);
@@ -352,6 +442,11 @@ public class Consultas {
     // NUTRICIONISTAS
     // ==================================================================
 
+    /**
+     * Lista de nutricionistas.
+     * @param soloActivos true para sacar solo los activos (lo que ve el cliente)
+     * @return los nutricionistas
+     */
     public ArrayList<Usuario> listaNutricionistas(boolean soloActivos) {
         ArrayList<Usuario> lista = new ArrayList<>();
         Cursor c = leer().rawQuery(SELECT_USUARIO.replace("FROM usuarios u", ", n.id, n.numero_colegiado, n.especialidad, n.presentacion "
@@ -369,17 +464,30 @@ public class Consultas {
         return lista;
     }
 
+    /**
+     * Busca un nutricionista por el id de su ficha.
+     * @param nutriId id en la tabla nutricionistas
+     * @return el nutricionista o null
+     */
     public Usuario buscarNutricionista(int nutriId) {
         int usuarioId = numero("SELECT usuario_id FROM nutricionistas WHERE id = ?", s(nutriId));
         return usuarioId == 0 ? null : buscarUsuario(usuarioId);
     }
 
+    /**
+     * Comprueba si el número de colegiado ya está en uso.
+     * @param colegiado número de colegiado
+     * @param menosNutriId id del nutricionista que se edita (0 si es nuevo)
+     * @return true si ya lo tiene otro
+     */
     public boolean colegiadoExiste(String colegiado, int menosNutriId) {
         return numero("SELECT COUNT(*) FROM nutricionistas WHERE lower(numero_colegiado) = lower(?) AND id <> ?",
                 colegiado.trim(), s(menosNutriId)) > 0;
     }
 
-    // Registro público de nutricionistas (función registrar_nutricionista de la web)
+    /**
+     * Registro público de nutricionistas (función registrar_nutricionista de la web)
+     */
     public String registrarNutricionista(Usuario u) {
         if (emailExiste(u.email, 0)) return ctx.getString(R.string.err_email_duplicado);
         if (colegiadoExiste(u.colegiado, 0)) return ctx.getString(R.string.err_colegiado_duplicado);
@@ -410,6 +518,14 @@ public class Consultas {
         return null;
     }
 
+    /**
+     * Guarda los datos propios del nutricionista.
+     * @param nutriId id en la tabla nutricionistas
+     * @param colegiado número de colegiado
+     * @param especialidad especialidad
+     * @param presentacion texto de presentación
+     * @return null si va bien o el texto del error
+     */
     public String guardarPerfilNutri(int nutriId, String colegiado, String especialidad, String presentacion) {
         if (colegiadoExiste(colegiado, nutriId)) return ctx.getString(R.string.err_colegiado_duplicado);
         ContentValues v = new ContentValues();
@@ -420,6 +536,11 @@ public class Consultas {
         return null;
     }
 
+    /**
+     * Cuenta los clientes con vínculo activo de un nutricionista.
+     * @param nutriId id del nutricionista
+     * @return número de clientes
+     */
     public int clientesActivosNutri(int nutriId) {
         return numero("SELECT COUNT(*) FROM vinculos_nutricion WHERE nutricionista_id = ? AND estado = 'activo'", s(nutriId));
     }
@@ -428,6 +549,10 @@ public class Consultas {
     // ACTIVIDADES
     // ==================================================================
 
+    /**
+     * Catálogo de actividades.
+     * @return todas las actividades
+     */
     public ArrayList<Actividad> listaActividades() {
         ArrayList<Actividad> lista = new ArrayList<>();
         Cursor c = leer().rawQuery("SELECT * FROM actividades ORDER BY id", null);
@@ -436,6 +561,11 @@ public class Consultas {
         return lista;
     }
 
+    /**
+     * Busca una actividad.
+     * @param id id de la actividad
+     * @return la actividad o null
+     */
     public Actividad buscarActividad(int id) {
         Cursor c = leer().rawQuery("SELECT * FROM actividades WHERE id = ?", new String[]{s(id)});
         Actividad a = c.moveToFirst() ? leerActividad(c) : null;
@@ -456,6 +586,10 @@ public class Consultas {
         return a;
     }
 
+    /**
+     * Crea (si el id es 0) o modifica una actividad.
+     * @param a actividad con los datos del formulario
+     */
     public void guardarActividad(Actividad a) {
         ContentValues v = new ContentValues();
         v.put("nombre", a.nombre.trim());
@@ -479,7 +613,9 @@ public class Consultas {
         }
     }
 
-    // Borra también sus clases y reservas (ON DELETE CASCADE)
+    /**
+     * Borra también sus clases y reservas (ON DELETE CASCADE)
+     */
     public void borrarActividad(int id) {
         escribir().delete("actividades", "id = ?", new String[]{s(id)});
     }
@@ -488,6 +624,10 @@ public class Consultas {
     // SALAS
     // ==================================================================
 
+    /**
+     * Lista de salas del centro.
+     * @return todas las salas
+     */
     public ArrayList<Sala> listaSalas() {
         ArrayList<Sala> lista = new ArrayList<>();
         Cursor c = leer().rawQuery("SELECT * FROM salas ORDER BY id", null);
@@ -496,6 +636,11 @@ public class Consultas {
         return lista;
     }
 
+    /**
+     * Busca una sala.
+     * @param id id de la sala
+     * @return la sala o null
+     */
     public Sala buscarSala(int id) {
         Cursor c = leer().rawQuery("SELECT * FROM salas WHERE id = ?", new String[]{s(id)});
         Sala sala = c.moveToFirst() ? leerSala(c) : null;
@@ -514,6 +659,10 @@ public class Consultas {
         return sala;
     }
 
+    /**
+     * Crea (si el id es 0) o modifica una sala.
+     * @param sala sala con los datos del formulario
+     */
     public void guardarSala(Sala sala) {
         ContentValues v = new ContentValues();
         v.put("nombre", sala.nombre.trim());
@@ -525,10 +674,19 @@ public class Consultas {
         else escribir().update("salas", v, "id = ?", new String[]{s(sala.id)});
     }
 
+    /**
+     * Borra una sala; por ON DELETE CASCADE se borran también sus clases.
+     * @param id id de la sala
+     */
     public void borrarSala(int id) {
         escribir().delete("salas", "id = ?", new String[]{s(id)});
     }
 
+    /**
+     * Cuenta las clases que se dan en una sala.
+     * @param salaId id de la sala
+     * @return número de clases
+     */
     public int clasesDeSala(int salaId) {
         return numero("SELECT COUNT(*) FROM clases WHERE sala_id = ?", s(salaId));
     }
@@ -545,7 +703,9 @@ public class Consultas {
             + "JOIN monitores m ON m.id = c.monitor_id JOIN usuarios u ON u.id = m.usuario_id "
             + "JOIN salas s ON s.id = c.sala_id ";
 
-    // dia, actividadId y monitorId a 0 = sin filtro
+    /**
+     * dia, actividadId y monitorId a 0 = sin filtro
+     */
     public ArrayList<Clase> listaClases(int dia, int actividadId, int monitorId, String busqueda) {
         ArrayList<Clase> lista = new ArrayList<>();
         Cursor c = leer().rawQuery(SELECT_CLASE
@@ -558,6 +718,11 @@ public class Consultas {
         return lista;
     }
 
+    /**
+     * Busca una clase del horario con sus plazas ocupadas.
+     * @param id id de la clase
+     * @return la clase o null
+     */
     public Clase buscarClase(int id) {
         Cursor c = leer().rawQuery(SELECT_CLASE + "WHERE c.id = ?", new String[]{s(id)});
         Clase clase = c.moveToFirst() ? leerClase(c) : null;
@@ -587,8 +752,10 @@ public class Consultas {
         return k;
     }
 
-    // Guarda un horario. No deja poner al mismo monitor ni la misma sala en dos clases que se pisen
-    // (la web solo miraba la hora de inicio; aquí se mira todo el rato que dura la clase).
+    /**
+     * Guarda un horario. No deja poner al mismo monitor ni la misma sala en dos clases que se pisen
+     * (la web solo miraba la hora de inicio; aquí se mira todo el rato que dura la clase).
+     */
     public String guardarClase(Clase k) {
         Actividad act = buscarActividad(k.actividadId);
         if (act == null) return ctx.getString(R.string.err_actividad_no_valida);
@@ -615,12 +782,18 @@ public class Consultas {
         return null;
     }
 
+    /**
+     * Borra una clase del horario (y sus reservas por CASCADE).
+     * @param id id de la clase
+     */
     public void borrarClase(int id) {
         escribir().delete("clases", "id = ?", new String[]{s(id)});
     }
 
-    // Las fechas de las clases son siempre las de la semana actual (como en la web).
-    // Cuando empieza una semana nueva, las reservas de la anterior pasan al historial.
+    /**
+     * Las fechas de las clases son siempre las de la semana actual (como en la web).
+     * Cuando empieza una semana nueva, las reservas de la anterior pasan al historial.
+     */
     public void actualizarSemana() {
         String lunes = Utilidades.fechaDeDia(1);
         if (lunes.equals(texto("SELECT valor FROM configuracion WHERE clave = 'semana'"))) return;
@@ -672,6 +845,11 @@ public class Consultas {
         return r;
     }
 
+    /**
+     * Reservas de un cliente (próximas e historial).
+     * @param clienteId id del cliente
+     * @return sus reservas
+     */
     public ArrayList<Reserva> reservasDeCliente(int clienteId) {
         ArrayList<Reserva> lista = new ArrayList<>();
         Cursor c = leer().rawQuery(SELECT_RESERVA + "WHERE r.cliente_id = ? ORDER BY c.dia_semana, c.hora_inicio", new String[]{s(clienteId)});
@@ -680,7 +858,9 @@ public class Consultas {
         return lista;
     }
 
-    // Alumnos apuntados a una clase (para el monitor)
+    /**
+     * Alumnos apuntados a una clase (para el monitor)
+     */
     public ArrayList<Reserva> reservasDeClase(int claseId) {
         ArrayList<Reserva> lista = new ArrayList<>();
         Cursor c = leer().rawQuery(SELECT_RESERVA + "WHERE r.clase_id = ? AND r.estado <> 'cancelada' ORDER BY uc.nombre", new String[]{s(claseId)});
@@ -689,7 +869,9 @@ public class Consultas {
         return lista;
     }
 
-    // Filtros del administrador (0 o "" = sin filtro)
+    /**
+     * Filtros del administrador (0 o "" = sin filtro)
+     */
     public ArrayList<Reserva> listaReservas(String busqueda, int actividadId, int monitorId, String estado, String fecha) {
         ArrayList<Reserva> lista = new ArrayList<>();
         Cursor c = leer().rawQuery(SELECT_RESERVA
@@ -703,6 +885,11 @@ public class Consultas {
         return lista;
     }
 
+    /**
+     * Últimas reservas hechas en el centro (inicio del administrador).
+     * @param cuantas número máximo
+     * @return las reservas más recientes
+     */
     public ArrayList<Reserva> ultimasReservas(int cuantas) {
         ArrayList<Reserva> lista = new ArrayList<>();
         Cursor c = leer().rawQuery(SELECT_RESERVA + "WHERE r.estado <> 'cancelada' ORDER BY r.id DESC LIMIT " + cuantas, null);
@@ -711,11 +898,23 @@ public class Consultas {
         return lista;
     }
 
+    /**
+     * Comprueba si el cliente ya tiene reserva confirmada en una clase.
+     * @param clienteId id del cliente
+     * @param claseId id de la clase
+     * @return true si ya la tiene
+     */
     public boolean tieneReserva(int clienteId, int claseId) {
         return numero("SELECT COUNT(*) FROM reservas WHERE cliente_id = ? AND clase_id = ? AND estado <> 'cancelada'",
                 s(clienteId), s(claseId)) > 0;
     }
 
+    /**
+     * Comprueba si el cliente está en la lista de espera de una clase.
+     * @param clienteId id del cliente
+     * @param claseId id de la clase
+     * @return true si está en la cola
+     */
     public boolean estaEnEspera(int clienteId, int claseId) {
         return numero("SELECT COUNT(*) FROM espera WHERE cliente_id = ? AND clase_id = ?", s(clienteId), s(claseId)) > 0;
     }
@@ -724,7 +923,9 @@ public class Consultas {
         return numero("SELECT usuario_id FROM clientes WHERE id = ?", s(clienteId));
     }
 
-    // Reservar una plaza. Devuelve null si va bien o el error.
+    /**
+     * Reservar una plaza. Devuelve null si va bien o el error.
+     */
     public String reservar(int clienteId, int claseId) {
         Clase k = buscarClase(claseId);
         if (k == null) return ctx.getString(R.string.err_clase_no_existe);
@@ -748,8 +949,10 @@ public class Consultas {
         return null;
     }
 
-    // Cancela y, si hay alguien en la lista de espera, el primero ocupa la plaza.
-    // Devuelve el mensaje que se enseña.
+    /**
+     * Cancela y, si hay alguien en la lista de espera, el primero ocupa la plaza.
+     * Devuelve el mensaje que se enseña.
+     */
     public String cancelarReserva(int reservaId) {
         Cursor c = leer().rawQuery("SELECT cliente_id, clase_id FROM reservas WHERE id = ?", new String[]{s(reservaId)});
         if (!c.moveToFirst()) {
@@ -793,10 +996,21 @@ public class Consultas {
         return mensaje;
     }
 
+    /**
+     * Cambia el estado de una reserva (confirmada, asistio, no_asistio).
+     * @param reservaId id de la reserva
+     * @param estado estado nuevo
+     */
     public void cambiarEstadoReserva(int reservaId, String estado) {
         escribir().execSQL("UPDATE reservas SET estado = ? WHERE id = ?", new Object[]{estado, reservaId});
     }
 
+    /**
+     * Apunta al cliente en la lista de espera de una clase llena.
+     * @param clienteId id del cliente
+     * @param claseId id de la clase
+     * @return null si va bien o el texto del error
+     */
     public String apuntarEspera(int clienteId, int claseId) {
         if (estaEnEspera(clienteId, claseId)) return ctx.getString(R.string.err_ya_en_espera);
         if (tieneReserva(clienteId, claseId)) return ctx.getString(R.string.err_ya_reservada);
@@ -808,6 +1022,12 @@ public class Consultas {
         return null;
     }
 
+    /**
+     * Posición del cliente en la cola (1 = el primero).
+     * @param clienteId id del cliente
+     * @param claseId id de la clase
+     * @return su posición
+     */
     public int posicionEspera(int clienteId, int claseId) {
         return numero("SELECT COUNT(*) FROM espera WHERE clase_id = ? AND (creada_en < (SELECT creada_en FROM espera WHERE cliente_id = ? AND clase_id = ?) "
                         + "OR (creada_en = (SELECT creada_en FROM espera WHERE cliente_id = ? AND clase_id = ?) "
@@ -815,11 +1035,18 @@ public class Consultas {
                 s(claseId), s(clienteId), s(claseId), s(clienteId), s(claseId), s(clienteId), s(claseId));
     }
 
+    /**
+     * Número de personas en la lista de espera de una clase.
+     * @param claseId id de la clase
+     * @return tamaño de la cola
+     */
     public int totalEspera(int claseId) {
         return numero("SELECT COUNT(*) FROM espera WHERE clase_id = ?", s(claseId));
     }
 
-    // Clases en las que el cliente está en lista de espera
+    /**
+     * Clases en las que el cliente está en lista de espera
+     */
     public ArrayList<Clase> clasesEnEspera(int clienteId) {
         ArrayList<Clase> lista = new ArrayList<>();
         Cursor c = leer().rawQuery(SELECT_CLASE + "WHERE c.id IN (SELECT clase_id FROM espera WHERE cliente_id = ?) "
@@ -829,6 +1056,11 @@ public class Consultas {
         return lista;
     }
 
+    /**
+     * Saca al cliente de la lista de espera.
+     * @param clienteId id del cliente
+     * @param claseId id de la clase
+     */
     public void salirEspera(int clienteId, int claseId) {
         escribir().delete("espera", "cliente_id = ? AND clase_id = ?", new String[]{s(clienteId), s(claseId)});
     }
@@ -837,6 +1069,13 @@ public class Consultas {
     // NOTIFICACIONES
     // ==================================================================
 
+    /**
+     * Crea una notificación para la campana de un usuario.
+     * @param usuarioId id del usuario
+     * @param titulo título
+     * @param mensaje texto
+     * @param tipo exito, info, aviso o error
+     */
     public void notificar(int usuarioId, String titulo, String mensaje, String tipo) {
         if (usuarioId == 0) return;
         ContentValues v = new ContentValues();
@@ -849,7 +1088,9 @@ public class Consultas {
         escribir().insert("notificaciones", null, v);
     }
 
-    // Cada elemento: {titulo, mensaje, tipo, leida (0/1), creada_en}
+    /**
+     * Cada elemento: {titulo, mensaje, tipo, leida (0/1), creada_en}
+     */
     public ArrayList<String[]> notificaciones(int usuarioId, int limite) {
         ArrayList<String[]> lista = new ArrayList<>();
         Cursor c = leer().rawQuery("SELECT titulo, mensaje, tipo, leida, creada_en FROM notificaciones WHERE usuario_id = ? "
@@ -861,10 +1102,19 @@ public class Consultas {
         return lista;
     }
 
+    /**
+     * Cuenta las notificaciones sin leer (número de la campana).
+     * @param usuarioId id del usuario
+     * @return notificaciones sin leer
+     */
     public int noLeidas(int usuarioId) {
         return numero("SELECT COUNT(*) FROM notificaciones WHERE usuario_id = ? AND leida = 0", s(usuarioId));
     }
 
+    /**
+     * Marca todas las notificaciones del usuario como leídas.
+     * @param usuarioId id del usuario
+     */
     public void marcarLeidas(int usuarioId) {
         escribir().execSQL("UPDATE notificaciones SET leida = 1 WHERE usuario_id = ?", new Object[]{usuarioId});
     }
@@ -873,8 +1123,10 @@ public class Consultas {
     // PUNTOS Y PREMIOS
     // ==================================================================
 
-    // 100 puntos por cada hora de clase reservada y ya terminada (función otorgar_puntos de la web).
-    // Como reserva_id es UNIQUE en movimientos_puntos, una reserva nunca da puntos dos veces.
+    /**
+     * 100 puntos por cada hora de clase reservada y ya terminada (función otorgar_puntos de la web).
+     * Como reserva_id es UNIQUE en movimientos_puntos, una reserva nunca da puntos dos veces.
+     */
     public void otorgarPuntos() {
         String ahora = Utilidades.hoy() + " " + Utilidades.horaActual();
         Cursor c = leer().rawQuery("SELECT r.id, r.cliente_id, a.duracion, a.nombre, c.fecha FROM reservas r "
@@ -893,11 +1145,18 @@ public class Consultas {
         c.close();
     }
 
+    /**
+     * Saldo de puntos del cliente (suma de sus movimientos).
+     * @param clienteId id del cliente
+     * @return puntos disponibles
+     */
     public int saldo(int clienteId) {
         return numero("SELECT COALESCE(SUM(puntos), 0) FROM movimientos_puntos WHERE cliente_id = ?", s(clienteId));
     }
 
-    // Cada elemento: {motivo, fecha, puntos, es canje (1/0)}
+    /**
+     * Cada elemento: {motivo, fecha, puntos, es canje (1/0)}
+     */
     public ArrayList<String[]> movimientos(int clienteId) {
         ArrayList<String[]> lista = new ArrayList<>();
         Cursor c = leer().rawQuery("SELECT motivo, fecha, puntos, canje_id IS NOT NULL FROM movimientos_puntos "
@@ -907,6 +1166,11 @@ public class Consultas {
         return lista;
     }
 
+    /**
+     * Catálogo de premios.
+     * @param soloActivas true para sacar solo los que se pueden canjear
+     * @return los premios ordenados por puntos
+     */
     public ArrayList<Recompensa> listaRecompensas(boolean soloActivas) {
         ArrayList<Recompensa> lista = new ArrayList<>();
         Cursor c = leer().rawQuery("SELECT id, nombre, descripcion, puntos, activa FROM recompensas "
@@ -924,6 +1188,10 @@ public class Consultas {
         return lista;
     }
 
+    /**
+     * Crea (si el id es 0) o modifica un premio.
+     * @param r premio con los datos del formulario
+     */
     public void guardarRecompensa(Recompensa r) {
         ContentValues v = new ContentValues();
         v.put("nombre", r.nombre.trim());
@@ -938,8 +1206,10 @@ public class Consultas {
         }
     }
 
-    // Canjea un premio: comprueba el saldo, crea el canje con un código LR-XXXX y descuenta los puntos.
-    // Devuelve el código, o null si no hay puntos suficientes.
+    /**
+     * Canjea un premio: comprueba el saldo, crea el canje con un código LR-XXXX y descuenta los puntos.
+     * Devuelve el código, o null si no hay puntos suficientes.
+     */
     public String canjear(int clienteId, Recompensa r) {
         if (saldo(clienteId) < r.puntos) return null;
         String letras = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -976,7 +1246,9 @@ public class Consultas {
         return codigo;
     }
 
-    // Cada elemento: {id, codigo, premio, cliente, fecha, estado}. clienteId 0 = todos (admin)
+    /**
+     * Cada elemento: {id, codigo, premio, cliente, fecha, estado}. clienteId 0 = todos (admin)
+     */
     public ArrayList<String[]> canjes(int clienteId, String busquedaCodigo) {
         ArrayList<String[]> lista = new ArrayList<>();
         Cursor c = leer().rawQuery("SELECT k.id, k.codigo, r.nombre, u.nombre || ' ' || u.apellidos, k.creado_en, k.estado "
@@ -991,6 +1263,10 @@ public class Consultas {
         return lista;
     }
 
+    /**
+     * Marca un canje como entregado.
+     * @param canjeId id del canje
+     */
     public void marcarEntregado(int canjeId) {
         escribir().execSQL("UPDATE canjes SET estado = 'entregado' WHERE id = ?", new Object[]{canjeId});
     }
@@ -999,7 +1275,9 @@ public class Consultas {
     // NUTRICIÓN
     // ==================================================================
 
-    // Vínculo vivo del cliente: {vinculoId, nutricionistaId, estado} o null
+    /**
+     * Vínculo vivo del cliente: {vinculoId, nutricionistaId, estado} o null
+     */
     public int[] vinculoDeCliente(int clienteId) {
         Cursor c = leer().rawQuery("SELECT id, nutricionista_id, estado = 'activo' FROM vinculos_nutricion "
                 + "WHERE cliente_id = ? AND estado <> 'finalizado' ORDER BY id DESC LIMIT 1", new String[]{s(clienteId)});
@@ -1008,8 +1286,10 @@ public class Consultas {
         return v;
     }
 
-    // Solicitud del cliente (activar = false) o asignación directa (activar = true).
-    // Termina el vínculo anterior para respetar "un nutricionista a la vez".
+    /**
+     * Solicitud del cliente (activar = false) o asignación directa (activar = true).
+     * Termina el vínculo anterior para respetar "un nutricionista a la vez".
+     */
     public void vincularNutricionista(int clienteId, int nutriId, boolean activar) {
         SQLiteDatabase db = escribir();
         db.beginTransaction();
@@ -1034,11 +1314,17 @@ public class Consultas {
         }
     }
 
+    /**
+     * El nutricionista acepta la solicitud de un cliente.
+     * @param vinculoId id del vínculo
+     */
     public void aceptarVinculo(int vinculoId) {
         escribir().execSQL("UPDATE vinculos_nutricion SET estado = 'activo' WHERE id = ?", new Object[]{vinculoId});
     }
 
-    // Clientes vinculados a un nutricionista: {vinculoId, clienteId, estado}
+    /**
+     * Clientes vinculados a un nutricionista: {vinculoId, clienteId, estado}
+     */
     public ArrayList<String[]> vinculosDeNutri(int nutriId, boolean soloActivos) {
         ArrayList<String[]> lista = new ArrayList<>();
         Cursor c = leer().rawQuery("SELECT v.id, v.cliente_id, v.estado FROM vinculos_nutricion v "
@@ -1050,6 +1336,12 @@ public class Consultas {
         return lista;
     }
 
+    /**
+     * Dietas creadas por un nutricionista.
+     * @param nutriId id del nutricionista
+     * @param soloActivas true para quitar las archivadas
+     * @return sus dietas
+     */
     public ArrayList<Dieta> dietasDeNutri(int nutriId, boolean soloActivas) {
         ArrayList<Dieta> lista = new ArrayList<>();
         Cursor c = leer().rawQuery("SELECT id, nutricionista_id, nombre, objetivo, observaciones, estado FROM dietas "
@@ -1071,6 +1363,11 @@ public class Consultas {
         return d;
     }
 
+    /**
+     * Busca una dieta.
+     * @param id id de la dieta
+     * @return la dieta o null
+     */
     public Dieta buscarDieta(int id) {
         Cursor c = leer().rawQuery("SELECT id, nutricionista_id, nombre, objetivo, observaciones, estado FROM dietas WHERE id = ?",
                 new String[]{s(id)});
@@ -1079,6 +1376,10 @@ public class Consultas {
         return d;
     }
 
+    /**
+     * Crea (si el id es 0) o modifica una dieta.
+     * @param d dieta con los datos del formulario
+     */
     public void guardarDieta(Dieta d) {
         ContentValues v = new ContentValues();
         v.put("nutricionista_id", d.nutricionistaId);
@@ -1094,6 +1395,11 @@ public class Consultas {
         }
     }
 
+    /**
+     * Comidas de una dieta ordenadas por día y momento.
+     * @param dietaId id de la dieta
+     * @return sus comidas
+     */
     public ArrayList<Comida> comidasDeDieta(int dietaId) {
         ArrayList<Comida> lista = new ArrayList<>();
         Cursor c = leer().rawQuery("SELECT id, dieta_id, dia_semana, momento, alimentos, cantidades, indicaciones FROM dieta_comidas "
@@ -1114,6 +1420,10 @@ public class Consultas {
         return lista;
     }
 
+    /**
+     * Crea (si el id es 0) o modifica una comida de una dieta.
+     * @param k comida con los datos del formulario
+     */
     public void guardarComida(Comida k) {
         ContentValues v = new ContentValues();
         v.put("dieta_id", k.dietaId);
@@ -1126,11 +1436,17 @@ public class Consultas {
         else escribir().update("dieta_comidas", v, "id = ?", new String[]{s(k.id)});
     }
 
+    /**
+     * Borra una comida de una dieta.
+     * @param id id de la comida
+     */
     public void borrarComida(int id) {
         escribir().delete("dieta_comidas", "id = ?", new String[]{s(id)});
     }
 
-    // Asigna una dieta: la anterior pasa a "finalizada" (solo puede haber una vigente)
+    /**
+     * Asigna una dieta: la anterior pasa a "finalizada" (solo puede haber una vigente)
+     */
     public void asignarDieta(int clienteId, int nutriId, int dietaId) {
         SQLiteDatabase db = escribir();
         db.beginTransaction();
@@ -1152,7 +1468,9 @@ public class Consultas {
         notificar(usuarioDeCliente(clienteId), "Nueva dieta", "Tu nutricionista te ha asignado un plan nuevo.", "info");
     }
 
-    // Dieta vigente del cliente (con el id de la asignación) o null
+    /**
+     * Dieta vigente del cliente (con el id de la asignación) o null
+     */
     public Dieta dietaVigente(int clienteId) {
         Cursor c = leer().rawQuery("SELECT d.id, d.nutricionista_id, d.nombre, d.objetivo, d.observaciones, d.estado, a.id, a.fecha_inicio "
                 + "FROM asignaciones_dieta a JOIN dietas d ON d.id = a.dieta_id WHERE a.cliente_id = ? AND a.estado = 'vigente'",
@@ -1167,11 +1485,25 @@ public class Consultas {
         return d;
     }
 
+    /**
+     * Comprueba si el cliente ha marcado una comida como hecha ese día.
+     * @param asignacionId id de la asignación de dieta
+     * @param comidaId id de la comida
+     * @param fecha día (yyyy-MM-dd)
+     * @return true si está marcada
+     */
     public boolean comidaCumplida(int asignacionId, int comidaId, String fecha) {
         return numero("SELECT COUNT(*) FROM cumplimiento_dieta WHERE asignacion_id = ? AND comida_id = ? AND fecha = ? AND cumplida = 1",
                 s(asignacionId), s(comidaId), fecha) > 0;
     }
 
+    /**
+     * Marca o desmarca una comida de la dieta como hecha.
+     * @param asignacionId id de la asignación de dieta
+     * @param comidaId id de la comida
+     * @param fecha día (yyyy-MM-dd)
+     * @param cumplida true para marcarla, false para quitarla
+     */
     public void marcarCumplimiento(int asignacionId, int comidaId, String fecha, boolean cumplida) {
         // Si ya existe la fila se actualiza; si no, se inserta (UNIQUE asignacion + comida + fecha)
         ContentValues v = new ContentValues();
@@ -1187,7 +1519,9 @@ public class Consultas {
         }
     }
 
-    // Comidas del plan para un día de la semana y cuántas se han cumplido una fecha concreta
+    /**
+     * Comidas del plan para un día de la semana y cuántas se han cumplido una fecha concreta
+     */
     public int[] cumplimientoDia(int asignacionId, int dietaId, String fecha) {
         int previstas = numero("SELECT COUNT(*) FROM dieta_comidas WHERE dieta_id = ? AND dia_semana = ?",
                 s(dietaId), s(Utilidades.diaSemanaDe(fecha)));
@@ -1197,14 +1531,18 @@ public class Consultas {
         return new int[]{previstas, hechas};
     }
 
-    // Porcentaje que ve el cliente (comidas cumplidas / comidas del plan)
+    /**
+     * Porcentaje que ve el cliente (comidas cumplidas / comidas del plan)
+     */
     public int porcentajePlan(Dieta d) {
         int total = numero("SELECT COUNT(*) FROM dieta_comidas WHERE dieta_id = ?", s(d.id));
         int hechas = numero("SELECT COUNT(*) FROM cumplimiento_dieta WHERE asignacion_id = ? AND cumplida = 1", s(d.asignacionId));
         return total == 0 ? 0 : Math.min(100, Math.round(hechas * 100f / total));
     }
 
-    // Diario: {id, fecha, momento, alimentos, cantidades, comentario}
+    /**
+     * Diario: {id, fecha, momento, alimentos, cantidades, comentario}
+     */
     public ArrayList<String[]> diario(int clienteId, int limite) {
         ArrayList<String[]> lista = new ArrayList<>();
         Cursor c = leer().rawQuery("SELECT id, fecha, momento, alimentos, cantidades, comentario FROM diario_comidas "
@@ -1216,6 +1554,15 @@ public class Consultas {
         return lista;
     }
 
+    /**
+     * Apunta una comida en el diario del cliente.
+     * @param clienteId id del cliente
+     * @param fecha día (yyyy-MM-dd)
+     * @param momento desayuno, almuerzo, comida, merienda o cena
+     * @param alimentos qué ha comido
+     * @param cantidades cuánto
+     * @param comentario comentario opcional
+     */
     public void guardarDiario(int clienteId, String fecha, String momento, String alimentos, String cantidades, String comentario) {
         ContentValues v = new ContentValues();
         v.put("cliente_id", clienteId);
@@ -1228,15 +1575,26 @@ public class Consultas {
         escribir().insert("diario_comidas", null, v);
     }
 
+    /**
+     * Borra una anotación del diario.
+     * @param id id de la anotación
+     */
     public void borrarDiario(int id) {
         escribir().delete("diario_comidas", "id = ?", new String[]{s(id)});
     }
 
+    /**
+     * Fecha de la última anotación del diario de un cliente.
+     * @param clienteId id del cliente
+     * @return la fecha o "" si nunca ha anotado
+     */
     public String ultimoDiario(int clienteId) {
         return texto("SELECT MAX(fecha) FROM diario_comidas WHERE cliente_id = ?", s(clienteId));
     }
 
-    // Comentarios: {fecha, comentario}
+    /**
+     * Comentarios: {fecha, comentario}
+     */
     public ArrayList<String[]> seguimientos(int clienteId, int nutriId) {
         ArrayList<String[]> lista = new ArrayList<>();
         Cursor c = leer().rawQuery("SELECT creado_en, comentario FROM seguimientos_nutricion WHERE cliente_id = ? "
@@ -1246,6 +1604,12 @@ public class Consultas {
         return lista;
     }
 
+    /**
+     * Guarda un comentario del nutricionista sobre un cliente.
+     * @param clienteId id del cliente
+     * @param nutriId id del nutricionista
+     * @param comentario texto del seguimiento
+     */
     public void guardarSeguimiento(int clienteId, int nutriId, String comentario) {
         ContentValues v = new ContentValues();
         v.put("cliente_id", clienteId);
@@ -1260,10 +1624,18 @@ public class Consultas {
     // CONFIGURACIÓN Y DATOS DE DEMOSTRACIÓN
     // ==================================================================
 
+    /**
+     * Lee un dato del centro de la tabla configuracion.
+     * @param clave nombre del dato
+     * @return su valor o ""
+     */
     public String config(String clave) {
         return texto("SELECT valor FROM configuracion WHERE clave = ?", clave);
     }
 
+    /**
+     * Vuelve a los datos de ejemplo (Configuración → Restablecer datos).
+     */
     public void reiniciarDatos() {
         helper.reiniciar();
     }

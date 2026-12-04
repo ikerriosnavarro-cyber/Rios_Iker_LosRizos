@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html","k":"18"},{"l":"com.example.rios_iker_losrizos.adaptadores"},{"l":"com.example.rios_iker_losrizos.bbdd"},{"l":"com.example.rios_iker_losrizos.controladores"},{"l":"com.example.rios_iker_losrizos.modelo"},{"l":"com.example.rios_iker_losrizos.utilidades"}];updateSearchResults();

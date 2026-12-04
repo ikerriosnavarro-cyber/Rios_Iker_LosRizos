@@ -12,8 +12,13 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 
 import java.util.ArrayList;
 
-// Seguimiento de los clientes activos: cumplimiento de los últimos 7 días y comentarios
-// (SeguimientoNutricionista en la web)
+/**
+ * Seguimiento de los clientes activos: cumplimiento de los últimos 7 días y comentarios
+ * (SeguimientoNutricionista en la web)
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class SeguimientoActivity extends PanelActivity {
 
     @Override
@@ -134,7 +139,9 @@ public class SeguimientoActivity extends PanelActivity {
         TarjetaAdapter.ponerEtiqueta(tv, texto, tono);
     }
 
-    // Días que hay entre dos fechas yyyy-MM-dd
+    /**
+     * Días que hay entre dos fechas yyyy-MM-dd
+     */
     private int diasEntre(String desde, String hasta) {
         try {
             java.text.SimpleDateFormat f = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US);

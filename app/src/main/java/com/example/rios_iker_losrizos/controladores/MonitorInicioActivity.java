@@ -12,7 +12,12 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 import java.util.ArrayList;
 import java.util.Locale;
 
-// Inicio del monitor (routes/monitor.index.tsx)
+/**
+ * Inicio del monitor (routes/monitor.index.tsx)
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class MonitorInicioActivity extends PanelActivity {
 
     @Override

@@ -6,7 +6,12 @@ import android.widget.LinearLayout;
 import com.example.rios_iker_losrizos.R;
 import com.example.rios_iker_losrizos.utilidades.Utilidades;
 
-// Inicio del nutricionista (InicioNutricionista en la web)
+/**
+ * Inicio del nutricionista (InicioNutricionista en la web)
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class NutriInicioActivity extends PanelActivity {
 
     @Override

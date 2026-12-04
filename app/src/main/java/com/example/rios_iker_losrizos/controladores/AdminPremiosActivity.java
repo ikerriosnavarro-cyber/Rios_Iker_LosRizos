@@ -16,7 +16,12 @@ import com.example.rios_iker_losrizos.utilidades.Validacion;
 
 import java.util.ArrayList;
 
-// Recompensas y canjes de los clientes (routes/admin.premios.tsx)
+/**
+ * Recompensas y canjes de los clientes (routes/admin.premios.tsx)
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class AdminPremiosActivity extends ListaActivity {
 
     private int pestana = 0; // 0 = recompensas, 1 = canjes

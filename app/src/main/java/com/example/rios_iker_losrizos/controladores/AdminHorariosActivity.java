@@ -21,8 +21,13 @@ import com.example.rios_iker_losrizos.utilidades.Validacion;
 
 import java.util.ArrayList;
 
-// Planificación semanal de clases (routes/admin.horarios.tsx).
-// No deja poner al mismo monitor ni la misma sala en dos clases a la vez.
+/**
+ * Planificación semanal de clases (routes/admin.horarios.tsx).
+ * No deja poner al mismo monitor ni la misma sala en dos clases a la vez.
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class AdminHorariosActivity extends ListaActivity {
 
     private ArrayList<Clase> clases = new ArrayList<>();

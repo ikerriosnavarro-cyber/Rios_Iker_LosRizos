@@ -13,7 +13,12 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 import java.util.ArrayList;
 import java.util.Locale;
 
-// Horario semanal del monitor en cuadrícula de 07:00 a 21:00 (routes/monitor.horario.tsx)
+/**
+ * Horario semanal del monitor en cuadrícula de 07:00 a 21:00 (routes/monitor.horario.tsx)
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class MiHorarioActivity extends PanelActivity {
 
     @Override
@@ -37,7 +42,9 @@ public class MiHorarioActivity extends PanelActivity {
         rejilla(this, c, mias, false);
     }
 
-    // ¿Tiene el monitor clase en esa hora de ese día? (misma regla que la web)
+    /**
+     * ¿Tiene el monitor clase en esa hora de ese día? (misma regla que la web)
+     */
     public static Clase claseEn(ArrayList<Clase> clases, int dia, String hora) {
         for (Clase k : clases) {
             if (k.diaSemana == dia && k.horaInicio.compareTo(hora.substring(0, 2) + ":59") < 0 && k.horaFin.compareTo(hora) > 0) {
@@ -47,8 +54,10 @@ public class MiHorarioActivity extends PanelActivity {
         return null;
     }
 
-    // Dibuja la cuadrícula de la semana (15 horas x 7 días). La usa también Disponibilidad.
-    // disponibilidad = true pinta 🔴 / 🟢 en vez del nombre de la clase. Devuelve las horas ocupadas.
+    /**
+     * Dibuja la cuadrícula de la semana (15 horas x 7 días). La usa también Disponibilidad.
+     * disponibilidad = true pinta 🔴 / 🟢 en vez del nombre de la clase. Devuelve las horas ocupadas.
+     */
     public static int rejilla(Activity a, LinearLayout contenedor, ArrayList<Clase> clases, boolean disponibilidad) {
         HorizontalScrollView hs = new HorizontalScrollView(a);
         LinearLayout panel = Utilidades.panel(a, contenedor);

@@ -17,12 +17,19 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Locale;
 
-// Ayuda a validar un formulario como hace el componente Campo de la web:
-// cada caja tiene debajo un texto rojo con el error, que aparece mientras se escribe
-// (si la caja no está vacía) y, al pulsar Guardar, en todas las cajas que estén mal.
+/**
+ * Ayuda a validar un formulario como hace el componente Campo de la web:
+ * cada caja tiene debajo un texto rojo con el error, que aparece mientras se escribe
+ * (si la caja no está vacía) y, al pulsar Guardar, en todas las cajas que estén mal.
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class Formulario {
 
-    // La regla que comprueba un valor: devuelve el error o null
+    /**
+     * La regla que comprueba un valor: devuelve el error o null
+     */
     public interface Regla {
         String comprobar(String valor);
     }
@@ -35,7 +42,9 @@ public class Formulario {
 
     private final ArrayList<Campo> campos = new ArrayList<>();
 
-    // Añade una caja con su texto de error y su regla
+    /**
+     * Añade una caja con su texto de error y su regla
+     */
     public Formulario campo(EditText caja, TextView error, Regla regla) {
         Campo c = new Campo();
         c.caja = caja;
@@ -58,7 +67,9 @@ public class Formulario {
         return this;
     }
 
-    // Comprueba todo y enseña todos los errores. Devuelve true si está todo bien.
+    /**
+     * Comprueba todo y enseña todos los errores. Devuelve true si está todo bien.
+     */
     public boolean validar() {
         boolean bien = true;
         for (Campo c : campos) {
@@ -67,7 +78,9 @@ public class Formulario {
         return bien;
     }
 
-    // Quita los errores (al abrir el formulario de nuevo)
+    /**
+     * Quita los errores (al abrir el formulario de nuevo)
+     */
     public void limpiar() {
         for (Campo c : campos) {
             c.error.setVisibility(View.GONE);
@@ -88,8 +101,10 @@ public class Formulario {
         return error == null;
     }
 
-    // En una lista desplegable con "Selecciona…" en la posición 0: al elegir una opción buena
-    // se quita el texto rojo de error (igual que en las cajas mientras se escribe)
+    /**
+     * En una lista desplegable con "Selecciona…" en la posición 0: al elegir una opción buena
+     * se quita el texto rojo de error (igual que en las cajas mientras se escribe)
+     */
     public static void quitarErrorAlElegir(Spinner lista, TextView error) {
         lista.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
@@ -105,7 +120,9 @@ public class Formulario {
 
     // ---------- Cajas de fecha y hora ----------
 
-    // Convierte una caja en un selector de fecha (se guarda como yyyy-MM-dd)
+    /**
+     * Convierte una caja en un selector de fecha (se guarda como yyyy-MM-dd)
+     */
     public static void cajaFecha(Activity a, EditText caja) {
         caja.setFocusable(false);
         caja.setOnClickListener(v -> {
@@ -121,7 +138,9 @@ public class Formulario {
         });
     }
 
-    // Convierte una caja en un selector de hora (HH:mm)
+    /**
+     * Convierte una caja en un selector de hora (HH:mm)
+     */
     public static void cajaHora(Activity a, EditText caja) {
         caja.setFocusable(false);
         caja.setOnClickListener(v -> {

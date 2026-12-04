@@ -10,8 +10,13 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 
 import java.util.ArrayList;
 
-// Clientes vinculados al nutricionista (ClientesNutricionista en la web):
-// aceptar solicitudes, asignar o cambiar la dieta y ver sus últimas anotaciones
+/**
+ * Clientes vinculados al nutricionista (ClientesNutricionista en la web):
+ * aceptar solicitudes, asignar o cambiar la dieta y ver sus últimas anotaciones
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class NutriClientesActivity extends ListaActivity {
 
     private ArrayList<String[]> vinculos = new ArrayList<>(); // {vinculoId, clienteId, estado}

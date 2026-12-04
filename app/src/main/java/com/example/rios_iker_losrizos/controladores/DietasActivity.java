@@ -16,7 +16,12 @@ import com.example.rios_iker_losrizos.utilidades.Validacion;
 
 import java.util.ArrayList;
 
-// Dietas del nutricionista: crear, editar, activar/archivar y abrir sus comidas (DietasNutricionista en la web)
+/**
+ * Dietas del nutricionista: crear, editar, activar/archivar y abrir sus comidas (DietasNutricionista en la web)
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class DietasActivity extends ListaActivity {
 
     private ArrayList<Dieta> dietas = new ArrayList<>();
@@ -79,7 +84,9 @@ public class DietasActivity extends ListaActivity {
         }).show();
     }
 
-    // Nueva dieta (d == null) o editar
+    /**
+     * Nueva dieta (d == null) o editar
+     */
     private void formulario(Dieta d) {
         View v = LayoutInflater.from(this).inflate(R.layout.dialogo_dieta, null);
         EditText etNombre = v.findViewById(R.id.etNombre);

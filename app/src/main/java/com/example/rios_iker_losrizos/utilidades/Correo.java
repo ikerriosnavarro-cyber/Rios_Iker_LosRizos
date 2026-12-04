@@ -30,20 +30,30 @@ import javax.mail.internet.MimeMessage;
 import javax.mail.internet.MimeMultipart;
 import javax.mail.util.ByteArrayDataSource;
 
-// Envía correos de verdad por SMTP con una cuenta de Gmail (JavaMail para Android).
-// - El usuario y la contraseña de aplicación salen de local.properties a través de BuildConfig:
-//   nunca están escritos en el código ni se suben a GitHub.
-// - Conectarse a internet no se puede hacer en el hilo principal (la app se congelaría y
-//   Android lanzaría NetworkOnMainThreadException), así que se envía en un hilo aparte y
-//   el resultado se avisa otra vez en el hilo principal.
+/**
+ * Envía correos de verdad por SMTP con una cuenta de Gmail (JavaMail para Android).
+ * - El usuario y la contraseña de aplicación salen de local.properties a través de BuildConfig:
+ * nunca están escritos en el código ni se suben a GitHub.
+ * - Conectarse a internet no se puede hacer en el hilo principal (la app se congelaría y
+ * Android lanzaría NetworkOnMainThreadException), así que se envía en un hilo aparte y
+ * el resultado se avisa otra vez en el hilo principal.
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class Correo {
 
-    // Resultado del envío
+    /**
+     * Resultado del envío
+     */
     public static final int ENVIADO = 0;
-    public static final int SIN_CONFIGURAR = 1; // faltan MAIL_USER o MAIL_APP_PASSWORD
+    /** faltan MAIL_USER o MAIL_APP_PASSWORD */
+    public static final int SIN_CONFIGURAR = 1;
     public static final int SIN_INTERNET = 2;
-    public static final int CREDENCIALES_MAL = 3; // Gmail no acepta el usuario o la contraseña
-    public static final int ERROR = 4; // otro fallo (servidor, tiempo de espera…)
+    /** Gmail no acepta el usuario o la contraseña */
+    public static final int CREDENCIALES_MAL = 3;
+    /** otro fallo (servidor, tiempo de espera…) */
+    public static final int ERROR = 4;
 
     public interface AlTerminar {
         void resultado(int codigo);
@@ -57,10 +67,19 @@ public class Correo {
     private static final ExecutorService HILO = Executors.newSingleThreadExecutor();
     private static final Handler PRINCIPAL = new Handler(Looper.getMainLooper());
 
+    /**
+     * Comprueba si local.properties tenía el usuario y la contraseña de aplicación de Gmail.
+     * @return true si se puede intentar enviar
+     */
     public static boolean configurado() {
         return !BuildConfig.MAIL_USER.isEmpty() && !BuildConfig.MAIL_APP_PASSWORD.isEmpty();
     }
 
+    /**
+     * Comprueba si el móvil tiene conexión antes de enviar.
+     * @param c contexto
+     * @return true si hay red
+     */
     public static boolean hayInternet(Context c) {
         ConnectivityManager cm = c.getSystemService(ConnectivityManager.class);
         if (cm == null) return false;
@@ -69,7 +88,9 @@ public class Correo {
         return cap != null && cap.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
     }
 
-    // Correo con el código para cambiar la contraseña, en el idioma que tenga la app
+    /**
+     * Correo con el código para cambiar la contraseña, en el idioma que tenga la app
+     */
     public static void enviarRecuperacion(Context c, String para, String nombre, String codigo, AlTerminar alTerminar) {
         if (!configurado()) {
             alTerminar.resultado(SIN_CONFIGURAR);
@@ -102,7 +123,9 @@ public class Correo {
         });
     }
 
-    // El mensaje lleva dos versiones (texto y HTML, el programa de correo elige) y el logo dentro
+    /**
+     * El mensaje lleva dos versiones (texto y HTML, el programa de correo elige) y el logo dentro
+     */
     private static void enviar(String para, String asunto, String texto, String html, byte[] logo) throws MessagingException {
         Properties p = new Properties();
         p.put("mail.smtp.host", SERVIDOR);
@@ -157,7 +180,9 @@ public class Correo {
         Transport.send(m);
     }
 
-    // El logo de la app convertido a PNG para meterlo dentro del correo
+    /**
+     * El logo de la app convertido a PNG para meterlo dentro del correo
+     */
     private static byte[] leerLogo(Context c) {
         Bitmap logo = BitmapFactory.decodeResource(c.getResources(), R.drawable.logo);
         if (logo == null) return null; // sin logo el correo se envía igual
@@ -166,8 +191,10 @@ public class Correo {
         return out.toByteArray();
     }
 
-    // Diseño del correo: los colores de la web (naranja #EB5708 y azul marino #151D2D).
-    // Se usan tablas y estilos dentro de cada etiqueta porque es lo que entienden todos los programas de correo.
+    /**
+     * Diseño del correo: los colores de la web (naranja #EB5708 y azul marino #151D2D).
+     * Se usan tablas y estilos dentro de cada etiqueta porque es lo que entienden todos los programas de correo.
+     */
     private static String htmlRecuperacion(Context c, String nombre, String codigo) {
         return "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#EEF1F5;\">"
                 + "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#EEF1F5;padding:24px 12px;\"><tr><td align=\"center\">"
@@ -203,7 +230,9 @@ public class Correo {
                 + "</table></td></tr></table></body></html>";
     }
 
-    // Para que un nombre con < o & no rompa el HTML
+    /**
+     * Para que un nombre con &lt; o &amp; no rompa el HTML
+     */
     private static String esc(String s) {
         return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
     }

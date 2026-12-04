@@ -14,8 +14,13 @@ import com.example.rios_iker_losrizos.adaptadores.TarjetaAdapter;
 
 import java.util.ArrayList;
 
-// Pantallas que son una lista de tarjetas con título, filtros y botón (pantalla_lista.xml).
-// Guarda las vistas comunes para no repetir los findViewById en cada pantalla.
+/**
+ * Pantallas que son una lista de tarjetas con título, filtros y botón (pantalla_lista.xml).
+ * Guarda las vistas comunes para no repetir los findViewById en cada pantalla.
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public abstract class ListaActivity extends PanelActivity {
 
     protected TextView tvTitulo, tvDescripcion, tvVacio;
@@ -49,13 +54,19 @@ public abstract class ListaActivity extends PanelActivity {
         preparar();
     }
 
-    // Aquí cada pantalla enseña sus filtros y botones
+    /**
+     * Aquí cada pantalla enseña sus filtros y botones
+     */
     protected void preparar() { }
 
-    // Qué pasa al pulsar una tarjeta
+    /**
+     * Qué pasa al pulsar una tarjeta
+     */
     protected void alPulsar(Tarjeta t) { }
 
-    // Pinta las tarjetas o el mensaje de vacío
+    /**
+     * Pinta las tarjetas o el mensaje de vacío
+     */
     protected void mostrar(ArrayList<Tarjeta> lista, String mensajeVacio) {
         tarjetas = lista;
         lvLista.setAdapter(new TarjetaAdapter(this, lista));
@@ -64,6 +75,10 @@ public abstract class ListaActivity extends PanelActivity {
         lvLista.setVisibility(lista.isEmpty() ? View.GONE : View.VISIBLE);
     }
 
+    /**
+     * Hace visible un elemento de la pantalla (filtros, botón, pestañas).
+     * @param v vista que se enseña
+     */
     protected void ver(View v) {
         v.setVisibility(View.VISIBLE);
     }

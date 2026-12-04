@@ -5,7 +5,12 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 
 import java.util.ArrayList;
 
-// Notificaciones del usuario (PaginaNotificaciones en la web). La usan cliente, monitor y nutricionista.
+/**
+ * Notificaciones del usuario (PaginaNotificaciones en la web). La usan cliente, monitor y nutricionista.
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class NotificacionesActivity extends ListaActivity {
 
     @Override

@@ -25,11 +25,18 @@ import com.example.rios_iker_losrizos.utilidades.Validacion;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-// Nutrición del cliente con 4 pestañas (routes/cliente.nutricion.tsx):
-// Mi nutricionista · Mi dieta · Diario de comidas · Seguimiento
+/**
+ * Nutrición del cliente con 4 pestañas (routes/cliente.nutricion.tsx):
+ * Mi nutricionista · Mi dieta · Diario de comidas · Seguimiento
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class NutricionActivity extends PanelActivity {
 
-    // Momentos del día (en la base de datos se guardan en castellano, como en la web)
+    /**
+     * Momentos del día (en la base de datos se guardan en castellano, como en la web)
+     */
     public static final String[] MOMENTOS = {"Desayuno", "Media mañana", "Comida", "Merienda", "Cena", "Otro"};
 
     private int pestana = 0;
@@ -75,7 +82,9 @@ public class NutricionActivity extends PanelActivity {
         else seguimiento();
     }
 
-    // --- Mi nutricionista: el vinculado o la lista para pedir seguimiento ---
+    /**
+     * --- Mi nutricionista: el vinculado o la lista para pedir seguimiento ---
+     */
     private void miNutricionista() {
         int[] vinculo = bd.vinculoDeCliente(yo.idPerfil);
         if (vinculo != null) {
@@ -112,7 +121,9 @@ public class NutricionActivity extends PanelActivity {
         });
     }
 
-    // --- Mi dieta: comidas del plan; las de hoy se pueden marcar como cumplidas ---
+    /**
+     * --- Mi dieta: comidas del plan; las de hoy se pueden marcar como cumplidas ---
+     */
     private void miDieta() {
         Dieta d = bd.dietaVigente(yo.idPerfil);
         if (d == null) {
@@ -155,7 +166,9 @@ public class NutricionActivity extends PanelActivity {
         }
     }
 
-    // --- Diario de comidas ---
+    /**
+     * --- Diario de comidas ---
+     */
     private void diario() {
         Utilidades.boton(this, zona, getString(R.string.registrar_comida), R.layout.boton, v -> nuevaAnotacion());
         Utilidades.tituloSeccion(this, zona, getString(R.string.diario_comidas), getString(R.string.diario_desc));
@@ -209,7 +222,9 @@ public class NutricionActivity extends PanelActivity {
         });
     }
 
-    // --- Seguimiento: % de cumplimiento y comentarios del nutricionista ---
+    /**
+     * --- Seguimiento: % de cumplimiento y comentarios del nutricionista ---
+     */
     private void seguimiento() {
         Dieta d = bd.dietaVigente(yo.idPerfil);
         LinearLayout p = Utilidades.panel(this, zona);
@@ -246,13 +261,20 @@ public class NutricionActivity extends PanelActivity {
     public static final int[] TEXTOS_MOMENTO = {R.string.desayuno, R.string.media_manana, R.string.comida,
             R.string.merienda, R.string.cena, R.string.otro};
 
+    /**
+     * Momentos del día (desayuno, comida...) en el idioma de la app.
+     * @param c contexto para leer los textos
+     * @return lista para los desplegables
+     */
     public static ArrayList<String> momentosTraducidos(android.content.Context c) {
         ArrayList<String> l = new ArrayList<>();
         for (int t : TEXTOS_MOMENTO) l.add(c.getString(t));
         return l;
     }
 
-    // Traduce un momento guardado en la base de datos
+    /**
+     * Traduce un momento guardado en la base de datos
+     */
     public static String momento(android.content.Context c, String guardado) {
         for (int i = 0; i < MOMENTOS.length; i++) if (MOMENTOS[i].equals(guardado)) return c.getString(TEXTOS_MOMENTO[i]);
         return guardado;

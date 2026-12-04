@@ -17,7 +17,12 @@ import com.example.rios_iker_losrizos.utilidades.Validacion;
 
 import java.util.ArrayList;
 
-// Comidas de una dieta por día y momento: añadir, editar y quitar
+/**
+ * Comidas de una dieta por día y momento: añadir, editar y quitar
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class DietaActivity extends ListaActivity {
 
     private Dieta dieta;

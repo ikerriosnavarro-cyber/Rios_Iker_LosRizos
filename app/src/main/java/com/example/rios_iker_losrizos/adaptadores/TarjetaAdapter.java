@@ -14,9 +14,19 @@ import com.example.rios_iker_losrizos.R;
 
 import java.util.ArrayList;
 
-// Adaptador de todas las listas de la app: pinta cada Tarjeta con el layout fila_tarjeta
+/**
+ * Adaptador de todas las listas de la app: pinta cada Tarjeta con el layout fila_tarjeta
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class TarjetaAdapter extends ArrayAdapter<Tarjeta> {
 
+    /**
+     * Crea el adaptador de tarjetas.
+     * @param context pantalla donde se pinta la lista
+     * @param tarjetas tarjetas que se van a enseñar
+     */
     public TarjetaAdapter(Context context, ArrayList<Tarjeta> tarjetas) {
         super(context, 0, tarjetas);
     }
@@ -66,13 +76,17 @@ public class TarjetaAdapter extends ArrayAdapter<Tarjeta> {
         return convertView;
     }
 
-    // Pone el texto y oculta el TextView si está vacío
+    /**
+     * Pone el texto y oculta el TextView si está vacío
+     */
     private void poner(TextView tv, String texto) {
         tv.setText(texto);
         tv.setVisibility(texto == null || texto.isEmpty() ? View.GONE : View.VISIBLE);
     }
 
-    // Etiqueta con el color de su tono (como el componente Etiqueta de la web)
+    /**
+     * Etiqueta con el color de su tono (como el componente Etiqueta de la web)
+     */
     public static void ponerEtiqueta(TextView tv, String texto, String tono) {
         if (texto == null || texto.isEmpty()) {
             tv.setVisibility(View.GONE);

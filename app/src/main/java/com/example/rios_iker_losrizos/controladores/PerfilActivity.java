@@ -19,7 +19,12 @@ import com.example.rios_iker_losrizos.utilidades.Validacion;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-// Mi perfil de cliente, monitor y nutricionista (PaginaPerfil y */perfil.tsx en la web)
+/**
+ * Mi perfil de cliente, monitor y nutricionista (PaginaPerfil y * /perfil.tsx en la web)
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class PerfilActivity extends PanelActivity {
 
     // Tramos horarios de los monitores (HORARIOS_MONITOR en la web)
@@ -156,7 +161,9 @@ public class PerfilActivity extends PanelActivity {
         modoEdicion(false);
     }
 
-    // Activa o desactiva las cajas y cambia los botones (Editar perfil / Guardar)
+    /**
+     * Activa o desactiva las cajas y cambia los botones (Editar perfil / Guardar)
+     */
     private void modoEdicion(boolean si) {
         editando = si;
         View[] cajas = {etNombre, etApellidos, etEmail, etTelefono, etDescripcion, etColegiado, etEspecialidadNutri,
@@ -209,7 +216,9 @@ public class PerfilActivity extends PanelActivity {
         cargar();
     }
 
-    // Ventana "Cambiar contraseña" (la usa también Configuración del administrador)
+    /**
+     * Ventana "Cambiar contraseña" (la usa también Configuración del administrador)
+     */
     public static void cambiarPassword(android.app.Activity a) {
         View v = LayoutInflater.from(a).inflate(R.layout.dialogo_password, null);
         EditText etActual = v.findViewById(R.id.etActual);

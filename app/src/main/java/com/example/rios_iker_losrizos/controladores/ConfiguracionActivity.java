@@ -12,8 +12,13 @@ import com.example.rios_iker_losrizos.utilidades.Formulario;
 import com.example.rios_iker_losrizos.utilidades.Utilidades;
 import com.example.rios_iker_losrizos.utilidades.Validacion;
 
-// Configuración del administrador (routes/admin.configuracion.tsx): datos del centro, mi cuenta,
-// cambiar contraseña, notificaciones y restablecer los datos de demostración
+/**
+ * Configuración del administrador (routes/admin.configuracion.tsx): datos del centro, mi cuenta,
+ * cambiar contraseña, notificaciones y restablecer los datos de demostración
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class ConfiguracionActivity extends PanelActivity {
 
     @Override
@@ -120,7 +125,9 @@ public class ConfiguracionActivity extends PanelActivity {
                         }));
     }
 
-    // Etiqueta y valor de solo lectura
+    /**
+     * Etiqueta y valor de solo lectura
+     */
     private void dato(LinearLayout p, int etiqueta, String valor) {
         TextView et = Utilidades.texto(this, p, getString(etiqueta), 2);
         et.setTypeface(null, android.graphics.Typeface.BOLD);

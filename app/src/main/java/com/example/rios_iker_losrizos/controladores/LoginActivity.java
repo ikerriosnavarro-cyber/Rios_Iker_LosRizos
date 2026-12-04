@@ -23,7 +23,12 @@ import com.example.rios_iker_losrizos.utilidades.Correo;
 import com.example.rios_iker_losrizos.utilidades.Utilidades;
 import com.example.rios_iker_losrizos.utilidades.Validacion;
 
-// Pantalla de acceso (routes/index.tsx de la web)
+/**
+ * Pantalla de acceso (routes/index.tsx de la web)
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class LoginActivity extends AppCompatActivity {
 
     // Cuentas de demostración: rol, correo y contraseña (las mismas que la web)
@@ -123,8 +128,10 @@ public class LoginActivity extends AppCompatActivity {
         entrar();
     }
 
-    // Antes de entrar se pone al día la semana y se dan los puntos de las clases ya terminadas
-    // (en la web lo hacía una tarea programada del servidor)
+    /**
+     * Antes de entrar se pone al día la semana y se dan los puntos de las clases ya terminadas
+     * (en la web lo hacía una tarea programada del servidor)
+     */
     private void entrar() {
         bd.actualizarSemana();
         bd.otorgarPuntos();
@@ -132,7 +139,9 @@ public class LoginActivity extends AppCompatActivity {
         finish();
     }
 
-    // Ventana "Recuperar contraseña"
+    /**
+     * Ventana "Recuperar contraseña"
+     */
     private void ventanaRecuperar() {
         View vista = LayoutInflater.from(this).inflate(R.layout.dialogo_recuperar, null);
         EditText etCorreo = vista.findViewById(R.id.etCorreoRecuperar);
@@ -163,8 +172,10 @@ public class LoginActivity extends AppCompatActivity {
         });
     }
 
-    // Envía el código por Gmail en segundo plano. Si no se puede (sin configurar, sin internet,
-    // Gmail rechaza los datos o no responde) se explica por qué y se enseña el correo simulado.
+    /**
+     * Envía el código por Gmail en segundo plano. Si no se puede (sin configurar, sin internet,
+     * Gmail rechaza los datos o no responde) se explica por qué y se enseña el correo simulado.
+     */
     private void enviarCorreo(String correo, String token) {
         // Ventana "Enviando el correo…" con la rueda de carga (no se puede cerrar mientras envía)
         LinearLayout fila = new LinearLayout(this);
@@ -204,7 +215,9 @@ public class LoginActivity extends AppCompatActivity {
         });
     }
 
-    // No hay servidor de correo: se enseña el correo que se habría enviado, con su código
+    /**
+     * No hay servidor de correo: se enseña el correo que se habría enviado, con su código
+     */
     private void correoSimulado(String correo, String token) {
         new AlertDialog.Builder(this)
                 .setTitle(R.string.correo_simulado)
