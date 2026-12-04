@@ -237,7 +237,7 @@
     <string name="estado_no_asistio">No hi va assistir</string>
     <string name="estado_reservas">Estat de les reserves</string>
     <string name="evolucion_clientes">Evolució de clients</string>
-    <string name="explicacion_puntos">Suma 10 punts per cada classe a la qual assisteixis.</string>
+    <string name="explicacion_puntos">Guanyes 100 punts per cada hora de classe reservada i completada.</string>
     <string name="fecha">Data</string>
     <string name="fecha_alta">Data d\'alta</string>
     <string name="fecha_nacimiento">Data de naixement</string>
@@ -296,7 +296,7 @@
     <string name="login_retos">Reptes i premis per a clients: suma punts amb cada classe.</string>
     <string name="login_texto">Classes dirigides, monitors titulats i sales equipades. Gestiona les teves reserves, horaris i reptes des d\'un únic panell.</string>
     <string name="login_titular">Entrena, reserva i progressa amb nosaltres</string>
-    <string name="los_alimentos">Els aliments</string>
+    <string name="los_alimentos">La llista d\'aliments</string>
     <string name="marca_cumplidas">Marca els àpats que has complert</string>
     <string name="marcar_entregado">Marca lliurat</string>
     <string name="marcar_leidas">Marca-les totes com a llegides</string>
@@ -390,11 +390,6 @@
         <item quantity="one">%1$d àpat</item>
         <item quantity="many">%1$d àpats</item>
         <item quantity="other">%1$d àpats</item>
-    </plurals>
-    <plurals name="n_comidas_clientes">
-        <item quantity="one">%1$d àpats · %2$d client</item>
-        <item quantity="many">%1$d àpats · %2$d clients</item>
-        <item quantity="other">%1$d àpats · %2$d clients</item>
     </plurals>
     <plurals name="n_completas">
         <item quantity="one">%1$d completa</item>
@@ -499,7 +494,7 @@
     <string name="ok_actividad_eliminada">Activitat eliminada</string>
     <string name="ok_actividad_guardada">Activitat desada</string>
     <string name="ok_anotacion_eliminada">Anotació eliminada</string>
-    <string name="ok_ausente">%1$s marcat com a absent</string>
+    <string name="ok_ausente">Assistència de %1$s: absent</string>
     <string name="ok_cancelada">Reserva cancel·lada</string>
     <string name="ok_cancelada_espera">Reserva cancel·lada. La plaça passa a la primera persona de la llista d\'espera.</string>
     <string name="ok_canje">El teu codi de bescanvi és %1$s. Ensenya\'l a recepció per recollir el premi.</string>
@@ -537,7 +532,7 @@
     <string name="ok_password_cambiada_larga">La teva contrasenya s\'ha canviat correctament. Ja pots iniciar sessió amb la nova.</string>
     <string name="ok_perfil">Perfil actualitzat</string>
     <string name="ok_plan_asignado">Pla assignat</string>
-    <string name="ok_presente">%1$s marcat com a present</string>
+    <string name="ok_presente">Assistència de %1$s: present</string>
     <string name="ok_recompensa">Recompensa desada</string>
     <string name="ok_reserva">Reserva confirmada: %1$s</string>
     <string name="ok_reserva_marcada">Reserva marcada com a «%1$s»</string>
@@ -571,7 +566,11 @@
     <string name="proxima_hora_libre">Propera hora lliure</string>
     <string name="proxima_reserva">Propera reserva</string>
     <string name="proximas">Properes</string>
-    <string name="proximas_historial" tools:ignore="PluralsCandidate">%1$d properes · %2$d a l\'historial</string>
+    <plurals name="proximas_historial">
+        <item quantity="one">%1$d propera · %2$d a l\'historial</item>
+        <item quantity="many">%1$d properes · %2$d a l\'historial</item>
+        <item quantity="other">%1$d properes · %2$d a l\'historial</item>
+    </plurals>
     <string name="puntos">Punts</string>
     <string name="quieres_reservar">Vols reservar aquesta classe?</string>
     <string name="recompensas">Recompenses</string>
@@ -748,6 +747,11 @@
     <string name="ya_reservada">Ja reservada</string>
     <string name="dato_idioma">Idioma: %1$s</string>
     <string name="premios_flecha">Premis →</string>
+    <plurals name="n_clientes">
+        <item quantity="one">%1$d client</item>
+        <item quantity="many">%1$d clients</item>
+        <item quantity="other">%1$d clients</item>
+    </plurals>
     <!-- Días de la semana (1 = lunes) -->
     <string-array name="dias">
         <item>Dilluns</item>

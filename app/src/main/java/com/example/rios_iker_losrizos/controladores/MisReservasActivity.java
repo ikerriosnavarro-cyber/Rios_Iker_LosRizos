@@ -40,7 +40,7 @@ public class MisReservasActivity extends ListaActivity {
                 historial.add(t);
             }
         }
-        tvDescripcion.setText(getString(R.string.proximas_historial, proximas.size(), historial.size()));
+        tvDescripcion.setText(Utilidades.plural(this, R.plurals.proximas_historial, 1, proximas.size(), historial.size()));
         if (pestana == 0) mostrar(proximas, getString(R.string.sin_reservas_proximas_largo));
         else mostrar(historial, getString(R.string.sin_historial));
     }

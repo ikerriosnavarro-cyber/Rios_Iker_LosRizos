@@ -45,7 +45,8 @@ public class DietasActivity extends ListaActivity {
             t.detalle = d.observaciones;
             int comidas = bd.comidasDeDieta(d.id).size();
             int clientes = bd.numero("SELECT COUNT(*) FROM asignaciones_dieta WHERE dieta_id = ? AND estado = 'vigente'", String.valueOf(d.id));
-            t.fecha = Utilidades.plural(this, R.plurals.n_comidas_clientes, 2, comidas, clientes);
+            t.fecha = getString(R.string.dos_datos, Utilidades.plural(this, R.plurals.n_comidas, 1, comidas),
+                    Utilidades.plural(this, R.plurals.n_clientes, 1, clientes));
             boolean activa = d.estado.equals("activa");
             t.etiqueta = getString(activa ? R.string.activa : R.string.archivada);
             t.tono = activa ? "ok" : "neutro";

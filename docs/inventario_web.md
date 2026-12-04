@@ -4,6 +4,13 @@ Lista completa de rutas, pantallas, componentes y funciones de la web (código e
 `_web_los-rizos-fit-hub/los-rizos-fit-hub-main/src`). Cada punto lleva su equivalente
 en la app Android. Marca: `[ ]` pendiente · `[x]` hecho y probado en el emulador.
 
+## Estado de las pruebas (pausa del 4/12/2026, 03:35)
+
+- Probado en el emulador, sin cierres: login (validación, cuentas de demo, 5 idiomas), todas las pantallas de cliente, monitor y nutricionista.
+- Administrador: Inicio (dashboard) y Clientes (validación del formulario, correo repetido, alta nueva, búsqueda, menú Gestionar).
+- **Se sigue por aquí:** Clientes → Ver ficha / Editar / Activar-desactivar / Eliminar; después Monitores, Nutricionistas, Actividades, Salas, Horarios, Reservas, Premios, Estadísticas, Configuración; pantallas públicas de recuperar contraseña y registro de nutricionista.
+- Falta también: comprobar la base de datos del emulador (plazas y lista de espera), escribir `docs/base_de_datos.md` y `docs/explicacion_tecnica.md`, marcar esta lista y copiar el APK al escritorio.
+
 ## 0. Base común
 
 - [ ] Datos en Supabase/PostgreSQL (`drizzle/migrations`, diagrama E-R) → SQLite local con `DBHelper` (22 tablas: usuarios, clientes, monitores, nutricionistas, actividades, salas, clases, reservas, espera, notificaciones, vinculos_nutricion, dietas, dieta_comidas, asignaciones_dieta, diario_comidas, cumplimiento_dieta, seguimientos_nutricion, recompensas, movimientos_puntos, canjes, recuperaciones, configuracion)

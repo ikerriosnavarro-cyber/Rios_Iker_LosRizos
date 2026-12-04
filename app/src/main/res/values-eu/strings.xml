@@ -234,7 +234,7 @@
     <string name="estado_no_asistio">Ez zen joan</string>
     <string name="estado_reservas">Erreserben egoera</string>
     <string name="evolucion_clientes">Bezeroen bilakaera</string>
-    <string name="explicacion_puntos">Lortu 10 puntu joaten zaren klase bakoitzeko.</string>
+    <string name="explicacion_puntos">100 puntu irabazten dituzu erreserbatutako eta egindako klase-ordu bakoitzeko.</string>
     <string name="fecha">Data</string>
     <string name="fecha_alta">Alta data</string>
     <string name="fecha_nacimiento">Jaiotze data</string>
@@ -293,7 +293,7 @@
     <string name="login_retos">Erronkak eta sariak bezeroentzat: lortu puntuak klase bakoitzarekin.</string>
     <string name="login_texto">Klase gidatuak, monitore tituludunak eta areto hornituak. Kudeatu zure erreserbak, ordutegiak eta erronkak panel bakar batetik.</string>
     <string name="login_titular">Entrenatu, erreserbatu eta aurrera egin gurekin</string>
-    <string name="los_alimentos">Elikagaiek</string>
+    <string name="los_alimentos">Elikagaien zerrendak</string>
     <string name="marca_cumplidas">Markatu bete dituzun otorduak</string>
     <string name="marcar_entregado">Emandakotzat markatu</string>
     <string name="marcar_leidas">Denak irakurritzat markatu</string>
@@ -374,10 +374,6 @@
     <plurals name="n_comidas">
         <item quantity="one">%1$d otordu</item>
         <item quantity="other">%1$d otordu</item>
-    </plurals>
-    <plurals name="n_comidas_clientes">
-        <item quantity="one">%1$d otordu · %2$d bezero</item>
-        <item quantity="other">%1$d otordu · %2$d bezero</item>
     </plurals>
     <plurals name="n_completas">
         <item quantity="one">%1$d beteta</item>
@@ -470,7 +466,7 @@
     <string name="ok_actividad_eliminada">Jarduera ezabatuta</string>
     <string name="ok_actividad_guardada">Jarduera gordeta</string>
     <string name="ok_anotacion_eliminada">Oharra ezabatuta</string>
-    <string name="ok_ausente">%1$s ez-etorritzat markatuta</string>
+    <string name="ok_ausente">%1$s: ez da etorri</string>
     <string name="ok_cancelada">Erreserba bertan behera</string>
     <string name="ok_cancelada_espera">Erreserba bertan behera. Plaza itxaron-zerrendako lehenengoarentzat da.</string>
     <string name="ok_canje">Zure truke-kodea %1$s da. Erakutsi harreran saria jasotzeko.</string>
@@ -508,7 +504,7 @@
     <string name="ok_password_cambiada_larga">Zure pasahitza ondo aldatu da. Orain berriarekin has dezakezu saioa.</string>
     <string name="ok_perfil">Profila eguneratuta</string>
     <string name="ok_plan_asignado">Plana esleituta</string>
-    <string name="ok_presente">%1$s etorritzat markatuta</string>
+    <string name="ok_presente">%1$s: etorri da</string>
     <string name="ok_recompensa">Saria gordeta</string>
     <string name="ok_reserva">Erreserba berretsita: %1$s</string>
     <string name="ok_reserva_marcada">Erreserba «%1$s» gisa markatuta</string>
@@ -541,7 +537,10 @@
     <string name="proxima_hora_libre">Hurrengo ordu librea</string>
     <string name="proxima_reserva">Hurrengo erreserba</string>
     <string name="proximas">Hurrengoak</string>
-    <string name="proximas_historial" tools:ignore="PluralsCandidate">%1$d hurrengo · %2$d historian</string>
+    <plurals name="proximas_historial">
+        <item quantity="one">%1$d hurrengo · %2$d historian</item>
+        <item quantity="other">%1$d hurrengo · %2$d historian</item>
+    </plurals>
     <string name="puntos">Puntuak</string>
     <string name="quieres_reservar">Klase hau erreserbatu nahi duzu?</string>
     <string name="recompensas">Sariak</string>
@@ -715,6 +714,10 @@
     <string name="ya_reservada">Erreserbatuta jada</string>
     <string name="dato_idioma">Hizkuntza: %1$s</string>
     <string name="premios_flecha">Sariak →</string>
+    <plurals name="n_clientes">
+        <item quantity="one">%1$d bezero</item>
+        <item quantity="other">%1$d bezero</item>
+    </plurals>
     <!-- Días de la semana (1 = lunes) -->
     <string-array name="dias">
         <item>Astelehena</item>
