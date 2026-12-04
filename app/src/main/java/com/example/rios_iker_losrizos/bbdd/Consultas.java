@@ -15,6 +15,7 @@ import com.example.rios_iker_losrizos.modelo.Recompensa;
 import com.example.rios_iker_losrizos.modelo.Reserva;
 import com.example.rios_iker_losrizos.modelo.Sala;
 import com.example.rios_iker_losrizos.modelo.Usuario;
+import com.example.rios_iker_losrizos.utilidades.Cifrado;
 import com.example.rios_iker_losrizos.utilidades.Utilidades;
 
 import java.util.ArrayList;
@@ -67,10 +68,12 @@ public class Consultas {
             + "COALESCE((SELECT role FROM user_roles r WHERE r.user_id = u.id ORDER BY r.id DESC LIMIT 1), u.rol), "
             + "u.nombre, u.apellidos, u.telefono, u.estado FROM usuarios u ";
 
+    // La contraseña guardada está cifrada (ver Cifrado): se busca al usuario por el correo
+    // y luego se comprueba si la contraseña escrita coincide
     public Usuario login(String email, String password) {
-        Usuario u = unUsuario(SELECT_USUARIO + "WHERE lower(u.email) = lower(?) AND u.password = ? AND u.estado = 'activo'",
-                email.trim(), password);
-        if (u != null) completarPerfil(u);
+        Usuario u = unUsuario(SELECT_USUARIO + "WHERE lower(u.email) = lower(?) AND u.estado = 'activo'", email.trim());
+        if (u == null || !Cifrado.coincide(password, u.password)) return null;
+        completarPerfil(u);
         return u;
     }
 
@@ -139,12 +142,12 @@ public class Consultas {
     }
 
     public boolean passwordCorrecta(int usuarioId, String password) {
-        return numero("SELECT COUNT(*) FROM usuarios WHERE id = ? AND password = ?", s(usuarioId), password) > 0;
+        return Cifrado.coincide(password, texto("SELECT password FROM usuarios WHERE id = ?", s(usuarioId)));
     }
 
     public void cambiarPassword(int usuarioId, String nueva) {
         ContentValues v = new ContentValues();
-        v.put("password", nueva);
+        v.put("password", Cifrado.cifrar(nueva));
         escribir().update("usuarios", v, "id = ?", new String[]{s(usuarioId)});
     }
 
@@ -264,7 +267,7 @@ public class Consultas {
             v.put("email", u.email.trim().toLowerCase(Locale.ROOT));
             v.put("telefono", u.telefono.trim());
             v.put("estado", u.estado);
-            if (!u.password.isEmpty()) v.put("password", u.password);
+            if (!u.password.isEmpty()) v.put("password", Cifrado.cifrar(u.password));
 
             ContentValues p = new ContentValues();
             if (u.esCliente()) {
@@ -375,7 +378,7 @@ public class Consultas {
         try {
             ContentValues v = new ContentValues();
             v.put("email", u.email.trim().toLowerCase(Locale.ROOT));
-            v.put("password", u.password);
+            v.put("password", Cifrado.cifrar(u.password));
             v.put("rol", "nutricionista");
             v.put("nombre", u.nombre.trim());
             v.put("apellidos", u.apellidos.trim());

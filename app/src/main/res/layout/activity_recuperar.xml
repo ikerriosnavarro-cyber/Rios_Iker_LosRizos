@@ -88,7 +88,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/recuperar_explicacion"
+                    android:text="@string/recuperar_texto"
                     android:textColor="@color/texto_suave"
                     android:textSize="13sp" />
 

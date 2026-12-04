@@ -6,6 +6,7 @@ import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
+import com.example.rios_iker_losrizos.utilidades.Cifrado;
 import com.example.rios_iker_losrizos.utilidades.Utilidades;
 
 import java.util.ArrayList;
@@ -16,9 +17,12 @@ import java.util.Random;
 public class DBHelper extends SQLiteOpenHelper {
 
     public static final String NOMBRE = "losrizos.db";
+    // Versión 2: las contraseñas pasan a guardarse cifradas. Al subir la versión, onUpgrade
+    // vuelve a crear la base de datos con los datos de ejemplo.
+    private static final int VERSION = 2;
 
     public DBHelper(Context context) {
-        super(context, NOMBRE, null, 1);
+        super(context, NOMBRE, null, VERSION);
     }
 
     // Activa las claves foráneas (en SQLite vienen apagadas por defecto)
@@ -276,7 +280,7 @@ public class DBHelper extends SQLiteOpenHelper {
         ContentValues v = new ContentValues();
         v.put("id", id);
         v.put("email", email);
-        v.put("password", pass);
+        v.put("password", Cifrado.cifrar(pass)); // se guarda cifrada, nunca tal cual
         v.put("rol", rol);
         v.put("nombre", nombre);
         v.put("apellidos", apellidos);
