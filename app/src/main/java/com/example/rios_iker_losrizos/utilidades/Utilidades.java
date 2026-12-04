@@ -710,6 +710,15 @@ public class Utilidades {
         return nombreDia(c, diaSemana).substring(0, 3);
     }
 
+    // Nombre corto del mes (1 = enero) para las gráficas. En castellano, las 3 primeras letras como
+    // la web (ene, feb… sep); en los otros idiomas, la abreviatura propia sin el punto (juin / juil.)
+    public static String mesCorto(Context c, int mes) {
+        Locale idioma = c.getResources().getConfiguration().getLocales().get(0);
+        java.text.DateFormatSymbols nombres = new java.text.DateFormatSymbols(idioma);
+        if (idioma.getLanguage().equals("es")) return nombres.getMonths()[mes - 1].substring(0, 3);
+        return nombres.getShortMonths()[mes - 1].replace(".", "");
+    }
+
     // "jueves, 3 de diciembre" en el idioma de la app (fechaLarga en la web)
     public static String fechaLarga(Context c, String fecha) {
         try {

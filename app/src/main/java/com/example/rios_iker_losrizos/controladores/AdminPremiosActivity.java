@@ -76,7 +76,8 @@ public class AdminPremiosActivity extends ListaActivity {
                 t.accion = entregado ? "" : getString(R.string.marcar_entregado);
                 lista.add(t);
             }
-            tvDescripcion.setText(Utilidades.plural(this, R.plurals.n_canjes_pendientes, 1, canjes.size(), pendientes));
+            tvDescripcion.setText(getString(R.string.dos_datos, Utilidades.plural(this, R.plurals.n_canjes, 1, canjes.size()),
+                    Utilidades.plural(this, R.plurals.n_pendientes, 1, pendientes)));
             mostrar(lista, getString(R.string.sin_canjes_admin));
         }
     }

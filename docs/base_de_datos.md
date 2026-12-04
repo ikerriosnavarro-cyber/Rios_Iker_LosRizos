@@ -99,8 +99,8 @@ Algunas reglas no se pueden poner como `CHECK` porque dependen de otras tablas. 
 - **Plazas**: `reservar()` no deja reservar una clase llena. En ese caso se ofrece la lista de espera.
 - **Lista de espera**: al cancelar, `cancelarReserva()` da la plaza al primero de la cola y le avisa.
   Lo hace dentro de una **transacción**: o se hace todo o no se hace nada.
-- **Horarios sin choques**: `guardarClase()` no deja poner al mismo monitor ni la misma sala dos veces
-  el mismo día y a la misma hora.
+- **Horarios sin choques**: `guardarClase()` no deja poner al mismo monitor ni la misma sala en dos clases
+  que se pisen el mismo día (mira toda la duración de la clase, no solo la hora de inicio).
 - **Correo y colegiado repetidos**: `emailExiste()` y `colegiadoExiste()` se comprueban antes de guardar.
 - **Canjes**: `canjear()` mira el saldo, crea el canje y resta los puntos en una sola transacción.
 - **Puntos**: `otorgarPuntos()` da 100 puntos por hora de clase ya terminada (como la función de la web).

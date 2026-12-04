@@ -76,11 +76,10 @@ public class AdminInicioActivity extends PanelActivity {
         String[] meses = new String[mesActual];
         int[] acumulado = new int[mesActual];
         int suma = 0;
-        String[] nombresMes = new java.text.DateFormatSymbols(getResources().getConfiguration().getLocales().get(0)).getShortMonths();
         for (int m = 1; m <= mesActual; m++) {
             suma += bd.numero("SELECT COUNT(*) FROM clientes WHERE substr(fecha_alta, 1, 7) = ?", anio + "-" + (m < 10 ? "0" + m : "" + m));
             acumulado[m - 1] = suma;
-            meses[m - 1] = nombresMes[m - 1];
+            meses[m - 1] = Utilidades.mesCorto(this, m);
         }
         Utilidades.grafica(this, grafica(p), meses, acumulado, R.color.azul, "");
 

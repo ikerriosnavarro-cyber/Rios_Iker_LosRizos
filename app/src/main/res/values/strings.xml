@@ -356,10 +356,15 @@
         <item quantity="many">%1$d asistencias</item>
         <item quantity="other">%1$d asistencias</item>
     </plurals>
-    <plurals name="n_canjes_pendientes">
-        <item quantity="one">%1$d canje · %2$d pendientes</item>
-        <item quantity="many">%1$d canjes · %2$d pendientes</item>
-        <item quantity="other">%1$d canjes · %2$d pendientes</item>
+    <plurals name="n_canjes">
+        <item quantity="one">%1$d canje</item>
+        <item quantity="many">%1$d canjes</item>
+        <item quantity="other">%1$d canjes</item>
+    </plurals>
+    <plurals name="n_pendientes">
+        <item quantity="one">%1$d pendiente</item>
+        <item quantity="many">%1$d pendientes</item>
+        <item quantity="other">%1$d pendientes</item>
     </plurals>
     <plurals name="n_clases">
         <item quantity="one">%1$d clase</item>

@@ -352,10 +352,15 @@
         <item quantity="many">%1$d assistències</item>
         <item quantity="other">%1$d assistències</item>
     </plurals>
-    <plurals name="n_canjes_pendientes">
-        <item quantity="one">%1$d bescanvi · %2$d pendents</item>
-        <item quantity="many">%1$d bescanvis · %2$d pendents</item>
-        <item quantity="other">%1$d bescanvis · %2$d pendents</item>
+    <plurals name="n_canjes">
+        <item quantity="one">%1$d bescanvi</item>
+        <item quantity="many">%1$d bescanvis</item>
+        <item quantity="other">%1$d bescanvis</item>
+    </plurals>
+    <plurals name="n_pendientes">
+        <item quantity="one">%1$d pendent</item>
+        <item quantity="many">%1$d pendents</item>
+        <item quantity="other">%1$d pendents</item>
     </plurals>
     <plurals name="n_clases">
         <item quantity="one">%1$d classe</item>
