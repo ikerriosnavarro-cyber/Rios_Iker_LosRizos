@@ -41,7 +41,7 @@
     <string name="asignar_dieta">Assign diet</string>
     <string name="asignar_dieta_a">Assign diet to %1$s</string>
     <string name="asignar_plan">Assign plan</string>
-    <string name="asignar_plan_desc">Choose a client and a nutritionist to link them.</string>
+    <string name="asignar_plan_desc">The client is linked to the nutritionist who wrote the plan.</string>
     <string name="asistencia">Attendance</string>
     <string name="aun_sin_datos">No data yet</string>
     <string name="ausente">Absent</string>

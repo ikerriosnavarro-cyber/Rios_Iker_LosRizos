@@ -6,7 +6,9 @@ import android.app.TimePickerDialog;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
+import android.widget.AdapterView;
 import android.widget.EditText;
+import android.widget.Spinner;
 import android.widget.TextView;
 
 import com.example.rios_iker_losrizos.R;
@@ -84,6 +86,21 @@ public class Formulario {
             c.caja.setBackgroundResource(R.drawable.bg_campo);
         }
         return error == null;
+    }
+
+    // En una lista desplegable con "Selecciona…" en la posición 0: al elegir una opción buena
+    // se quita el texto rojo de error (igual que en las cajas mientras se escribe)
+    public static void quitarErrorAlElegir(Spinner lista, TextView error) {
+        lista.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> padre, View vista, int posicion, long id) {
+                if (posicion > 0) error.setVisibility(View.GONE);
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> padre) {
+            }
+        });
     }
 
     // ---------- Cajas de fecha y hora ----------

@@ -41,7 +41,7 @@
     <string name="asignar_dieta">Dieta esleitu</string>
     <string name="asignar_dieta_a">Dieta esleitu: %1$s</string>
     <string name="asignar_plan">Plana esleitu</string>
-    <string name="asignar_plan_desc">Aukeratu bezero bat eta nutrizionista bat lotzeko.</string>
+    <string name="asignar_plan_desc">Bezeroa planaren egile den nutrizionistari lotzen zaio.</string>
     <string name="asistencia">Asistentzia</string>
     <string name="aun_sin_datos">Daturik ez oraindik</string>
     <string name="ausente">Ez dago</string>

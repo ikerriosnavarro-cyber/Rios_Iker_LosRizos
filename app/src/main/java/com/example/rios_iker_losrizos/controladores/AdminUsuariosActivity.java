@@ -155,6 +155,8 @@ public abstract class AdminUsuariosActivity extends ListaActivity {
         }
         Utilidades.rellenarLista(this, spEspecialidad, especialidades);
         Utilidades.rellenarLista(this, spHorario, horarios);
+        Formulario.quitarErrorAlElegir(spEspecialidad, tvErrEsp);
+        Formulario.quitarErrorAlElegir(spHorario, tvErrHor);
 
         if (nuevo) {
             etNacimiento.setText(R.string.nacimiento_por_defecto);
