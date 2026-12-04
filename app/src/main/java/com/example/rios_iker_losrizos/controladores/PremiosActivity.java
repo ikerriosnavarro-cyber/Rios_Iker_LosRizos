@@ -42,14 +42,14 @@ public class PremiosActivity extends PanelActivity {
 
         // --- Tus puntos ---
         View tp = LayoutInflater.from(this).inflate(R.layout.tarjeta_puntos, c, false);
-        ((TextView) tp.findViewById(R.id.tvPuntos)).setText(getString(R.string.n_puntos, puntos));
+        ((TextView) tp.findViewById(R.id.tvPuntos)).setText(Utilidades.plural(this, R.plurals.n_puntos, 1, puntos));
         ((TextView) tp.findViewById(R.id.tvSiguiente)).setText(R.string.explicacion_puntos);
         ((TextView) tp.findViewById(R.id.tvIrPremios)).setText(R.string.tus_puntos);
         c.addView(tp);
         LinearLayout p = Utilidades.panel(this, c);
         if (siguiente != null) {
             Utilidades.texto(this, p, getString(R.string.siguiente_premio_dos_puntos, siguiente.nombre), 0);
-            Utilidades.texto(this, p, getString(R.string.te_faltan_n, siguiente.puntos - puntos), 2);
+            Utilidades.texto(this, p, Utilidades.plural(this, R.plurals.te_faltan_n, 1, siguiente.puntos - puntos), 2);
             ProgressBar pb = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
             pb.setMax(100);
             pb.setProgress(Math.min(100, puntos * 100 / siguiente.puntos));
@@ -65,9 +65,9 @@ public class PremiosActivity extends PanelActivity {
         for (Recompensa r : recompensas) {
             Tarjeta t = new Tarjeta(r.id, r.nombre);
             t.subtitulo = r.descripcion;
-            t.derecha = getString(R.string.n_puntos, r.puntos);
+            t.derecha = Utilidades.plural(this, R.plurals.n_puntos, 1, r.puntos);
             boolean alcanza = puntos >= r.puntos;
-            t.accion = alcanza ? getString(R.string.canjear) : getString(R.string.te_faltan_n, r.puntos - puntos);
+            t.accion = alcanza ? getString(R.string.canjear) : Utilidades.plural(this, R.plurals.te_faltan_n, 1, r.puntos - puntos);
             t.etiqueta = alcanza ? getString(R.string.disponible) : "";
             t.tono = "ok";
             t.apagada = !alcanza;
@@ -118,10 +118,10 @@ public class PremiosActivity extends PanelActivity {
 
     private void canjear(Recompensa r, int puntos) {
         if (puntos < r.puntos) {
-            Utilidades.toast(this, getString(R.string.te_faltan_n, r.puntos - puntos));
+            Utilidades.toast(this, Utilidades.plural(this, R.plurals.te_faltan_n, 1, r.puntos - puntos));
             return;
         }
-        Utilidades.confirmar(this, getString(R.string.canjear_pregunta), getString(R.string.canjear_desc, r.nombre, r.puntos),
+        Utilidades.confirmar(this, getString(R.string.canjear_pregunta), Utilidades.plural(this, R.plurals.canjear_desc, 2, r.nombre, r.puntos),
                 getString(R.string.canjear), () -> {
                     String codigo = bd.canjear(yo.idPerfil, r);
                     if (codigo == null) {

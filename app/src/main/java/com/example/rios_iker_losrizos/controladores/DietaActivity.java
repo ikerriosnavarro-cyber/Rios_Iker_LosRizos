@@ -51,7 +51,7 @@ public class DietaActivity extends ListaActivity {
         if (dieta == null) return;
         int dia = spFiltro1.getSelectedItemPosition();
         comidas = bd.comidasDeDieta(dieta.id);
-        tvDescripcion.setText(dieta.objetivo + " · " + getString(R.string.n_comidas, comidas.size()));
+        tvDescripcion.setText(getString(R.string.dos_datos, dieta.objetivo, Utilidades.plural(this, R.plurals.n_comidas, 1, comidas.size())));
         ArrayList<Tarjeta> lista = new ArrayList<>();
         for (Comida k : comidas) {
             if (dia > 0 && k.diaSemana != dia) continue;

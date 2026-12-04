@@ -1,5 +1,6 @@
 package com.example.rios_iker_losrizos.controladores;
 
+import java.util.Locale;
 import com.example.rios_iker_losrizos.R;
 import com.example.rios_iker_losrizos.adaptadores.Tarjeta;
 import com.example.rios_iker_losrizos.modelo.Clase;
@@ -47,15 +48,15 @@ public class MonitorAlumnosActivity extends ListaActivity {
                 if (r.estado.equals("asistio")) cuentas.get(r.clienteId)[1]++;
             }
         }
-        tvDescripcion.setText(getString(R.string.n_alumnos_inscritos, alumnos.size()));
-        String b = etBuscar.getText().toString().trim().toLowerCase();
+        tvDescripcion.setText(Utilidades.plural(this, R.plurals.n_alumnos_inscritos, 1, alumnos.size()));
+        String b = etBuscar.getText().toString().trim().toLowerCase(Locale.getDefault());
         ArrayList<Tarjeta> lista = new ArrayList<>();
         for (Integer id : alumnos.keySet()) {
             Tarjeta t = alumnos.get(id);
-            if (!(t.titulo + " " + t.subtitulo).toLowerCase().contains(b)) continue;
-            t.etiqueta = getString(R.string.n_clases, cuentas.get(id)[0]);
+            if (!(t.titulo + " " + t.subtitulo).toLowerCase(Locale.getDefault()).contains(b)) continue;
+            t.etiqueta = Utilidades.plural(this, R.plurals.n_clases, 1, cuentas.get(id)[0]);
             t.tono = "primary";
-            t.etiqueta2 = getString(R.string.n_asistencias, cuentas.get(id)[1]);
+            t.etiqueta2 = Utilidades.plural(this, R.plurals.n_asistencias, 1, cuentas.get(id)[1]);
             t.tono2 = "ok";
             lista.add(t);
         }

@@ -36,7 +36,7 @@ public class NutriInicioActivity extends PanelActivity {
         c.addView(stats);
         Utilidades.estadisticas(this, stats, new String[][]{
                 {getString(R.string.clientes_activos), String.valueOf(activos),
-                        pendientes > 0 ? getString(R.string.n_solicitudes, pendientes) : "", ""},
+                        pendientes > 0 ? Utilidades.plural(this, R.plurals.n_solicitudes, 1, pendientes) : "", ""},
                 {getString(R.string.dietas_activas), String.valueOf(dietas), "", ""},
                 {getString(R.string.anotaciones_hoy), String.valueOf(anotaciones), "", ""},
         });

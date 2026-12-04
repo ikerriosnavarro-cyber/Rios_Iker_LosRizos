@@ -90,7 +90,7 @@ public class AdminHorariosActivity extends ListaActivity {
         ArrayList<String> na = new ArrayList<>(), nm = new ArrayList<>(), ns = new ArrayList<>();
         for (Actividad a : actividades) na.add(a.nombre);
         for (Usuario m : monitores) nm.add(m.nombreCompleto() + (m.activo() ? "" : " (" + getString(R.string.inactivo) + ")"));
-        for (Sala s : salas) ns.add(s.nombre + " · " + getString(R.string.n_plazas, s.capacidad));
+        for (Sala s : salas) ns.add(s.nombre + " · " + Utilidades.plural(this, R.plurals.n_plazas, 1, s.capacidad));
         Utilidades.rellenarLista(this, spActividad, na);
         Utilidades.rellenarLista(this, spMonitor, nm);
         Utilidades.rellenarLista(this, spSala, ns);
@@ -99,8 +99,8 @@ public class AdminHorariosActivity extends ListaActivity {
         if (nueva) {
             int dia = spFiltro1.getSelectedItemPosition();
             spDia.setSelection(dia > 0 ? dia - 1 : 0);
-            etHora.setText("10:00");
-            etCapacidad.setText("15");
+            etHora.setText(R.string.hora_por_defecto);
+            etCapacidad.setText(String.valueOf(15));
         } else {
             for (int i = 0; i < actividades.size(); i++) if (actividades.get(i).id == k.actividadId) spActividad.setSelection(i);
             for (int i = 0; i < monitores.size(); i++) if (monitores.get(i).idPerfil == k.monitorId) spMonitor.setSelection(i);

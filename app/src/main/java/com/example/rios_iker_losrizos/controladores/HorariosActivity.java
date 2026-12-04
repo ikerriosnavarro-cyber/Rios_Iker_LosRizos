@@ -54,7 +54,7 @@ public class HorariosActivity extends PanelActivity {
                 View fila = LayoutInflater.from(this).inflate(R.layout.fila_horario, p, false);
                 ((TextView) fila.findViewById(R.id.tvActividadFila)).setText(k.actividad);
                 ((TextView) fila.findViewById(R.id.tvHoraFila)).setText(k.horaInicio);
-                ((TextView) fila.findViewById(R.id.tvDatosFila)).setText(k.monitor + " · " + k.sala);
+                ((TextView) fila.findViewById(R.id.tvDatosFila)).setText(getString(R.string.dos_datos, k.monitor, k.sala));
                 TarjetaAdapter.ponerEtiqueta(fila.findViewById(R.id.tvEtiquetaFila),
                         k.completa() ? getString(R.string.completa) : getString(R.string.libres_de, k.libres(), k.capacidad),
                         k.completa() ? "bad" : k.ultimasPlazas() ? "warn" : "ok");

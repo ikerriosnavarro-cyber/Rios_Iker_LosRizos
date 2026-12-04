@@ -57,11 +57,11 @@ public abstract class AdminUsuariosActivity extends ListaActivity {
             int e = spFiltro1.getSelectedItemPosition();
             usuarios = bd.listaClientes(b, e == 1 ? "activo" : e == 2 ? "inactivo" : "");
             total = bd.numero("SELECT COUNT(*) FROM clientes");
-            tvDescripcion.setText(getString(R.string.n_clientes_registrados, total));
+            tvDescripcion.setText(Utilidades.plural(this, R.plurals.n_clientes_registrados, 1, total));
         } else {
             usuarios = bd.listaMonitores(b);
             total = bd.numero("SELECT COUNT(*) FROM monitores");
-            tvDescripcion.setText(getString(R.string.n_monitores_plantilla, total));
+            tvDescripcion.setText(Utilidades.plural(this, R.plurals.n_monitores_plantilla, 1, total));
         }
         ArrayList<Tarjeta> lista = new ArrayList<>();
         for (Usuario u : usuarios) {
@@ -157,7 +157,7 @@ public abstract class AdminUsuariosActivity extends ListaActivity {
         Utilidades.rellenarLista(this, spHorario, horarios);
 
         if (nuevo) {
-            etNacimiento.setText("1995-01-01");
+            etNacimiento.setText(R.string.nacimiento_por_defecto);
             etAlta.setText(Utilidades.hoy());
             spHorario.setSelection(2); // "Lunes a viernes, 09:00 - 17:00", como en la web
         } else {

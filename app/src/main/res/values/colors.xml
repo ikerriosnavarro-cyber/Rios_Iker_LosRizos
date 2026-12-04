@@ -2,7 +2,6 @@
 <!-- Colores sacados de styles.css de la web (estaban en oklch y los he pasado a hexadecimal) -->
 <resources>
     <color name="white">#FFFFFFFF</color>
-    <color name="black">#FF000000</color>
 
     <!-- primary: naranja de Los Rizos -->
     <color name="naranja">#EB5708</color>
@@ -25,7 +24,6 @@
     <color name="rojo">#E7000B</color>
     <color name="rojo_suave">#FDE4E4</color>
     <color name="azul">#3B5BA9</color>
-    <color name="azul_suave">#E6EBF6</color>
     <!-- degradado sobre la foto del login -->
     <color name="velo_fuerte">#E6151D2D</color>
     <color name="velo_suave">#40151D2D</color>

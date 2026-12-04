@@ -66,7 +66,7 @@ public class MiHorarioActivity extends PanelActivity {
         tabla.addView(cab);
         cab.addView(new TextView(a), new LinearLayout.LayoutParams(Utilidades.dp(a, 48), -2));
         for (int d = 1; d <= 7; d++) {
-            TextView tv = celda(a, cab, Utilidades.diaCorto(a, d).toUpperCase(), ancho, Utilidades.dp(a, 26));
+            TextView tv = celda(a, cab, Utilidades.diaCorto(a, d).toUpperCase(Locale.getDefault()), ancho, Utilidades.dp(a, 26));
             tv.setTypeface(android.graphics.Typeface.MONOSPACE, android.graphics.Typeface.BOLD);
             tv.setTextColor(a.getColor(d == hoy ? R.color.naranja : R.color.texto_suave));
             if (d == hoy) tv.setBackgroundResource(R.drawable.etiqueta_primary);

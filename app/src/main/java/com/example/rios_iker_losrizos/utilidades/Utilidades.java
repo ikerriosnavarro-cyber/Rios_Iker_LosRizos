@@ -242,7 +242,7 @@ public class Utilidades {
         ((TextView) a.findViewById(R.id.tvAvatarLateral)).setText(iniciales(u.nombre, u.apellidos));
         ((TextView) a.findViewById(R.id.tvNombreLateral)).setText(u.nombreCompleto());
         TextView tvIdioma = a.findViewById(R.id.tvIdiomaLateral);
-        tvIdioma.setText(a.getString(R.string.idioma) + ": " + nombreIdiomaActual(a));
+        tvIdioma.setText(a.getString(R.string.dato_idioma, nombreIdiomaActual(a)));
         tvIdioma.setOnClickListener(v -> elegirIdioma(a));
         a.findViewById(R.id.filaSalir).setOnClickListener(v -> preguntarSalir(a));
     }
@@ -259,7 +259,7 @@ public class Utilidades {
     public static String iniciales(String nombre, String apellidos) {
         String n = nombre.isEmpty() ? "" : nombre.substring(0, 1);
         String a = apellidos.isEmpty() ? "" : apellidos.substring(0, 1);
-        return (n + a).toUpperCase();
+        return (n + a).toUpperCase(Locale.getDefault());
     }
 
     public static void preguntarSalir(Activity a) {
@@ -375,6 +375,13 @@ public class Utilidades {
     // AVISOS
     // ==================================================================
 
+    // Texto con singular y plural ("1 clase" / "3 clases").
+    // posicion dice cuál de los datos es el número que decide (1 = el primero).
+    public static String plural(Context c, int id, int posicion, Object... datos) {
+        int cantidad = ((Number) datos[posicion - 1]).intValue();
+        return c.getResources().getQuantityString(id, cantidad, datos);
+    }
+
     // Mensaje corto abajo (los toast de la web)
     public static void toast(Context c, String texto) {
         Toast.makeText(c, texto, Toast.LENGTH_LONG).show();
@@ -461,7 +468,7 @@ public class Utilidades {
             fila.addView(pista, new LinearLayout.LayoutParams(0, -2, 1));
 
             TextView valor = new TextView(a);
-            valor.setText(valores[i] + sufijo);
+            valor.setText(a.getString(R.string.valor_sufijo, valores[i], sufijo));
             valor.setTextSize(12);
             valor.setTypeface(android.graphics.Typeface.MONOSPACE, android.graphics.Typeface.BOLD);
             valor.setTextColor(a.getColor(R.color.marino));
@@ -607,7 +614,7 @@ public class Utilidades {
         });
     }
 
-    // Crea un botón con uno de los estilos de la web (R.layout.boton, boton_suave, boton_peligro u boton_oscuro)
+    // Crea un botón con uno de los estilos de la web (R.layout.boton, boton_suave o boton_peligro)
     public static android.widget.Button boton(Activity a, LinearLayout contenedor, String texto, int estilo, View.OnClickListener accion) {
         android.widget.Button b = (android.widget.Button) LayoutInflater.from(a).inflate(estilo, contenedor, false);
         b.setText(texto);

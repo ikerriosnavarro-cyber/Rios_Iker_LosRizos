@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Barra lateral de los paneles (aside de AppShell en la web) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/lateral"
     android:layout_width="280dp"
     android:layout_height="match_parent"
     android:layout_gravity="start"
     android:background="@color/tarjeta"
+    tools:ignore="Overdraw"
     android:clickable="true"
     android:focusable="true"
     android:orientation="vertical">
@@ -89,7 +92,7 @@
         android:paddingBottom="12dp"
         android:textColor="@color/marino"
         android:textSize="13sp"
-        android:drawableStart="@drawable/ic_idioma" />
+        app:drawableStartCompat="@drawable/ic_idioma" />
 
     <!-- Usuario y cerrar sesión -->
     <LinearLayout

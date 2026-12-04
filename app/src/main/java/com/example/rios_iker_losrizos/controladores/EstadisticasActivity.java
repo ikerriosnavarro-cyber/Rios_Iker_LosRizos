@@ -56,7 +56,7 @@ public class EstadisticasActivity extends PanelActivity {
                 {getString(R.string.reservas_totales), String.valueOf(total), "", ""},
                 {getString(R.string.ocupacion_media), ocupacion + "%", "", String.valueOf(ocupacion)},
                 {getString(R.string.asistencia), asistencia + "%", "", String.valueOf(asistencia)},
-                {getString(R.string.cancelaciones), cancelacion + "%", getString(R.string.n_reservas, canceladas), ""},
+                {getString(R.string.cancelaciones), cancelacion + "%", Utilidades.plural(this, R.plurals.n_reservas, 1, canceladas), ""},
         });
 
         // Reservas por día

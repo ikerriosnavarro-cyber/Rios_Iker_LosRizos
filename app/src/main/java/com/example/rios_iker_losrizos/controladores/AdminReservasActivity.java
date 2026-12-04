@@ -77,7 +77,7 @@ public class AdminReservasActivity extends ListaActivity {
         int a = spFiltro1.getSelectedItemPosition(), m = spFiltro2.getSelectedItemPosition(), e = spFiltro3.getSelectedItemPosition();
         reservas = bd.listaReservas(etBuscar.getText().toString(), a <= 0 ? 0 : actividades.get(a - 1).id,
                 m <= 0 ? 0 : monitores.get(m - 1).idPerfil, e <= 0 ? "" : ESTADOS[e - 1], etFecha.getText().toString());
-        tvDescripcion.setText(getString(R.string.n_reservas_encontradas, reservas.size(), bd.numero("SELECT COUNT(*) FROM reservas")));
+        tvDescripcion.setText(Utilidades.plural(this, R.plurals.n_reservas_encontradas, 2, reservas.size(), bd.numero("SELECT COUNT(*) FROM reservas")));
         ArrayList<Tarjeta> lista = new ArrayList<>();
         for (Reserva r : reservas) {
             Tarjeta t = Tarjetas.reserva(this, r);

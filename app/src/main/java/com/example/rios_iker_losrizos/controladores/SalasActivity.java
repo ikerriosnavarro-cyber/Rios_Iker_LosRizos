@@ -38,13 +38,13 @@ public class SalasActivity extends ListaActivity {
     @Override
     protected void cargar() {
         salas = bd.listaSalas();
-        tvDescripcion.setText(getString(R.string.n_espacios, salas.size()));
+        tvDescripcion.setText(Utilidades.plural(this, R.plurals.n_espacios, 1, salas.size()));
         ArrayList<Tarjeta> lista = new ArrayList<>();
         for (Sala s : salas) {
             Tarjeta t = new Tarjeta(s.id, s.nombre);
             t.subtitulo = getString(R.string.plazas_ubicacion, s.capacidad, s.ubicacion);
             t.detalle = s.equipamiento;
-            t.fecha = getString(R.string.n_clases_programadas, bd.clasesDeSala(s.id));
+            t.fecha = Utilidades.plural(this, R.plurals.n_clases_programadas, 1, bd.clasesDeSala(s.id));
             boolean abierta = s.estado.equals("activo");
             t.etiqueta = getString(abierta ? R.string.operativa : R.string.cerrada);
             t.tono = abierta ? "ok" : "neutro";
@@ -79,7 +79,7 @@ public class SalasActivity extends ListaActivity {
         Spinner spEstado = v.findViewById(R.id.spEstado);
         Utilidades.rellenarLista(this, spEstado, Arrays.asList(getString(R.string.operativa), getString(R.string.cerrada)));
         if (nueva) {
-            etCapacidad.setText("20");
+            etCapacidad.setText(String.valueOf(20));
             etUbicacion.setText(R.string.planta_baja);
         } else {
             etNombre.setText(s.nombre);

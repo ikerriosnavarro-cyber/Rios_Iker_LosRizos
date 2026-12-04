@@ -43,7 +43,7 @@ public class ActividadesActivity extends ListaActivity {
     @Override
     protected void cargar() {
         actividades = bd.listaActividades();
-        tvDescripcion.setText(getString(R.string.n_actividades_catalogo, actividades.size()));
+        tvDescripcion.setText(Utilidades.plural(this, R.plurals.n_actividades_catalogo, 1, actividades.size()));
         ArrayList<Tarjeta> lista = new ArrayList<>();
         for (Actividad a : actividades) {
             Tarjeta t = new Tarjeta(a.id, a.nombre);
@@ -91,8 +91,8 @@ public class ActividadesActivity extends ListaActivity {
         Utilidades.rellenarLista(this, spNivel, Arrays.asList(getResources().getStringArray(R.array.niveles)));
         Utilidades.rellenarLista(this, spEstado, Arrays.asList(getString(R.string.activa), getString(R.string.inactiva)));
         if (nueva) { // valores iniciales de la web
-            etDuracion.setText("55");
-            etCapacidad.setText("15");
+            etDuracion.setText(String.valueOf(55));
+            etCapacidad.setText(String.valueOf(15));
             spNivel.setSelection(1);
             spImagen.setSelection(3);
         } else {

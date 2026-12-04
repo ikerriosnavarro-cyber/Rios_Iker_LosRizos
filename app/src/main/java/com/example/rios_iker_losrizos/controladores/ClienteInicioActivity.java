@@ -45,10 +45,10 @@ public class ClienteInicioActivity extends PanelActivity {
             }
         }
         View tp = LayoutInflater.from(this).inflate(R.layout.tarjeta_puntos, c, false);
-        ((TextView) tp.findViewById(R.id.tvPuntos)).setText(getString(R.string.n_puntos, puntos));
+        ((TextView) tp.findViewById(R.id.tvPuntos)).setText(Utilidades.plural(this, R.plurals.n_puntos, 1, puntos));
         ((TextView) tp.findViewById(R.id.tvSiguiente)).setText(siguiente == null ? getString(R.string.todos_premios)
-                : getString(R.string.siguiente_premio_faltan, siguiente.nombre, siguiente.puntos - puntos));
-        ((TextView) tp.findViewById(R.id.tvIrPremios)).setText(getString(R.string.premios) + " →");
+                : Utilidades.plural(this, R.plurals.siguiente_premio_faltan, 2, siguiente.nombre, siguiente.puntos - puntos));
+        ((TextView) tp.findViewById(R.id.tvIrPremios)).setText(R.string.premios_flecha);
         tp.setOnClickListener(v -> startActivity(new Intent(this, PremiosActivity.class)));
         c.addView(tp);
 
@@ -82,7 +82,7 @@ public class ClienteInicioActivity extends PanelActivity {
         // --- Saludo ---
         LinearLayout saludo = Utilidades.panel(this, c);
         Utilidades.texto(this, saludo, getString(R.string.hola_nombre, yo.nombre), 1);
-        Utilidades.texto(this, saludo, getString(R.string.cliente_saludo, yo.nombreCompleto(), activas), 2);
+        Utilidades.texto(this, saludo, Utilidades.plural(this, R.plurals.cliente_saludo, 2, yo.nombreCompleto(), activas), 2);
 
         // --- Estadísticas ---
         Reserva proxima = proximas.isEmpty() ? null : proximas.get(0);
@@ -96,7 +96,7 @@ public class ClienteInicioActivity extends PanelActivity {
                 {getString(R.string.reservas_hoy), String.valueOf(deHoy), "", ""},
                 {getString(R.string.reservas_este_mes), String.valueOf(esteMes), "", ""},
                 {getString(R.string.actividad_favorita), favorita,
-                        maxVeces == 0 ? getString(R.string.aun_sin_datos) : getString(R.string.n_reservas, maxVeces), ""},
+                        maxVeces == 0 ? getString(R.string.aun_sin_datos) : Utilidades.plural(this, R.plurals.n_reservas, 1, maxVeces), ""},
         });
 
         // --- Tu próxima reserva ---

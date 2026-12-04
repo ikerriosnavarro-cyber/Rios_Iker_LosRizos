@@ -46,7 +46,7 @@ public class ClasesActivity extends ListaActivity {
         int act = spFiltro2.getSelectedItemPosition();
         int actividadId = act <= 0 ? 0 : actividades.get(act - 1).id;
         clases = bd.listaClases(Math.max(0, dia), actividadId, 0, etBuscar.getText().toString());
-        tvDescripcion.setText(getString(R.string.n_clases_semana, clases.size()));
+        tvDescripcion.setText(Utilidades.plural(this, R.plurals.n_clases_semana, 1, clases.size()));
 
         ArrayList<Tarjeta> lista = new ArrayList<>();
         int cliente = yo.idPerfil;

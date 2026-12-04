@@ -59,7 +59,7 @@ public class TarjetaAdapter extends ArrayAdapter<Tarjeta> {
             pb.setProgress(porcentaje);
             int color = porcentaje >= 100 ? R.color.rojo : (t.capacidad - t.ocupadas <= 2 ? R.color.ambar : R.color.verde);
             pb.setProgressTintList(ColorStateList.valueOf(getContext().getColor(color)));
-            ((TextView) convertView.findViewById(R.id.tvPlazas)).setText(t.ocupadas + "/" + t.capacidad);
+            ((TextView) convertView.findViewById(R.id.tvPlazas)).setText(getContext().getString(R.string.fraccion, t.ocupadas, t.capacidad));
         } else {
             filaBarra.setVisibility(View.GONE);
         }
