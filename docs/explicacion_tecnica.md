@@ -153,7 +153,8 @@ Si estuviera en el código, cualquiera que viera el repositorio la tendría. Por
    generada `BuildConfig` (`buildFeatures { buildConfig = true }`). El código solo usa
    `BuildConfig.MAIL_USER` y `BuildConfig.MAIL_APP_PASSWORD`.
 3. Ojo: el APK compilado sí lleva la contraseña dentro. **No compartas el APK** compilado con tus datos;
-   para entregar la app sin ellos, deja las dos líneas vacías y vuelve a compilar.
+   para entregar la app sin ellos, compila con `gradlew assembleRelease -PMAIL_USER= -PMAIL_APP_PASSWORD=`
+   (lo que se pasa con `-P` tiene preferencia sobre `local.properties`).
 
 ### Cómo funciona en la app
 

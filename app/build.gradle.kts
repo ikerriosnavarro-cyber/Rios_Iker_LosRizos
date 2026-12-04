@@ -10,8 +10,10 @@ val propiedadesLocales = Properties().apply {
     val archivo = rootProject.file("local.properties")
     if (archivo.exists()) archivo.inputStream().use { load(it) }
 }
+// Al compilar se pueden cambiar con -PMAIL_USER= -PMAIL_APP_PASSWORD= (vacíos = APK de entrega sin el correo)
 fun datoCorreo(clave: String): String {
-    val valor = propiedadesLocales.getProperty(clave, "").replace(" ", "") // la contraseña de Google viene con espacios
+    val leido = providers.gradleProperty(clave).orNull ?: propiedadesLocales.getProperty(clave, "")
+    val valor = leido.replace(" ", "") // la contraseña de Google viene con espacios
     return "\"" + valor.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
 }
 
