@@ -536,7 +536,7 @@ public class Consultas {
     public ArrayList<Clase> listaClases(int dia, int actividadId, int monitorId, String busqueda) {
         ArrayList<Clase> lista = new ArrayList<>();
         Cursor c = leer().rawQuery(SELECT_CLASE
-                        + "WHERE (? = 0 OR c.dia_semana = ?) AND (? = 0 OR c.actividad_id = ?) AND (? = 0 OR c.monitor_id = ?) "
+                        + "WHERE (CAST(? AS INTEGER) = 0 OR c.dia_semana = ?) AND (CAST(? AS INTEGER) = 0 OR c.actividad_id = ?) AND (CAST(? AS INTEGER) = 0 OR c.monitor_id = ?) "
                         + "AND lower(a.nombre) LIKE ? ORDER BY c.dia_semana, c.hora_inicio",
                 new String[]{s(dia), s(dia), s(actividadId), s(actividadId), s(monitorId), s(monitorId),
                         "%" + busqueda.trim().toLowerCase(Locale.ROOT) + "%"});
@@ -676,8 +676,8 @@ public class Consultas {
     public ArrayList<Reserva> listaReservas(String busqueda, int actividadId, int monitorId, String estado, String fecha) {
         ArrayList<Reserva> lista = new ArrayList<>();
         Cursor c = leer().rawQuery(SELECT_RESERVA
-                        + "WHERE lower(uc.nombre || ' ' || uc.apellidos || ' ' || uc.email) LIKE ? AND (? = 0 OR c.actividad_id = ?) "
-                        + "AND (? = 0 OR c.monitor_id = ?) AND (? = '' OR r.estado = ?) AND (? = '' OR c.fecha = ?) "
+                        + "WHERE lower(uc.nombre || ' ' || uc.apellidos || ' ' || uc.email) LIKE ? AND (CAST(? AS INTEGER) = 0 OR c.actividad_id = ?) "
+                        + "AND (CAST(? AS INTEGER) = 0 OR c.monitor_id = ?) AND (? = '' OR r.estado = ?) AND (? = '' OR c.fecha = ?) "
                         + "ORDER BY r.creada_en DESC, r.id DESC",
                 new String[]{"%" + busqueda.trim().toLowerCase(Locale.ROOT) + "%", s(actividadId), s(actividadId), s(monitorId), s(monitorId),
                         estado, estado, fecha, fecha});
@@ -955,7 +955,7 @@ public class Consultas {
         ArrayList<String[]> lista = new ArrayList<>();
         Cursor c = leer().rawQuery("SELECT k.id, k.codigo, r.nombre, u.nombre || ' ' || u.apellidos, k.creado_en, k.estado "
                         + "FROM canjes k JOIN recompensas r ON r.id = k.recompensa_id JOIN clientes cl ON cl.id = k.cliente_id "
-                        + "JOIN usuarios u ON u.id = cl.usuario_id WHERE (? = 0 OR k.cliente_id = ?) AND lower(k.codigo) LIKE ? "
+                        + "JOIN usuarios u ON u.id = cl.usuario_id WHERE (CAST(? AS INTEGER) = 0 OR k.cliente_id = ?) AND lower(k.codigo) LIKE ? "
                         + "ORDER BY k.id DESC",
                 new String[]{s(clienteId), s(clienteId), "%" + busquedaCodigo.trim().toLowerCase(Locale.ROOT) + "%"});
         while (c.moveToNext()) {
@@ -1027,7 +1027,7 @@ public class Consultas {
     public ArrayList<Dieta> dietasDeNutri(int nutriId, boolean soloActivas) {
         ArrayList<Dieta> lista = new ArrayList<>();
         Cursor c = leer().rawQuery("SELECT id, nutricionista_id, nombre, objetivo, observaciones, estado FROM dietas "
-                + "WHERE (? = 0 OR nutricionista_id = ?) " + (soloActivas ? "AND estado = 'activa' " : "") + "ORDER BY id",
+                + "WHERE (CAST(? AS INTEGER) = 0 OR nutricionista_id = ?) " + (soloActivas ? "AND estado = 'activa' " : "") + "ORDER BY id",
                 new String[]{s(nutriId), s(nutriId)});
         while (c.moveToNext()) lista.add(leerDieta(c));
         c.close();
@@ -1214,7 +1214,7 @@ public class Consultas {
     public ArrayList<String[]> seguimientos(int clienteId, int nutriId) {
         ArrayList<String[]> lista = new ArrayList<>();
         Cursor c = leer().rawQuery("SELECT creado_en, comentario FROM seguimientos_nutricion WHERE cliente_id = ? "
-                + "AND (? = 0 OR nutricionista_id = ?) ORDER BY creado_en DESC, id DESC", new String[]{s(clienteId), s(nutriId), s(nutriId)});
+                + "AND (CAST(? AS INTEGER) = 0 OR nutricionista_id = ?) ORDER BY creado_en DESC, id DESC", new String[]{s(clienteId), s(nutriId), s(nutriId)});
         while (c.moveToNext()) lista.add(new String[]{c.getString(0), c.getString(1)});
         c.close();
         return lista;

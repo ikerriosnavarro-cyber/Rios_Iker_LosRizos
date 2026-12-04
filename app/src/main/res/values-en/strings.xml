@@ -234,7 +234,7 @@
     <string name="estado_no_asistio">Did not attend</string>
     <string name="estado_reservas">Booking status</string>
     <string name="evolucion_clientes">Client growth</string>
-    <string name="explicacion_puntos">Earn 10 points for every class you attend.</string>
+    <string name="explicacion_puntos">You earn 100 points for every hour of booked and completed class.</string>
     <string name="fecha">Date</string>
     <string name="fecha_alta">Sign-up date</string>
     <string name="fecha_nacimiento">Date of birth</string>
@@ -293,7 +293,7 @@
     <string name="login_retos">Challenges and rewards for clients: earn points with every class.</string>
     <string name="login_texto">Group classes, qualified instructors and equipped rooms. Manage your bookings, timetables and challenges from one panel.</string>
     <string name="login_titular">Train, book and progress with us</string>
-    <string name="los_alimentos">The food</string>
+    <string name="los_alimentos">The food list</string>
     <string name="marca_cumplidas">Tick the meals you have followed</string>
     <string name="marcar_entregado">Mark delivered</string>
     <string name="marcar_leidas">Mark all as read</string>
@@ -374,10 +374,6 @@
     <plurals name="n_comidas">
         <item quantity="one">%1$d meal</item>
         <item quantity="other">%1$d meals</item>
-    </plurals>
-    <plurals name="n_comidas_clientes">
-        <item quantity="one">%1$d meals · %2$d client</item>
-        <item quantity="other">%1$d meals · %2$d clients</item>
     </plurals>
     <plurals name="n_completas">
         <item quantity="one">%1$d full</item>
@@ -470,7 +466,7 @@
     <string name="ok_actividad_eliminada">Activity deleted</string>
     <string name="ok_actividad_guardada">Activity saved</string>
     <string name="ok_anotacion_eliminada">Entry deleted</string>
-    <string name="ok_ausente">%1$s marked as absent</string>
+    <string name="ok_ausente">%1$s: absent</string>
     <string name="ok_cancelada">Booking cancelled</string>
     <string name="ok_cancelada_espera">Booking cancelled. The place goes to the first person on the waiting list.</string>
     <string name="ok_canje">Your redemption code is %1$s. Show it at reception to collect the reward.</string>
@@ -508,7 +504,7 @@
     <string name="ok_password_cambiada_larga">Your password has been changed. You can now sign in with the new one.</string>
     <string name="ok_perfil">Profile updated</string>
     <string name="ok_plan_asignado">Plan assigned</string>
-    <string name="ok_presente">%1$s marked as present</string>
+    <string name="ok_presente">%1$s: present</string>
     <string name="ok_recompensa">Reward saved</string>
     <string name="ok_reserva">Booking confirmed: %1$s</string>
     <string name="ok_reserva_marcada">Booking marked as “%1$s”</string>
@@ -541,7 +537,10 @@
     <string name="proxima_hora_libre">Next free hour</string>
     <string name="proxima_reserva">Next booking</string>
     <string name="proximas">Upcoming</string>
-    <string name="proximas_historial" tools:ignore="PluralsCandidate">%1$d upcoming · %2$d in history</string>
+    <plurals name="proximas_historial">
+        <item quantity="one">%1$d upcoming · %2$d in history</item>
+        <item quantity="other">%1$d upcoming · %2$d in history</item>
+    </plurals>
     <string name="puntos">Points</string>
     <string name="quieres_reservar">Do you want to book this class?</string>
     <string name="recompensas">Rewards</string>
@@ -715,6 +714,10 @@
     <string name="ya_reservada">Already booked</string>
     <string name="dato_idioma">Language: %1$s</string>
     <string name="premios_flecha">Rewards →</string>
+    <plurals name="n_clientes">
+        <item quantity="one">%1$d client</item>
+        <item quantity="other">%1$d clients</item>
+    </plurals>
     <!-- Días de la semana (1 = lunes) -->
     <string-array name="dias">
         <item>Monday</item>

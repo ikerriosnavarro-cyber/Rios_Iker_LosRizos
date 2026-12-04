@@ -114,9 +114,20 @@ public class Utilidades {
         }
         EdgeToEdge.enable(a);
         a.setContentView(layout);
-        ViewCompat.setOnApplyWindowInsetsListener(a.findViewById(R.id.main), (v, insets) -> {
+        // El DrawerLayout no hace caso a su propio padding, así que el hueco de las barras
+        // del sistema se deja dentro de cada hijo (el contenido y el menú lateral)
+        DrawerLayout raiz = a.findViewById(R.id.main);
+        ViewCompat.setOnApplyWindowInsetsListener(raiz, (v, insets) -> {
             Insets barras = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime());
-            v.setPadding(barras.left, barras.top, barras.right, barras.bottom);
+            for (int i = 0; i < raiz.getChildCount(); i++) {
+                View hijo = raiz.getChildAt(i);
+                int[] base = (int[]) hijo.getTag(R.id.main);
+                if (base == null) {
+                    base = new int[]{hijo.getPaddingLeft(), hijo.getPaddingTop(), hijo.getPaddingRight(), hijo.getPaddingBottom()};
+                    hijo.setTag(R.id.main, base);
+                }
+                hijo.setPadding(base[0] + barras.left, base[1] + barras.top, base[2] + barras.right, base[3] + barras.bottom);
+            }
             return insets;
         });
 
@@ -401,7 +412,7 @@ public class Utilidades {
                 .setTitle(titulo)
                 .setMessage(texto)
                 .setPositiveButton(boton, (d, w) -> accion.run())
-                .setNegativeButton(R.string.cancelar, null)
+                .setNegativeButton(R.string.volver, null)
                 .show();
     }
 
@@ -434,7 +445,7 @@ public class Utilidades {
                 ((TextView) cuadro.findViewById(R.id.tvValorStat)).setTextColor(a.getColor(R.color.naranja));
             }
             LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) cuadro.getLayoutParams();
-            if (i % 2 == 0) lp.setMarginEnd(dp(a, 10));
+            if (i % 2 == 0 && i + 1 < datos.length) lp.setMarginEnd(dp(a, 10));
             fila.addView(cuadro);
             // Si el número de datos es impar, el último ocupa la fila entera
         }
@@ -478,9 +489,9 @@ public class Utilidades {
         }
     }
 
-    // Pinta tarjetas dentro de un LinearLayout (para listas cortas dentro de un ScrollView)
+    // Añade tarjetas al final de un LinearLayout (para listas cortas dentro de un ScrollView).
+    // No borra lo que ya hubiera en el contenedor.
     public static void pintarTarjetas(Activity a, LinearLayout contenedor, ArrayList<Tarjeta> lista, IntConsumer alPulsar) {
-        contenedor.removeAllViews();
         TarjetaAdapter adaptador = new TarjetaAdapter(a, lista);
         for (int i = 0; i < lista.size(); i++) {
             View v = adaptador.getView(i, null, contenedor);
@@ -610,7 +621,12 @@ public class Utilidades {
         }
         grupo.setOnCheckedChangeListener((g, id) -> {
             View rb = g.findViewById(id);
-            if (rb != null) alCambiar.accept((Integer) rb.getTag());
+            if (rb == null) return;
+            // Si las pestañas están dentro de un scroll horizontal, se enseña entera la elegida
+            if (g.getParent() instanceof android.widget.HorizontalScrollView) {
+                ((android.widget.HorizontalScrollView) g.getParent()).smoothScrollTo(Math.max(0, rb.getLeft() - dp(a, 16)), 0);
+            }
+            alCambiar.accept((Integer) rb.getTag());
         });
     }
 

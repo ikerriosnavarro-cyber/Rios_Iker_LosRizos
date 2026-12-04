@@ -404,10 +404,16 @@ public class DBHelper extends SQLiteOpenHelper {
         }
 
         // ---- Reservas y lista de espera (al azar, pero siempre igual)
+        // El cliente de demostración tiene sus reservas (la 4 está llena, así que va a la lista de espera)
+        int[] clasesDemo = {1, 6, 13, 23, 25};
         for (int clase = 1; clase <= plantilla.length; clase++) {
             int capacidad = capacidades.get(clase - 1);
             boolean llena = (clase - 1) % 7 == 3; // algunas clases completas
             int objetivo = llena ? capacidad : (int) (capacidad * (0.35 + r.nextDouble() * 0.5));
+            // Si el cliente de demostración va a esta clase, se le deja su plaza (nunca más reservas que plazas)
+            for (int c : clasesDemo) {
+                if (c == clase) objetivo = Math.min(objetivo, capacidad - 1);
+            }
             ArrayList<Integer> usados = new ArrayList<>();
             usados.add(1); // el cliente de demostración lo apunto aparte
             for (int n = 0; n < objetivo; n++) {
@@ -425,8 +431,6 @@ public class DBHelper extends SQLiteOpenHelper {
                 }
             }
         }
-        // El cliente de demostración tiene sus reservas (la 22 está llena, así que va a la lista de espera)
-        int[] clasesDemo = {1, 6, 13, 23, 25};
         for (int c : clasesDemo) {
             db.execSQL("INSERT INTO reservas (cliente_id, clase_id, estado, creada_en) VALUES (1,?,'confirmada',?)",
                     new Object[]{c, ahora});
