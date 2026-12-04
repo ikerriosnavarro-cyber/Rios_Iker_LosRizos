@@ -55,7 +55,7 @@ Las marcas con *(adaptado)* explican qué cambia respecto a la web y por qué.
 - [x] Rellena el correo tras registrarse
 
 ### 3.2 Recuperar contraseña `/recuperar` (`routes/recuperar.tsx`, `lib/recuperacion.functions.ts`, `lib/correos.tsx`)
-- [x] Envío de enlace por correo con token (Gmail) → sin servidor de correo: se genera un código de 6 cifras en la tabla `recuperaciones` y se muestra como «correo simulado»
+- [x] Envío de enlace por correo con token (Gmail) → correo real por SMTP con Gmail (JavaMail) con un código de 6 cifras de la tabla `recuperaciones`; si no se puede enviar, se explica el motivo y se muestra como «correo simulado»
 - [x] Pantalla «Restablecer contraseña»: contraseña nueva + confirmar, validaciones, mensajes de enlace inválido / caducado (30 min) / usado
 - [x] «Tu contraseña se ha cambiado correctamente» + «Ir a iniciar sesión»
 
@@ -151,7 +151,7 @@ Las marcas con *(adaptado)* explican qué cambia respecto a la web y por qué.
 
 ## 8. Funciones de servidor que no existen en el móvil
 
-- [x] Correos reales (Gmail) de reserva, cancelación, plaza liberada y recuperación → notificaciones dentro de la app + código de recuperación mostrado en pantalla
+- [x] Correos reales (Gmail) de reserva, cancelación, plaza liberada y recuperación → recuperación: correo real por Gmail (SMTP); reserva, cancelación y plaza liberada: notificaciones dentro de la app
 - [x] Tarea programada que da los puntos (`otorgar_puntos`) → se ejecuta al iniciar sesión y al abrir el panel del cliente
 - [x] Seguridad por filas (RLS) y bloqueo de acceso directo → cada pantalla comprueba el rol del usuario logado
 - [x] Contraseñas guardadas por Supabase Auth (cifradas) → `utilidades/Cifrado.java`: SHA-256 con sal al azar por contraseña

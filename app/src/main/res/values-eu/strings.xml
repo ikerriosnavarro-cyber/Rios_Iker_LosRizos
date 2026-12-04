@@ -119,8 +119,6 @@
     <string name="correo">Posta</string>
     <string name="correo_contacto">Harremanetarako posta</string>
     <string name="correo_electronico">Posta elektronikoa</string>
-    <string name="correo_simulado">Posta bidalita (simulatua)</string>
-    <string name="correo_simulado_texto">Aplikazioak benetako mezurik bidaltzen ez duenez, hona %1$s helbidera iritsiko litzatekeen mezua:\n\nPasahitza berrezartzeko zure kodea %2$s da. Ordubete barru iraungiko da.</string>
     <string name="crea_dieta_antes">Lehenik sortu dieta bat Dietak atalean.</string>
     <string name="crear_cuenta">Kontua sortu</string>
     <string name="crear_dieta">Dieta sortu</string>
@@ -724,6 +722,27 @@
         <item quantity="one">%1$d bezero</item>
         <item quantity="other">%1$d bezero</item>
     </plurals>
+    <string name="correo_asunto">Berrezarri zure pasahitza · Los Rizos</string>
+    <string name="correo_marca">KIROLDEGIA</string>
+    <string name="correo_hola">Kaixo, %1$s:</string>
+    <string name="correo_linea1">Los Rizos kiroldegiko zure kontuaren pasahitza aldatzeko eskatu duzu.</string>
+    <string name="correo_linea2">Idatzi kode hau aplikazioan pasahitz berria sortzeko.</string>
+    <string name="correo_tu_codigo">Zure kodea</string>
+    <string name="correo_caduca">30 minututan iraungiko da eta behin bakarrik balio du.</string>
+    <string name="correo_ignorar">Zu izan ez bazara, ez egin kasurik mezu honi: zure pasahitza ez da aldatuko.</string>
+    <string name="correo_pie">Los Rizos kiroldegia · Mezu automatikoa, mesedez ez erantzun.</string>
+    <string name="enviando_correo">Mezua bidaltzen…</string>
+    <string name="correo_enviado">Mezua bidalita</string>
+    <string name="correo_enviado_texto">Mezu bat bidali dizugu %1$s helbidera 6 zifrako kode batekin. 30 minututan iraungiko da. Ikusten ez baduzu, begiratu spam karpetan.</string>
+    <string name="escribir_codigo">Idatzi kodea</string>
+    <string name="correo_no_enviado">Ezin izan da mezua bidali</string>
+    <string name="err_correo_sin_configurar">Mezuak bidaltzea ez dago oraindik konfiguratuta aplikazioaren kopia honetan. Hemen erakusten dizut mezua.</string>
+    <string name="err_correo_sin_internet">Ez dago Interneteko konexiorik. Hemen erakusten dizut mezua.</string>
+    <string name="err_correo_credenciales">Gmail-ek ez du erabiltzailea edo aplikazio-pasahitza onartu. Hemen erakusten dizut mezua.</string>
+    <string name="err_correo_envio">Posta-zerbitzariak ez du erantzun. Hemen erakusten dizut mezua.</string>
+    <string name="ver_correo">Ikusi mezua</string>
+    <string name="correo_simulado_texto">Hau da %1$s helbidera iritsiko zen mezua:\n\nPasahitza berrezartzeko zure kodea %2$s da. 30 minututan iraungiko da.</string>
+    <string name="correo_simulado">Posta (simulatua)</string>
     <!-- Días de la semana (1 = lunes) -->
     <string-array name="dias">
         <item>Astelehena</item>

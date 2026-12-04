@@ -19,6 +19,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.rios_iker_losrizos.R;
 import com.example.rios_iker_losrizos.bbdd.Consultas;
 import com.example.rios_iker_losrizos.modelo.Usuario;
+import com.example.rios_iker_losrizos.utilidades.Correo;
 import com.example.rios_iker_losrizos.utilidades.Utilidades;
 import com.example.rios_iker_losrizos.utilidades.Validacion;
 
@@ -158,7 +159,48 @@ public class LoginActivity extends AppCompatActivity {
                 return;
             }
             d.dismiss();
-            correoSimulado(correo, token);
+            enviarCorreo(correo, token);
+        });
+    }
+
+    // Envía el código por Gmail en segundo plano. Si no se puede (sin configurar, sin internet,
+    // Gmail rechaza los datos o no responde) se explica por qué y se enseña el correo simulado.
+    private void enviarCorreo(String correo, String token) {
+        // Ventana "Enviando el correo…" con la rueda de carga (no se puede cerrar mientras envía)
+        LinearLayout fila = new LinearLayout(this);
+        fila.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        int m = Utilidades.dp(this, 24);
+        fila.setPadding(m, m, m, m);
+        fila.addView(new android.widget.ProgressBar(this));
+        TextView tv = new TextView(this);
+        tv.setText(R.string.enviando_correo);
+        tv.setPadding(m, 0, 0, 0);
+        fila.addView(tv);
+        AlertDialog espera = new AlertDialog.Builder(this).setView(fila).setCancelable(false).show();
+        Correo.enviarRecuperacion(this, correo, bd.nombrePorEmail(correo), token, resultado -> {
+            espera.dismiss();
+            if (isFinishing() || isDestroyed()) return;
+            if (resultado == Correo.ENVIADO) {
+                new AlertDialog.Builder(this)
+                        .setTitle(R.string.correo_enviado)
+                        .setMessage(getString(R.string.correo_enviado_texto, correo))
+                        .setPositiveButton(R.string.escribir_codigo, (x, w) ->
+                                startActivity(new Intent(this, RecuperarActivity.class)))
+                        .setNegativeButton(R.string.cerrar, null)
+                        .show();
+                return;
+            }
+            int motivo;
+            if (resultado == Correo.SIN_CONFIGURAR) motivo = R.string.err_correo_sin_configurar;
+            else if (resultado == Correo.SIN_INTERNET) motivo = R.string.err_correo_sin_internet;
+            else if (resultado == Correo.CREDENCIALES_MAL) motivo = R.string.err_correo_credenciales;
+            else motivo = R.string.err_correo_envio;
+            new AlertDialog.Builder(this)
+                    .setTitle(R.string.correo_no_enviado)
+                    .setMessage(motivo)
+                    .setPositiveButton(R.string.ver_correo, (x, w) -> correoSimulado(correo, token))
+                    .setCancelable(false)
+                    .show();
         });
     }
 

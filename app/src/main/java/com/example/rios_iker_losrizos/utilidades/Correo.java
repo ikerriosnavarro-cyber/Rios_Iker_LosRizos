@@ -1,0 +1,210 @@
+package com.example.rios_iker_losrizos.utilidades;
+
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
+import android.os.Handler;
+import android.os.Looper;
+
+import com.example.rios_iker_losrizos.BuildConfig;
+import com.example.rios_iker_losrizos.R;
+
+import java.io.ByteArrayOutputStream;
+import java.util.Properties;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+import javax.activation.DataHandler;
+import javax.mail.AuthenticationFailedException;
+import javax.mail.Message;
+import javax.mail.MessagingException;
+import javax.mail.PasswordAuthentication;
+import javax.mail.Session;
+import javax.mail.Transport;
+import javax.mail.internet.InternetAddress;
+import javax.mail.internet.MimeBodyPart;
+import javax.mail.internet.MimeMessage;
+import javax.mail.internet.MimeMultipart;
+import javax.mail.util.ByteArrayDataSource;
+
+// Envía correos de verdad por SMTP con una cuenta de Gmail (JavaMail para Android).
+// - El usuario y la contraseña de aplicación salen de local.properties a través de BuildConfig:
+//   nunca están escritos en el código ni se suben a GitHub.
+// - Conectarse a internet no se puede hacer en el hilo principal (la app se congelaría y
+//   Android lanzaría NetworkOnMainThreadException), así que se envía en un hilo aparte y
+//   el resultado se avisa otra vez en el hilo principal.
+public class Correo {
+
+    // Resultado del envío
+    public static final int ENVIADO = 0;
+    public static final int SIN_CONFIGURAR = 1; // faltan MAIL_USER o MAIL_APP_PASSWORD
+    public static final int SIN_INTERNET = 2;
+    public static final int CREDENCIALES_MAL = 3; // Gmail no acepta el usuario o la contraseña
+    public static final int ERROR = 4; // otro fallo (servidor, tiempo de espera…)
+
+    public interface AlTerminar {
+        void resultado(int codigo);
+    }
+
+    private static final String SERVIDOR = "smtp.gmail.com";
+    private static final String PUERTO = "587"; // SMTP con STARTTLS (la conexión se cifra)
+    private static final String ESPERA_MS = "15000";
+    private static final String REMITENTE = "Los Rizos Fit Hub"; // nombre que se ve en el buzón
+
+    private static final ExecutorService HILO = Executors.newSingleThreadExecutor();
+    private static final Handler PRINCIPAL = new Handler(Looper.getMainLooper());
+
+    public static boolean configurado() {
+        return !BuildConfig.MAIL_USER.isEmpty() && !BuildConfig.MAIL_APP_PASSWORD.isEmpty();
+    }
+
+    public static boolean hayInternet(Context c) {
+        ConnectivityManager cm = c.getSystemService(ConnectivityManager.class);
+        if (cm == null) return false;
+        Network red = cm.getActiveNetwork();
+        NetworkCapabilities cap = red == null ? null : cm.getNetworkCapabilities(red);
+        return cap != null && cap.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
+    }
+
+    // Correo con el código para cambiar la contraseña, en el idioma que tenga la app
+    public static void enviarRecuperacion(Context c, String para, String nombre, String codigo, AlTerminar alTerminar) {
+        if (!configurado()) {
+            alTerminar.resultado(SIN_CONFIGURAR);
+            return;
+        }
+        if (!hayInternet(c)) {
+            alTerminar.resultado(SIN_INTERNET);
+            return;
+        }
+        // Los textos y el logo se preparan aquí (hilo principal); en el otro hilo solo se envía
+        String asunto = c.getString(R.string.correo_asunto);
+        String html = htmlRecuperacion(c, nombre, codigo);
+        String texto = c.getString(R.string.correo_hola, nombre) + "\n\n" + c.getString(R.string.correo_linea1) + "\n"
+                + c.getString(R.string.correo_linea2) + "\n\n" + c.getString(R.string.correo_tu_codigo) + ": " + codigo
+                + "\n\n" + c.getString(R.string.correo_ignorar) + "\n\nLos Rizos";
+        byte[] logo = leerLogo(c);
+
+        HILO.execute(() -> {
+            int r;
+            try {
+                enviar(para, asunto, texto, html, logo);
+                r = ENVIADO;
+            } catch (AuthenticationFailedException e) {
+                r = CREDENCIALES_MAL;
+            } catch (MessagingException e) {
+                r = ERROR;
+            }
+            final int resultado = r;
+            PRINCIPAL.post(() -> alTerminar.resultado(resultado));
+        });
+    }
+
+    // El mensaje lleva dos versiones (texto y HTML, el programa de correo elige) y el logo dentro
+    private static void enviar(String para, String asunto, String texto, String html, byte[] logo) throws MessagingException {
+        Properties p = new Properties();
+        p.put("mail.smtp.host", SERVIDOR);
+        p.put("mail.smtp.port", PUERTO);
+        p.put("mail.smtp.auth", "true");
+        p.put("mail.smtp.starttls.enable", "true");
+        p.put("mail.smtp.starttls.required", "true");
+        p.put("mail.smtp.ssl.protocols", "TLSv1.2 TLSv1.3");
+        p.put("mail.smtp.connectiontimeout", ESPERA_MS);
+        p.put("mail.smtp.timeout", ESPERA_MS);
+        p.put("mail.smtp.writetimeout", ESPERA_MS);
+
+        Session sesion = Session.getInstance(p, new javax.mail.Authenticator() {
+            @Override
+            protected PasswordAuthentication getPasswordAuthentication() {
+                return new PasswordAuthentication(BuildConfig.MAIL_USER, BuildConfig.MAIL_APP_PASSWORD);
+            }
+        });
+
+        MimeMessage m = new MimeMessage(sesion);
+        try {
+            m.setFrom(new InternetAddress(BuildConfig.MAIL_USER, REMITENTE, "UTF-8"));
+        } catch (java.io.UnsupportedEncodingException e) {
+            m.setFrom(new InternetAddress(BuildConfig.MAIL_USER));
+        }
+        m.setRecipients(Message.RecipientType.TO, InternetAddress.parse(para));
+        m.setSubject(asunto, "UTF-8");
+
+        // texto + HTML
+        MimeMultipart alternativas = new MimeMultipart("alternative");
+        MimeBodyPart parteTexto = new MimeBodyPart();
+        parteTexto.setText(texto, "UTF-8");
+        MimeBodyPart parteHtml = new MimeBodyPart();
+        parteHtml.setContent(html, "text/html; charset=UTF-8");
+        alternativas.addBodyPart(parteTexto);
+        alternativas.addBodyPart(parteHtml);
+
+        // el logo va "pegado" al HTML con un identificador (cid:logo)
+        MimeMultipart relacionado = new MimeMultipart("related");
+        MimeBodyPart cuerpo = new MimeBodyPart();
+        cuerpo.setContent(alternativas);
+        relacionado.addBodyPart(cuerpo);
+        if (logo != null) {
+            MimeBodyPart imagen = new MimeBodyPart();
+            imagen.setDataHandler(new DataHandler(new ByteArrayDataSource(logo, "image/png")));
+            imagen.setContentID("<logo>");
+            imagen.setDisposition(MimeBodyPart.INLINE);
+            imagen.setFileName("logo.png");
+            relacionado.addBodyPart(imagen);
+        }
+        m.setContent(relacionado);
+        Transport.send(m);
+    }
+
+    // El logo de la app convertido a PNG para meterlo dentro del correo
+    private static byte[] leerLogo(Context c) {
+        Bitmap logo = BitmapFactory.decodeResource(c.getResources(), R.drawable.logo);
+        if (logo == null) return null; // sin logo el correo se envía igual
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        logo.compress(Bitmap.CompressFormat.PNG, 100, out);
+        return out.toByteArray();
+    }
+
+    // Diseño del correo: los colores de la web (naranja #EB5708 y azul marino #151D2D).
+    // Se usan tablas y estilos dentro de cada etiqueta porque es lo que entienden todos los programas de correo.
+    private static String htmlRecuperacion(Context c, String nombre, String codigo) {
+        return "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#EEF1F5;\">"
+                + "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#EEF1F5;padding:24px 12px;\"><tr><td align=\"center\">"
+                + "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:520px;background:#FFFFFF;border-radius:14px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#151D2D;\">"
+                // cabecera azul marino con el logo
+                + "<tr><td style=\"background:#151D2D;padding:20px 24px;\">"
+                + "<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\"><tr>"
+                + "<td style=\"padding-right:12px;\"><img src=\"cid:logo\" width=\"44\" height=\"44\" alt=\"Los Rizos\" style=\"display:block;border:0;background:#FFFFFF;border-radius:10px;\"></td>"
+                + "<td><div style=\"font-size:20px;font-weight:bold;color:#FFFFFF;letter-spacing:1px;\">LOS RIZOS</div>"
+                + "<div style=\"font-size:11px;color:#B8C0CC;letter-spacing:2px;\">" + esc(c.getString(R.string.correo_marca)) + "</div></td>"
+                + "</tr></table></td></tr>"
+                // franja naranja
+                + "<tr><td style=\"background:#EB5708;height:4px;line-height:4px;font-size:0;\">&nbsp;</td></tr>"
+                // texto
+                + "<tr><td style=\"padding:28px 24px 8px;\">"
+                + "<h1 style=\"margin:0 0 14px;font-size:20px;color:#151D2D;\">" + esc(c.getString(R.string.restablecer_password)) + "</h1>"
+                + "<p style=\"margin:0 0 10px;font-size:15px;font-weight:bold;\">" + esc(c.getString(R.string.correo_hola, nombre)) + "</p>"
+                + "<p style=\"margin:0 0 10px;font-size:14px;line-height:21px;color:#5E6878;\">" + esc(c.getString(R.string.correo_linea1)) + "</p>"
+                + "<p style=\"margin:0 0 18px;font-size:14px;line-height:21px;color:#5E6878;\">" + esc(c.getString(R.string.correo_linea2)) + "</p>"
+                + "</td></tr>"
+                // código grande
+                + "<tr><td align=\"center\" style=\"padding:0 24px;\">"
+                + "<div style=\"font-size:11px;color:#5E6878;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;\">" + esc(c.getString(R.string.correo_tu_codigo)) + "</div>"
+                + "<div style=\"display:inline-block;background:#FDE9DD;border:2px solid #EB5708;border-radius:12px;padding:14px 26px;"
+                + "font-family:'Courier New',monospace;font-size:34px;font-weight:bold;letter-spacing:8px;color:#C94A06;\">" + esc(codigo) + "</div>"
+                + "<div style=\"font-size:12px;color:#5E6878;margin-top:10px;\">" + esc(c.getString(R.string.correo_caduca)) + "</div>"
+                + "</td></tr>"
+                // aviso y pie
+                + "<tr><td style=\"padding:22px 24px 26px;\">"
+                + "<p style=\"margin:0;font-size:12px;line-height:18px;color:#5E6878;border-top:1px solid #DFE3EA;padding-top:14px;\">" + esc(c.getString(R.string.correo_ignorar)) + "</p>"
+                + "</td></tr>"
+                + "<tr><td style=\"background:#F6F7F9;padding:14px 24px;font-size:11px;color:#5E6878;text-align:center;\">" + esc(c.getString(R.string.correo_pie)) + "</td></tr>"
+                + "</table></td></tr></table></body></html>";
+    }
+
+    // Para que un nombre con < o & no rompa el HTML
+    private static String esc(String s) {
+        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
+    }
+}

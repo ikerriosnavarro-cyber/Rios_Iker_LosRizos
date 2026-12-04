@@ -118,17 +118,72 @@ Está explicado con detalle en [`base_de_datos.md`](base_de_datos.md). En resume
 - **Consultas con parámetros** (`?`), que evitan la inyección SQL.
 - **Contraseñas cifradas** con SHA-256 y una sal al azar por contraseña (`utilidades/Cifrado.java`).
 
-## 11. Cosas de la web que funcionan de otra forma en el móvil
+## 11. Correo de verdad al recuperar la contraseña (SMTP con Gmail)
+
+Al pulsar «¿Has olvidado tu contraseña?» la app manda un **correo real** con un código de 6 cifras.
+
+### ¿Qué es SMTP?
+
+SMTP (*Simple Mail Transfer Protocol*) es el "idioma" que usan los programas para **enviar** correos.
+La app se conecta al servidor de Gmail (`smtp.gmail.com`, puerto 587), cifra la conexión con
+**STARTTLS** (nadie puede leer lo que viaja), se identifica con el usuario y la contraseña de la cuenta
+y le entrega el mensaje. A partir de ahí Gmail lo hace llegar al buzón del cliente.
+Para hablar SMTP desde Java se usa la librería **JavaMail para Android**
+(`com.sun.mail:android-mail` y `android-activation`, versión 1.6.8).
+
+### ¿Qué es una contraseña de aplicación?
+
+Google no deja que un programa entre en Gmail con la contraseña normal de la cuenta. Hay que crear una
+**contraseña de aplicación**: 16 letras que genera Google (en *Cuenta de Google → Seguridad →
+Contraseñas de aplicaciones*; hace falta tener activada la verificación en dos pasos).
+- Solo sirve para enviar correo desde este programa, no para entrar en la cuenta.
+- Se puede borrar en cualquier momento sin cambiar la contraseña de verdad.
+
+### ¿Por qué no se sube a GitHub?
+
+Quien tenga esa contraseña puede **enviar correos en nombre de la cuenta** (por ejemplo, spam).
+Si estuviera en el código, cualquiera que viera el repositorio la tendría. Por eso:
+
+1. Se escribe en `local.properties` (en la carpeta del proyecto), que está en `.gitignore` y **nunca se sube**:
+   ```
+   MAIL_USER=tu.correo@gmail.com
+   MAIL_APP_PASSWORD=abcdabcdabcdabcd
+   ```
+2. Al compilar, `app/build.gradle.kts` lee esas dos líneas y las convierte en constantes de la clase
+   generada `BuildConfig` (`buildFeatures { buildConfig = true }`). El código solo usa
+   `BuildConfig.MAIL_USER` y `BuildConfig.MAIL_APP_PASSWORD`.
+3. Ojo: el APK compilado sí lleva la contraseña dentro. **No compartas el APK** compilado con tus datos;
+   para entregar la app sin ellos, deja las dos líneas vacías y vuelve a compilar.
+
+### Cómo funciona en la app
+
+- **Hilo aparte:** conectarse a internet en el hilo principal está prohibido en Android (la pantalla se congelaría
+  y salta `NetworkOnMainThreadException`). El envío se hace en un `ExecutorService` y el resultado vuelve a la
+  pantalla con un `Handler` del hilo principal. Mientras tanto sale la ventana «Enviando el correo…».
+- **El correo:** HTML con los colores de la web (azul marino y naranja), el logo metido dentro del correo
+  (`cid:logo`), el código grande, «caduca en 30 minutos» y el aviso «si no has sido tú…». Lleva también
+  una versión en texto normal. Está en el idioma que tenga la app. El remitente se ve como
+  «Los Rizos Fit Hub».
+- **El código:** 6 cifras con `SecureRandom` (no se puede adivinar), guardado en `recuperaciones`; caduca en
+  30 minutos y solo sirve una vez. Se escribe a mano en la pantalla «Restablecer contraseña»
+  (en la web era un enlace, pero Gmail no deja abrir una app desde un enlace del correo).
+- **Plan B:** si faltan los datos en `local.properties`, si no hay internet, si Gmail no acepta el usuario
+  o la contraseña, o si el servidor no responde, la app lo explica con un mensaje claro y enseña el
+  **correo simulado** con el código, para que se pueda seguir igual.
+- **Permisos:** `INTERNET` (para enviar) y `ACCESS_NETWORK_STATE` (para saber si hay conexión antes de intentarlo).
+- **Dónde:** `utilidades/Correo.java`, `LoginActivity.enviarCorreo()`, `Consultas.crearRecuperacion()`.
+
+## 12. Cosas de la web que funcionan de otra forma en el móvil
 
 | En la web | En la app | Por qué |
 |---|---|---|
 | Supabase (PostgreSQL en internet) | SQLite dentro del móvil | La app funciona sin internet y sin servidor |
-| Correo real para recuperar la contraseña | Ventana "Correo enviado (simulado)" con el código y el botón para abrir el enlace | El móvil no tiene servidor de correo |
+| Correo para recuperar la contraseña (Gmail, con enlace) | Correo real por SMTP con Gmail y un código de 6 cifras; si no se puede enviar, correo simulado en pantalla | Gmail no deja abrir la app desde un enlace; el código se escribe a mano |
 | Función de servidor `otorgar_puntos` (cada cierto tiempo) | `Consultas.otorgarPuntos()` se ejecuta al entrar, al abrir el inicio del cliente y la pantalla de premios | No hay servidor que lo lance |
 | Tipografías Barlow y JetBrains Mono | `sans-serif-condensed` y `monospace` del sistema | Se parecen mucho y no hace falta incluir archivos de fuentes |
 | Choques de horario: solo misma hora de inicio | Se mira toda la duración de la clase | Así no se pueden pisar dos clases (mejora) |
 
-## 12. Calidad
+## 13. Calidad
 
 - Compila sin avisos con `-Xlint:deprecation` y `-Xlint:unchecked` (ver `app/build.gradle.kts`).
 - **Lint** de Android sin errores. Solo quedan 3 avisos que dicen que hay versiones más nuevas
