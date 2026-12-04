@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.rios_iker_losrizos.R;
 import com.example.rios_iker_losrizos.bbdd.Consultas;
+import com.example.rios_iker_losrizos.bbdd.Sincronizacion;
 import com.example.rios_iker_losrizos.modelo.Usuario;
 import com.example.rios_iker_losrizos.utilidades.Utilidades;
 
@@ -71,6 +72,23 @@ public abstract class PanelActivity extends AppCompatActivity {
         if (lista && Utilidades.usuarioLogado != null) {
             cargar();
             invalidateOptionsMenu(); // actualiza el número de la campana
+            // Con la API: se descargan los cambios de los demás móviles y se vuelve a pintar
+            Sincronizacion.enSegundoPlano(this, resultado -> {
+                if (isFinishing() || isDestroyed() || Utilidades.usuarioLogado == null) return;
+                if (resultado == Sincronizacion.SESION_CADUCADA) {
+                    Utilidades.toast(this, getString(R.string.sesion_caducada));
+                    Utilidades.cerrarSesion(this);
+                } else if (resultado == Sincronizacion.OK) {
+                    Utilidades.usuarioLogado = bd.buscarUsuario(yo.id);
+                    if (Utilidades.usuarioLogado == null) {
+                        Utilidades.cerrarSesion(this);
+                        return;
+                    }
+                    yo = Utilidades.usuarioLogado;
+                    cargar();
+                    invalidateOptionsMenu();
+                }
+            });
         }
     }
 

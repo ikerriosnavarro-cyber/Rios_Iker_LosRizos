@@ -807,4 +807,6 @@
         <item>Boxa</item>
         <item>Aquagym</item>
     </string-array>
+    <string name="err_sin_conexion">No es pot connectar amb el servidor. Revisa la connexió i torna-ho a provar.</string>
+    <string name="sesion_caducada">La teva sessió ha caducat. Torna a entrar.</string>
 </resources>

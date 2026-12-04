@@ -6,7 +6,8 @@ import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -98,7 +99,7 @@ public class UsuarioControlador {
      */
     @Operation(summary = "Activar o desactivar cliente (admin)")
     @Roles("admin")
-    @PatchMapping("/api/clientes/{id}/estado")
+    @RequestMapping(path = "/api/clientes/{id}/estado", method = {RequestMethod.PATCH, RequestMethod.PUT})
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void estadoCliente(@PathVariable long id, @Valid @RequestBody Peticiones.Estado p) {
         usuarios.cambiarEstado("clientes", id, p.estado());
@@ -167,7 +168,7 @@ public class UsuarioControlador {
      */
     @Operation(summary = "Activar o desactivar monitor (admin)")
     @Roles("admin")
-    @PatchMapping("/api/monitores/{id}/estado")
+    @RequestMapping(path = "/api/monitores/{id}/estado", method = {RequestMethod.PATCH, RequestMethod.PUT})
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void estadoMonitor(@PathVariable long id, @Valid @RequestBody Peticiones.Estado p) {
         usuarios.cambiarEstado("monitores", id, p.estado());
@@ -210,7 +211,7 @@ public class UsuarioControlador {
      */
     @Operation(summary = "Activar o desactivar nutricionista (admin)")
     @Roles("admin")
-    @PatchMapping("/api/nutricionistas/{id}/estado")
+    @RequestMapping(path = "/api/nutricionistas/{id}/estado", method = {RequestMethod.PATCH, RequestMethod.PUT})
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void estadoNutri(@PathVariable long id, @Valid @RequestBody Peticiones.Estado p) {
         usuarios.cambiarEstado("nutricionistas", id, p.estado());

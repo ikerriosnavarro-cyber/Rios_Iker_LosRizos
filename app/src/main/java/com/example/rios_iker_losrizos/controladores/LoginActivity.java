@@ -17,6 +17,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.rios_iker_losrizos.R;
+import com.example.rios_iker_losrizos.bbdd.ApiClient;
 import com.example.rios_iker_losrizos.bbdd.Consultas;
 import com.example.rios_iker_losrizos.modelo.Usuario;
 import com.example.rios_iker_losrizos.utilidades.Correo;
@@ -47,6 +48,7 @@ public class LoginActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         bd = new Consultas(this);
+        ApiClient.despertar(); // Render tarda en arrancar si estaba dormida
 
         // Si ya había una sesión guardada (y no ha caducado), entra directamente
         if (Utilidades.usuarioLogado == null) {
@@ -168,6 +170,16 @@ public class LoginActivity extends AppCompatActivity {
                 return;
             }
             d.dismiss();
+            if (Consultas.CODIGO_POR_API.equals(token)) {
+                // Con la API el correo lo manda el servidor
+                new AlertDialog.Builder(this)
+                        .setTitle(R.string.correo_enviado)
+                        .setMessage(getString(R.string.correo_enviado_texto, correo))
+                        .setPositiveButton(R.string.escribir_codigo, (x, w) -> startActivity(new Intent(this, RecuperarActivity.class)))
+                        .setNegativeButton(R.string.cerrar, null)
+                        .show();
+                return;
+            }
             enviarCorreo(correo, token);
         });
     }

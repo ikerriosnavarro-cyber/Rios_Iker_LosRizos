@@ -111,7 +111,14 @@ public class ConfiguracionActivity extends PanelActivity {
         Utilidades.boton(this, p, getString(R.string.restablecer_datos), R.layout.boton_peligro, v ->
                 Utilidades.confirmar(this, getString(R.string.restablecer_pregunta), getString(R.string.restablecer_desc),
                         getString(R.string.restablecer), () -> {
+                            boolean conApi = bd.remoto();
                             bd.reiniciarDatos();
+                            if (conApi) {
+                                // La API cierra todas las sesiones al restablecer: se vuelve al login
+                                Utilidades.toast(this, getString(R.string.ok_restablecido));
+                                Utilidades.cerrarSesion(this);
+                                return;
+                            }
                             // Se vuelve a crear la sesión del administrador (la tabla sesiones se ha vaciado)
                             Utilidades.usuarioLogado = bd.buscarUsuario(yo.id);
                             if (Utilidades.usuarioLogado == null) {

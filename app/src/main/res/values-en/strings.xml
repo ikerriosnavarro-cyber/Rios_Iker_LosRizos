@@ -772,4 +772,6 @@
         <item>Boxing</item>
         <item>Aquagym</item>
     </string-array>
+    <string name="err_sin_conexion">Cannot reach the server. Check your connection and try again.</string>
+    <string name="sesion_caducada">Your session has expired. Please log in again.</string>
 </resources>

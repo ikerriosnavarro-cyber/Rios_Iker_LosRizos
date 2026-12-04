@@ -6,7 +6,8 @@ import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -107,7 +108,7 @@ public class ReservaControlador {
      */
     @Operation(summary = "Pasar lista (admin o monitor)")
     @Roles({"admin", "monitor"})
-    @PatchMapping("/api/reservas/{id}/estado")
+    @RequestMapping(path = "/api/reservas/{id}/estado", method = {RequestMethod.PATCH, RequestMethod.PUT})
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void estado(Yo yo, @PathVariable long id, @Valid @RequestBody Peticiones.Estado p) {
         reservas.cambiarEstado(yo, id, p.estado());

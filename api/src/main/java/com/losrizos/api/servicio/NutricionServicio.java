@@ -347,4 +347,36 @@ public class NutricionServicio {
         m.put("seguimientos", seguimientos(clienteId, nutriId));
         return m;
     }
+
+    // ---------------------------------------------------------------- administrador
+
+    /**
+     * El administrador vincula directamente (queda activo). Termina el vínculo anterior.
+     * @param clienteId cliente
+     * @param nutriId nutricionista
+     */
+    @Transactional
+    public void vincularDirecto(long clienteId, long nutriId) {
+        if (avisos.usuarioDeCliente(clienteId) == 0) throw ErrorApi.noExiste("Ese cliente no existe.");
+        if (bd.numero("SELECT COUNT(*) FROM nutricionistas WHERE id = ?", nutriId) == 0) throw ErrorApi.noExiste("Ese nutricionista no existe.");
+        bd.ejecutar("UPDATE vinculos_nutricion SET estado = 'finalizado', fin = ? WHERE cliente_id = ? AND estado <> 'finalizado'",
+                Fechas.hoy(), clienteId);
+        bd.ejecutar("INSERT INTO vinculos_nutricion (cliente_id, nutricionista_id, estado, inicio, creado_en) VALUES (?,?,'activo',?,?)",
+                clienteId, nutriId, Fechas.hoy(), Fechas.ahora());
+    }
+
+    /**
+     * El administrador asigna un plan: el cliente queda vinculado al autor del plan (AdminNutriActivity).
+     * @param p cliente y dieta
+     */
+    @Transactional
+    public void asignarComoAdmin(Peticiones.Asignar p) {
+        long autor = bd.numero("SELECT nutricionista_id FROM dietas WHERE id = ?", p.dietaId());
+        if (autor == 0) throw ErrorApi.noExiste("Esa dieta no existe.");
+        if (bd.numero("SELECT COUNT(*) FROM vinculos_nutricion WHERE cliente_id = ? AND nutricionista_id = ? AND estado = 'activo'",
+                p.clienteId(), autor) == 0) {
+            vincularDirecto(p.clienteId(), autor);
+        }
+        asignar(autor, p);
+    }
 }

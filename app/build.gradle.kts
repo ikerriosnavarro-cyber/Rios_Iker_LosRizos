@@ -34,6 +34,10 @@ android {
 
         buildConfigField("String", "MAIL_USER", datoCorreo("MAIL_USER"))
         buildConfigField("String", "MAIL_APP_PASSWORD", datoCorreo("MAIL_APP_PASSWORD"))
+        // Dirección de la API (por ejemplo https://losrizos-api.onrender.com). Vacía = solo SQLite
+        // (también se puede pasar al compilar con -PAPI_URL=... para probar)
+        val apiUrl = providers.gradleProperty("API_URL").orNull ?: propiedadesLocales.getProperty("API_URL", "")
+        buildConfigField("String", "API_URL", "\"" + apiUrl.trim() + "\"")
     }
 
     buildFeatures {
