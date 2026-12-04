@@ -204,8 +204,10 @@
     <string name="entregar_desc">Redemption %1$s by %2$s will be marked as delivered.</string>
     <string name="enviar_enlace">Send link</string>
     <string name="equipamiento">Equipment</string>
+    <string name="err_actividad_no_valida">Choose a valid activity.</string>
     <string name="err_actividad_repetida">An activity with that name already exists.</string>
     <string name="err_clase_completa">The class is full.</string>
+    <string name="err_clase_medianoche">The class must finish before midnight.</string>
     <string name="err_clase_no_existe">The class does not exist.</string>
     <string name="err_clase_pasada">That class has already started: it cannot be booked.</string>
     <string name="err_colegiado_duplicado">That licence number is already registered.</string>

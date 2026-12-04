@@ -574,23 +574,27 @@ public class Consultas {
         return k;
     }
 
-    // Guarda un horario. No deja poner al mismo monitor ni la misma sala dos veces a la misma hora.
+    // Guarda un horario. No deja poner al mismo monitor ni la misma sala en dos clases que se pisen
+    // (la web solo miraba la hora de inicio; aquí se mira todo el rato que dura la clase).
     public String guardarClase(Clase k) {
-        int conflictoMonitor = numero("SELECT COUNT(*) FROM clases WHERE id <> ? AND dia_semana = ? AND hora_inicio = ? AND monitor_id = ?",
-                s(k.id), s(k.diaSemana), k.horaInicio, s(k.monitorId));
+        Actividad act = buscarActividad(k.actividadId);
+        if (act == null) return ctx.getString(R.string.err_actividad_no_valida);
+        String fin = Utilidades.sumarMinutos(k.horaInicio, act.duracion);
+        if (fin.compareTo(k.horaInicio) <= 0) return ctx.getString(R.string.err_clase_medianoche);
+        // Dos clases se pisan si una empieza antes de que acabe la otra (las horas HH:mm se comparan como texto)
+        String pisa = "SELECT COUNT(*) FROM clases WHERE id <> ? AND dia_semana = ? AND hora_inicio < ? AND hora_fin > ? AND ";
+        int conflictoMonitor = numero(pisa + "monitor_id = ?", s(k.id), s(k.diaSemana), fin, k.horaInicio, s(k.monitorId));
         if (conflictoMonitor > 0) return ctx.getString(R.string.err_monitor_ocupado);
-        int conflictoSala = numero("SELECT COUNT(*) FROM clases WHERE id <> ? AND dia_semana = ? AND hora_inicio = ? AND sala_id = ?",
-                s(k.id), s(k.diaSemana), k.horaInicio, s(k.salaId));
+        int conflictoSala = numero(pisa + "sala_id = ?", s(k.id), s(k.diaSemana), fin, k.horaInicio, s(k.salaId));
         if (conflictoSala > 0) return ctx.getString(R.string.err_sala_ocupada);
 
-        Actividad a = buscarActividad(k.actividadId);
         ContentValues v = new ContentValues();
         v.put("actividad_id", k.actividadId);
         v.put("monitor_id", k.monitorId);
         v.put("sala_id", k.salaId);
         v.put("dia_semana", k.diaSemana);
         v.put("hora_inicio", k.horaInicio);
-        v.put("hora_fin", Utilidades.sumarMinutos(k.horaInicio, a.duracion));
+        v.put("hora_fin", fin);
         v.put("fecha", Utilidades.fechaDeDia(k.diaSemana));
         v.put("capacidad", k.capacidad);
         if (k.id == 0) escribir().insert("clases", null, v);
