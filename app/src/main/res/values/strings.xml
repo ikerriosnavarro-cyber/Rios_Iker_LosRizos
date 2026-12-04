@@ -817,4 +817,6 @@
         <item>Boxeo</item>
         <item>Aquagym</item>
     </string-array>
+    <string name="err_sin_conexion">No se puede conectar con el servidor. Revisa la conexión e inténtalo de nuevo.</string>
+    <string name="sesion_caducada">Tu sesión ha caducado. Vuelve a entrar.</string>
 </resources>

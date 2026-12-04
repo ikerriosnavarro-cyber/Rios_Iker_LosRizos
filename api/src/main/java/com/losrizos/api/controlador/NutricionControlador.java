@@ -306,4 +306,28 @@ public class NutricionControlador {
     public void comentar(Yo yo, @Valid @RequestBody Peticiones.Seguimiento p) {
         nutri.guardarSeguimiento(yo.nutriId(), p);
     }
+
+    // ---------------------------------------------------------------- administrador
+
+    /**
+     * @param p cliente y nutricionista
+     */
+    @Operation(summary = "Vincular cliente con nutricionista (admin)", description = "Queda activo directamente")
+    @Roles("admin")
+    @PostMapping("/api/admin/vinculos")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void vincular(@Valid @RequestBody Peticiones.VinculoAdmin p) {
+        nutri.vincularDirecto(p.clienteId(), p.nutricionistaId());
+    }
+
+    /**
+     * @param p cliente, nutricionista y dieta
+     */
+    @Operation(summary = "Asignar plan a un cliente (admin)", description = "Si hace falta, vincula al cliente con el autor del plan")
+    @Roles("admin")
+    @PostMapping("/api/admin/asignaciones")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void asignarAdmin(@Valid @RequestBody Peticiones.Asignar p) {
+        nutri.asignarComoAdmin(p);
+    }
 }

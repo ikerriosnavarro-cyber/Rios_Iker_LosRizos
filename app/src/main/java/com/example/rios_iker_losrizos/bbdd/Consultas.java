@@ -18,9 +18,13 @@ import com.example.rios_iker_losrizos.modelo.Usuario;
 import com.example.rios_iker_losrizos.utilidades.Cifrado;
 import com.example.rios_iker_losrizos.utilidades.Utilidades;
 
+import static com.example.rios_iker_losrizos.bbdd.ApiClient.json;
+
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.UUID;
+
+import org.json.JSONObject;
 
 /**
  * Todas las consultas a la base de datos (SELECT, INSERT, UPDATE y DELETE).
@@ -41,7 +45,61 @@ public class Consultas {
      */
     public Consultas(Context context) {
         ctx = context;
-        helper = new DBHelper(context);
+        helper = DBHelper.de(context);
+    }
+
+    // ==================================================================
+    // API (modo compartido)
+    // Si se ha entrado con la API, los cambios se mandan a la API y luego se
+    // descarga otra vez la copia (Sincronizacion). Las lecturas siguen siendo de SQLite.
+    // ==================================================================
+
+    /** Lo que devuelve crearRecuperacion cuando el correo lo manda la API. */
+    public static final String CODIGO_POR_API = "API";
+
+    /**
+     * @return true si se está usando la API (hay que mandarle los cambios)
+     */
+    public boolean remoto() {
+        return ApiClient.enUso(ctx);
+    }
+
+    /** true si hay API configurada e internet (para login, registro y recuperar contraseña). */
+    private boolean apiDisponible() {
+        return ApiClient.configurada() && ApiClient.hayInternet(ctx);
+    }
+
+    /**
+     * Manda un cambio a la API y, si va bien, vuelve a descargar los datos.
+     * @return null si ha ido bien o el mensaje de error
+     */
+    private String api(String metodo, String ruta, JSONObject cuerpo) {
+        ApiClient.Respuesta r = ApiClient.pedir(ctx, metodo, ruta, cuerpo);
+        if (!r.ok()) return r.mensaje(ctx);
+        Sincronizacion.descargar(ctx);
+        return null;
+    }
+
+    /** Igual que api() pero para los métodos que no devuelven nada: el error sale en un Toast. */
+    private void apiAviso(String metodo, String ruta, JSONObject cuerpo) {
+        String error = api(metodo, ruta, cuerpo);
+        if (error != null) Utilidades.toast(ctx, error);
+    }
+
+    /** Tabla del perfil de un usuario (para las rutas /api/clientes, /api/monitores...). */
+    private String tablaDe(Usuario u) {
+        return u.esCliente() ? "clientes" : u.esMonitor() ? "monitores" : "nutricionistas";
+    }
+
+    private static Object fechaONull(String f) {
+        return f == null || f.isEmpty() ? null : f;
+    }
+
+    /** Datos del perfil propio para PUT /api/auth/yo (los que no cambian se cogen de la copia local). */
+    private JSONObject perfil(Usuario u) {
+        return json("nombre", u.nombre, "apellidos", u.apellidos, "email", u.email, "telefono", u.telefono,
+                "fechaNacimiento", fechaONull(u.fechaNacimiento), "especialidad", u.especialidad, "descripcion", u.descripcion,
+                "horario", u.horario, "colegiado", u.colegiado, "presentacion", u.presentacion);
     }
 
     private SQLiteDatabase leer() { return helper.getReadableDatabase(); }
@@ -86,6 +144,21 @@ public class Consultas {
      * y luego se comprueba si la contraseña escrita coincide
      */
     public Usuario login(String email, String password) {
+        if (apiDisponible()) {
+            ApiClient.Respuesta r = ApiClient.pedirSinToken("POST", "/api/auth/login", json("email", email.trim(), "password", password));
+            if (r.codigo == 401 || r.codigo == 403) return null;
+            if (r.ok()) {
+                ApiClient.guardarToken(ctx, r.json.optString("token"));
+                if (Sincronizacion.descargar(ctx) == Sincronizacion.OK) {
+                    // Me guardo su contraseña cifrada para poder entrar sin internet la próxima vez
+                    int id = r.json.optJSONObject("usuario").optInt("id");
+                    cambiarPasswordLocal(id, password);
+                    return buscarUsuario(id);
+                }
+                ApiClient.guardarToken(ctx, "");
+            }
+            // Si la API no contesta, se intenta con la copia local
+        }
         Usuario u = unUsuario(SELECT_USUARIO + "WHERE lower(u.email) = lower(?) AND u.estado = 'activo'", email.trim());
         if (u == null || !Cifrado.coincide(password, u.password)) return null;
         completarPerfil(u);
@@ -185,15 +258,44 @@ public class Consultas {
      * @param nueva contraseña nueva sin cifrar
      */
     public void cambiarPassword(int usuarioId, String nueva) {
+        cambiarPasswordLocal(usuarioId, nueva);
+    }
+
+    private void cambiarPasswordLocal(int usuarioId, String nueva) {
         ContentValues v = new ContentValues();
         v.put("password", Cifrado.cifrar(nueva));
         escribir().update("usuarios", v, "id = ?", new String[]{s(usuarioId)});
     }
 
     /**
+     * Cambio de contraseña desde el perfil (con la API se comprueba allí la actual).
+     * @param usuarioId usuario
+     * @param actual contraseña actual
+     * @param nueva contraseña nueva
+     * @return null si va bien o el error
+     */
+    public String cambiarPassword(int usuarioId, String actual, String nueva) {
+        if (remoto()) {
+            ApiClient.Respuesta r = ApiClient.pedir(ctx, "PUT", "/api/auth/password", json("actual", actual, "nueva", nueva));
+            if (!r.ok()) return r.mensaje(ctx);
+        }
+        cambiarPasswordLocal(usuarioId, nueva);
+        return null;
+    }
+
+    /**
      * Datos comunes del perfil (nombre, apellidos, correo y teléfono)
      */
     public String actualizarDatosUsuario(Usuario u) {
+        if (remoto()) {
+            Usuario actual = buscarUsuario(u.id);
+            if (actual == null) return ctx.getString(R.string.err_sin_conexion);
+            actual.nombre = u.nombre.trim();
+            actual.apellidos = u.apellidos.trim();
+            actual.email = u.email.trim().toLowerCase(Locale.ROOT);
+            actual.telefono = u.telefono.trim();
+            return api("PUT", "/api/auth/yo", perfil(actual));
+        }
         if (emailExiste(u.email, u.id)) return ctx.getString(R.string.err_email_duplicado);
         ContentValues v = new ContentValues();
         v.put("nombre", u.nombre.trim());
@@ -209,6 +311,12 @@ public class Consultas {
      * @param usuarioId id del usuario
      */
     public void alternarEstado(int usuarioId) {
+        if (remoto()) {
+            Usuario u = buscarUsuario(usuarioId);
+            if (u == null || u.esAdmin()) return;
+            apiAviso("PUT", "/api/" + tablaDe(u) + "/" + u.idPerfil + "/estado", json("estado", "activo".equals(u.estado) ? "inactivo" : "activo"));
+            return;
+        }
         escribir().execSQL("UPDATE usuarios SET estado = CASE estado WHEN 'activo' THEN 'inactivo' ELSE 'activo' END WHERE id = ?",
                 new Object[]{usuarioId});
     }
@@ -244,6 +352,11 @@ public class Consultas {
      * @param token token de la sesión
      */
     public void cerrarSesion(String token) {
+        if (remoto()) {
+            // Se avisa a la API en segundo plano (si no hay internet, el token caduca solo)
+            ApiClient.avisarLogout(ApiClient.token(ctx));
+            ApiClient.guardarToken(ctx, "");
+        }
         escribir().delete("sesiones", "token = ?", new String[]{token});
     }
 
@@ -252,6 +365,11 @@ public class Consultas {
      * Devuelve el token (lo que en la web iba en el enlace del correo) o null si el correo no existe
      */
     public String crearRecuperacion(String email) {
+        if (apiDisponible()) {
+            // El código lo crea y lo manda por correo la API
+            ApiClient.Respuesta r = ApiClient.pedirSinToken("POST", "/api/auth/recuperar", json("email", email.trim()));
+            if (r.ok()) return CODIGO_POR_API;
+        }
         int id = numero("SELECT id FROM usuarios WHERE lower(email) = lower(?) AND estado = 'activo'", email.trim());
         if (id == 0) return null;
         // Código corto de 6 cifras para poder escribirlo a mano. SecureRandom (y no Random) para que
@@ -282,6 +400,14 @@ public class Consultas {
      * "ok", "invalido", "usado" o "caducado"
      */
     public String usarRecuperacion(String token, String nueva) {
+        if (apiDisponible()) {
+            ApiClient.Respuesta r = ApiClient.pedirSinToken("POST", "/api/auth/restablecer", json("codigo", token.trim(), "password", nueva));
+            if (r.ok()) return "ok";
+            if (r.codigo != 0) {
+                String m = r.json.optString("mensaje");
+                return m.contains("usado") ? "usado" : m.contains("caducado") ? "caducado" : "invalido";
+            }
+        }
         Cursor c = leer().rawQuery("SELECT id, usuario_id, usada, caduca_en FROM recuperaciones WHERE token = ?", new String[]{token.trim()});
         if (!c.moveToFirst()) {
             c.close();
@@ -338,6 +464,19 @@ public class Consultas {
      * La contraseña solo se cambia si viene escrita.
      */
     public String guardarUsuario(Usuario u) {
+        if (remoto()) {
+            int perfil = u.idPerfil;
+            if (u.id != 0 && perfil == 0) {
+                Usuario guardado = buscarUsuario(u.id);
+                if (guardado != null) perfil = guardado.idPerfil;
+            }
+            String tabla = u.esCliente() ? "clientes" : "monitores";
+            JSONObject cuerpo = json("nombre", u.nombre.trim(), "apellidos", u.apellidos.trim(), "email", u.email.trim(),
+                    "telefono", u.telefono.trim(), "password", u.password, "estado", u.estado,
+                    "fechaNacimiento", fechaONull(u.fechaNacimiento), "fechaAlta", fechaONull(u.fechaAlta),
+                    "especialidad", u.especialidad, "descripcion", u.descripcion == null ? "" : u.descripcion.trim(), "horario", u.horario);
+            return u.id == 0 ? api("POST", "/api/" + tabla, cuerpo) : api("PUT", "/api/" + tabla + "/" + perfil, cuerpo);
+        }
         if (emailExiste(u.email, u.id)) return ctx.getString(R.string.err_email_duplicado);
         SQLiteDatabase db = escribir();
         db.beginTransaction();
@@ -383,6 +522,11 @@ public class Consultas {
      * reservas, lista de espera, clases (si es monitor), notificaciones...
      */
     public void borrarUsuario(int usuarioId) {
+        if (remoto()) {
+            Usuario u = buscarUsuario(usuarioId);
+            if (u != null && !u.esAdmin()) apiAviso("DELETE", "/api/" + tablaDe(u) + "/" + u.idPerfil, null);
+            return;
+        }
         escribir().delete("usuarios", "id = ?", new String[]{s(usuarioId)});
     }
 
@@ -431,6 +575,15 @@ public class Consultas {
      * @param descripcion presentación del monitor
      */
     public void guardarPerfilMonitor(int monitorId, String especialidad, String horario, String descripcion) {
+        if (remoto()) {
+            Usuario u = buscarUsuario(Utilidades.usuarioLogado.id);
+            if (u == null) return;
+            u.especialidad = especialidad;
+            u.horario = horario;
+            u.descripcion = descripcion.trim();
+            apiAviso("PUT", "/api/auth/yo", perfil(u));
+            return;
+        }
         ContentValues v = new ContentValues();
         v.put("especialidad", especialidad);
         v.put("horario", horario);
@@ -489,6 +642,13 @@ public class Consultas {
      * Registro público de nutricionistas (función registrar_nutricionista de la web)
      */
     public String registrarNutricionista(Usuario u) {
+        if (apiDisponible()) {
+            ApiClient.Respuesta r = ApiClient.pedirSinToken("POST", "/api/auth/registro-nutricionista", json("nombre", u.nombre.trim(),
+                    "apellidos", u.apellidos.trim(), "email", u.email.trim(), "telefono", u.telefono.trim(), "password", u.password,
+                    "colegiado", u.colegiado.trim(), "especialidad", u.especialidad.trim(), "presentacion", u.presentacion.trim()));
+            if (r.ok()) return null;
+            if (r.codigo != 0) return r.mensaje(ctx);
+        }
         if (emailExiste(u.email, 0)) return ctx.getString(R.string.err_email_duplicado);
         if (colegiadoExiste(u.colegiado, 0)) return ctx.getString(R.string.err_colegiado_duplicado);
         SQLiteDatabase db = escribir();
@@ -527,6 +687,14 @@ public class Consultas {
      * @return null si va bien o el texto del error
      */
     public String guardarPerfilNutri(int nutriId, String colegiado, String especialidad, String presentacion) {
+        if (remoto()) {
+            Usuario u = buscarUsuario(Utilidades.usuarioLogado.id);
+            if (u == null) return ctx.getString(R.string.err_sin_conexion);
+            u.colegiado = colegiado.trim();
+            u.especialidad = especialidad.trim();
+            u.presentacion = presentacion.trim();
+            return api("PUT", "/api/auth/yo", perfil(u));
+        }
         if (colegiadoExiste(colegiado, nutriId)) return ctx.getString(R.string.err_colegiado_duplicado);
         ContentValues v = new ContentValues();
         v.put("numero_colegiado", colegiado.trim().toUpperCase(Locale.ROOT));
@@ -591,6 +759,12 @@ public class Consultas {
      * @param a actividad con los datos del formulario
      */
     public void guardarActividad(Actividad a) {
+        if (remoto()) {
+            JSONObject cuerpo = json("nombre", a.nombre.trim(), "descripcion", a.descripcion.trim(), "duracion", a.duracion,
+                    "capacidadMaxima", a.capacidadMaxima, "nivel", a.nivel, "imagen", a.imagen, "estado", a.estado);
+            apiAviso(a.id == 0 ? "POST" : "PUT", a.id == 0 ? "/api/actividades" : "/api/actividades/" + a.id, cuerpo);
+            return;
+        }
         ContentValues v = new ContentValues();
         v.put("nombre", a.nombre.trim());
         v.put("descripcion", a.descripcion.trim());
@@ -617,6 +791,10 @@ public class Consultas {
      * Borra también sus clases y reservas (ON DELETE CASCADE)
      */
     public void borrarActividad(int id) {
+        if (remoto()) {
+            apiAviso("DELETE", "/api/actividades/" + id, null);
+            return;
+        }
         escribir().delete("actividades", "id = ?", new String[]{s(id)});
     }
 
@@ -664,6 +842,12 @@ public class Consultas {
      * @param sala sala con los datos del formulario
      */
     public void guardarSala(Sala sala) {
+        if (remoto()) {
+            JSONObject cuerpo = json("nombre", sala.nombre.trim(), "capacidad", sala.capacidad, "ubicacion", sala.ubicacion.trim(),
+                    "equipamiento", sala.equipamiento.trim(), "estado", sala.estado);
+            apiAviso(sala.id == 0 ? "POST" : "PUT", sala.id == 0 ? "/api/salas" : "/api/salas/" + sala.id, cuerpo);
+            return;
+        }
         ContentValues v = new ContentValues();
         v.put("nombre", sala.nombre.trim());
         v.put("capacidad", sala.capacidad);
@@ -679,6 +863,10 @@ public class Consultas {
      * @param id id de la sala
      */
     public void borrarSala(int id) {
+        if (remoto()) {
+            apiAviso("DELETE", "/api/salas/" + id, null);
+            return;
+        }
         escribir().delete("salas", "id = ?", new String[]{s(id)});
     }
 
@@ -757,6 +945,11 @@ public class Consultas {
      * (la web solo miraba la hora de inicio; aquí se mira todo el rato que dura la clase).
      */
     public String guardarClase(Clase k) {
+        if (remoto()) {
+            JSONObject cuerpo = json("actividadId", k.actividadId, "monitorId", k.monitorId, "salaId", k.salaId,
+                    "diaSemana", k.diaSemana, "horaInicio", k.horaInicio, "capacidad", k.capacidad);
+            return api(k.id == 0 ? "POST" : "PUT", k.id == 0 ? "/api/clases" : "/api/clases/" + k.id, cuerpo);
+        }
         Actividad act = buscarActividad(k.actividadId);
         if (act == null) return ctx.getString(R.string.err_actividad_no_valida);
         String fin = Utilidades.sumarMinutos(k.horaInicio, act.duracion);
@@ -787,6 +980,10 @@ public class Consultas {
      * @param id id de la clase
      */
     public void borrarClase(int id) {
+        if (remoto()) {
+            apiAviso("DELETE", "/api/clases/" + id, null);
+            return;
+        }
         escribir().delete("clases", "id = ?", new String[]{s(id)});
     }
 
@@ -795,6 +992,7 @@ public class Consultas {
      * Cuando empieza una semana nueva, las reservas de la anterior pasan al historial.
      */
     public void actualizarSemana() {
+        if (remoto()) return; // con la API lo hace el servidor
         String lunes = Utilidades.fechaDeDia(1);
         if (lunes.equals(texto("SELECT valor FROM configuracion WHERE clave = 'semana'"))) return;
         otorgarPuntos(); // primero se dan los puntos de la semana que acaba
@@ -927,6 +1125,7 @@ public class Consultas {
      * Reservar una plaza. Devuelve null si va bien o el error.
      */
     public String reservar(int clienteId, int claseId) {
+        if (remoto()) return api("POST", "/api/reservas", json("claseId", claseId));
         Clase k = buscarClase(claseId);
         if (k == null) return ctx.getString(R.string.err_clase_no_existe);
         if (tieneReserva(clienteId, claseId)) return ctx.getString(R.string.err_ya_reservada);
@@ -954,6 +1153,12 @@ public class Consultas {
      * Devuelve el mensaje que se enseña.
      */
     public String cancelarReserva(int reservaId) {
+        if (remoto()) {
+            ApiClient.Respuesta r = ApiClient.pedir(ctx, "POST", "/api/reservas/" + reservaId + "/cancelar", null);
+            if (!r.ok()) return r.mensaje(ctx);
+            Sincronizacion.descargar(ctx);
+            return ctx.getString(r.json.has("clienteDeEspera") ? R.string.ok_cancelada_espera : R.string.ok_cancelada);
+        }
         Cursor c = leer().rawQuery("SELECT cliente_id, clase_id FROM reservas WHERE id = ?", new String[]{s(reservaId)});
         if (!c.moveToFirst()) {
             c.close();
@@ -1002,6 +1207,10 @@ public class Consultas {
      * @param estado estado nuevo
      */
     public void cambiarEstadoReserva(int reservaId, String estado) {
+        if (remoto()) {
+            apiAviso("PUT", "/api/reservas/" + reservaId + "/estado", json("estado", estado));
+            return;
+        }
         escribir().execSQL("UPDATE reservas SET estado = ? WHERE id = ?", new Object[]{estado, reservaId});
     }
 
@@ -1012,6 +1221,7 @@ public class Consultas {
      * @return null si va bien o el texto del error
      */
     public String apuntarEspera(int clienteId, int claseId) {
+        if (remoto()) return api("POST", "/api/espera", json("claseId", claseId));
         if (estaEnEspera(clienteId, claseId)) return ctx.getString(R.string.err_ya_en_espera);
         if (tieneReserva(clienteId, claseId)) return ctx.getString(R.string.err_ya_reservada);
         ContentValues v = new ContentValues();
@@ -1062,6 +1272,10 @@ public class Consultas {
      * @param claseId id de la clase
      */
     public void salirEspera(int clienteId, int claseId) {
+        if (remoto()) {
+            apiAviso("DELETE", "/api/espera/" + claseId, null);
+            return;
+        }
         escribir().delete("espera", "cliente_id = ? AND clase_id = ?", new String[]{s(clienteId), s(claseId)});
     }
 
@@ -1077,6 +1291,7 @@ public class Consultas {
      * @param tipo exito, info, aviso o error
      */
     public void notificar(int usuarioId, String titulo, String mensaje, String tipo) {
+        if (remoto()) return; // con la API las notificaciones las crea el servidor
         if (usuarioId == 0) return;
         ContentValues v = new ContentValues();
         v.put("usuario_id", usuarioId);
@@ -1116,6 +1331,10 @@ public class Consultas {
      * @param usuarioId id del usuario
      */
     public void marcarLeidas(int usuarioId) {
+        if (remoto()) {
+            apiAviso("POST", "/api/notificaciones/leidas", null);
+            return;
+        }
         escribir().execSQL("UPDATE notificaciones SET leida = 1 WHERE usuario_id = ?", new Object[]{usuarioId});
     }
 
@@ -1128,6 +1347,7 @@ public class Consultas {
      * Como reserva_id es UNIQUE en movimientos_puntos, una reserva nunca da puntos dos veces.
      */
     public void otorgarPuntos() {
+        if (remoto()) return; // con la API los da el servidor
         String ahora = Utilidades.hoy() + " " + Utilidades.horaActual();
         Cursor c = leer().rawQuery("SELECT r.id, r.cliente_id, a.duracion, a.nombre, c.fecha FROM reservas r "
                 + "JOIN clases c ON c.id = r.clase_id JOIN actividades a ON a.id = c.actividad_id "
@@ -1193,6 +1413,11 @@ public class Consultas {
      * @param r premio con los datos del formulario
      */
     public void guardarRecompensa(Recompensa r) {
+        if (remoto()) {
+            JSONObject cuerpo = json("nombre", r.nombre.trim(), "descripcion", r.descripcion.trim(), "puntos", r.puntos, "activa", r.activa);
+            apiAviso(r.id == 0 ? "POST" : "PUT", r.id == 0 ? "/api/recompensas" : "/api/recompensas/" + r.id, cuerpo);
+            return;
+        }
         ContentValues v = new ContentValues();
         v.put("nombre", r.nombre.trim());
         v.put("descripcion", r.descripcion.trim());
@@ -1211,6 +1436,15 @@ public class Consultas {
      * Devuelve el código, o null si no hay puntos suficientes.
      */
     public String canjear(int clienteId, Recompensa r) {
+        if (remoto()) {
+            ApiClient.Respuesta res = ApiClient.pedir(ctx, "POST", "/api/recompensas/" + r.id + "/canjear", null);
+            if (!res.ok()) {
+                if (res.codigo != 409) Utilidades.toast(ctx, res.mensaje(ctx));
+                return null;
+            }
+            Sincronizacion.descargar(ctx);
+            return res.json.optString("codigo");
+        }
         if (saldo(clienteId) < r.puntos) return null;
         String letras = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
         Random azar = new Random();
@@ -1268,6 +1502,10 @@ public class Consultas {
      * @param canjeId id del canje
      */
     public void marcarEntregado(int canjeId) {
+        if (remoto()) {
+            apiAviso("POST", "/api/canjes/" + canjeId + "/entregado", null);
+            return;
+        }
         escribir().execSQL("UPDATE canjes SET estado = 'entregado' WHERE id = ?", new Object[]{canjeId});
     }
 
@@ -1291,6 +1529,11 @@ public class Consultas {
      * Termina el vínculo anterior para respetar "un nutricionista a la vez".
      */
     public void vincularNutricionista(int clienteId, int nutriId, boolean activar) {
+        if (remoto()) {
+            if (activar) apiAviso("POST", "/api/admin/vinculos", json("clienteId", clienteId, "nutricionistaId", nutriId));
+            else apiAviso("POST", "/api/nutricion/vinculo", json("nutricionistaId", nutriId));
+            return;
+        }
         SQLiteDatabase db = escribir();
         db.beginTransaction();
         try {
@@ -1319,6 +1562,10 @@ public class Consultas {
      * @param vinculoId id del vínculo
      */
     public void aceptarVinculo(int vinculoId) {
+        if (remoto()) {
+            apiAviso("POST", "/api/nutricion/vinculos/" + vinculoId + "/aceptar", null);
+            return;
+        }
         escribir().execSQL("UPDATE vinculos_nutricion SET estado = 'activo' WHERE id = ?", new Object[]{vinculoId});
     }
 
@@ -1381,6 +1628,11 @@ public class Consultas {
      * @param d dieta con los datos del formulario
      */
     public void guardarDieta(Dieta d) {
+        if (remoto()) {
+            JSONObject cuerpo = json("nombre", d.nombre.trim(), "objetivo", d.objetivo.trim(), "observaciones", d.observaciones.trim(), "estado", d.estado);
+            apiAviso(d.id == 0 ? "POST" : "PUT", d.id == 0 ? "/api/dietas" : "/api/dietas/" + d.id, cuerpo);
+            return;
+        }
         ContentValues v = new ContentValues();
         v.put("nutricionista_id", d.nutricionistaId);
         v.put("nombre", d.nombre.trim());
@@ -1425,6 +1677,13 @@ public class Consultas {
      * @param k comida con los datos del formulario
      */
     public void guardarComida(Comida k) {
+        if (remoto()) {
+            JSONObject cuerpo = json("diaSemana", k.diaSemana, "momento", k.momento, "alimentos", k.alimentos.trim(),
+                    "cantidades", k.cantidades.trim(), "indicaciones", k.indicaciones.trim());
+            String ruta = "/api/dietas/" + k.dietaId + "/comidas";
+            apiAviso(k.id == 0 ? "POST" : "PUT", k.id == 0 ? ruta : ruta + "/" + k.id, cuerpo);
+            return;
+        }
         ContentValues v = new ContentValues();
         v.put("dieta_id", k.dietaId);
         v.put("dia_semana", k.diaSemana);
@@ -1441,6 +1700,10 @@ public class Consultas {
      * @param id id de la comida
      */
     public void borrarComida(int id) {
+        if (remoto()) {
+            apiAviso("DELETE", "/api/dietas/" + numero("SELECT dieta_id FROM dieta_comidas WHERE id = ?", s(id)) + "/comidas/" + id, null);
+            return;
+        }
         escribir().delete("dieta_comidas", "id = ?", new String[]{s(id)});
     }
 
@@ -1448,6 +1711,11 @@ public class Consultas {
      * Asigna una dieta: la anterior pasa a "finalizada" (solo puede haber una vigente)
      */
     public void asignarDieta(int clienteId, int nutriId, int dietaId) {
+        if (remoto()) {
+            boolean admin = Utilidades.usuarioLogado != null && Utilidades.usuarioLogado.esAdmin();
+            apiAviso("POST", admin ? "/api/admin/asignaciones" : "/api/dietas/asignar", json("clienteId", clienteId, "dietaId", dietaId));
+            return;
+        }
         SQLiteDatabase db = escribir();
         db.beginTransaction();
         try {
@@ -1505,6 +1773,10 @@ public class Consultas {
      * @param cumplida true para marcarla, false para quitarla
      */
     public void marcarCumplimiento(int asignacionId, int comidaId, String fecha, boolean cumplida) {
+        if (remoto()) {
+            apiAviso("PUT", "/api/nutricion/cumplimiento", json("comidaId", comidaId, "fecha", fecha, "cumplida", cumplida));
+            return;
+        }
         // Si ya existe la fila se actualiza; si no, se inserta (UNIQUE asignacion + comida + fecha)
         ContentValues v = new ContentValues();
         v.put("cumplida", cumplida ? 1 : 0);
@@ -1564,6 +1836,11 @@ public class Consultas {
      * @param comentario comentario opcional
      */
     public void guardarDiario(int clienteId, String fecha, String momento, String alimentos, String cantidades, String comentario) {
+        if (remoto()) {
+            apiAviso("POST", "/api/nutricion/diario", json("fecha", fecha, "momento", momento, "alimentos", alimentos.trim(),
+                    "cantidades", cantidades.trim(), "comentario", comentario.trim()));
+            return;
+        }
         ContentValues v = new ContentValues();
         v.put("cliente_id", clienteId);
         v.put("fecha", fecha);
@@ -1580,6 +1857,10 @@ public class Consultas {
      * @param id id de la anotación
      */
     public void borrarDiario(int id) {
+        if (remoto()) {
+            apiAviso("DELETE", "/api/nutricion/diario/" + id, null);
+            return;
+        }
         escribir().delete("diario_comidas", "id = ?", new String[]{s(id)});
     }
 
@@ -1611,6 +1892,10 @@ public class Consultas {
      * @param comentario texto del seguimiento
      */
     public void guardarSeguimiento(int clienteId, int nutriId, String comentario) {
+        if (remoto()) {
+            apiAviso("POST", "/api/nutricion/seguimientos", json("clienteId", clienteId, "comentario", comentario.trim()));
+            return;
+        }
         ContentValues v = new ContentValues();
         v.put("cliente_id", clienteId);
         v.put("nutricionista_id", nutriId);
@@ -1637,6 +1922,11 @@ public class Consultas {
      * Vuelve a los datos de ejemplo (Configuración → Restablecer datos).
      */
     public void reiniciarDatos() {
+        if (remoto()) {
+            // La API vuelve a los datos de ejemplo y cierra todas las sesiones; aquí se hace lo mismo con la copia local
+            apiAviso("POST", "/api/admin/restablecer", null);
+            ApiClient.guardarToken(ctx, "");
+        }
         helper.reiniciar();
     }
 }

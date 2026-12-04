@@ -214,6 +214,14 @@ public final class Peticiones {
     }
 
     /**
+     * El administrador vincula un cliente con un nutricionista.
+     * @param clienteId cliente
+     * @param nutricionistaId nutricionista
+     */
+    public record VinculoAdmin(@NotNull Long clienteId, @NotNull Long nutricionistaId) {
+    }
+
+    /**
      * Dieta.
      * @param nombre nombre
      * @param objetivo objetivo

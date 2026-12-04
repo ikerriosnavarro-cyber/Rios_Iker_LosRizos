@@ -34,6 +34,19 @@ public class DBHelper extends SQLiteOpenHelper {
         super(context, NOMBRE, null, VERSION);
     }
 
+    private static DBHelper unico;
+
+    /**
+     * Toda la app usa la misma conexión. Así, cuando la sincronización con la API escribe
+     * en otro hilo, las pantallas esperan a que acabe en vez de dar "database is locked".
+     * @param context contexto
+     * @return el DBHelper compartido
+     */
+    public static synchronized DBHelper de(Context context) {
+        if (unico == null) unico = new DBHelper(context.getApplicationContext());
+        return unico;
+    }
+
     /**
      * Activa las claves foráneas (en SQLite vienen apagadas por defecto)
      */

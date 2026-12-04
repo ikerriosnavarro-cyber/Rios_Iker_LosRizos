@@ -807,4 +807,6 @@
         <item>Boxe</item>
         <item>Aquagym</item>
     </string-array>
+    <string name="err_sin_conexion">Impossible de joindre le serveur. Vérifiez la connexion et réessayez.</string>
+    <string name="sesion_caducada">Votre session a expiré. Reconnectez-vous.</string>
 </resources>

@@ -242,7 +242,11 @@ public class PerfilActivity extends PanelActivity {
                 etActual.setBackgroundResource(R.drawable.bg_campo_error);
                 return;
             }
-            bd.cambiarPassword(id, etNueva.getText().toString());
+            String error = bd.cambiarPassword(id, etActual.getText().toString(), etNueva.getText().toString());
+            if (error != null) {
+                Utilidades.aviso(a, a.getString(R.string.cambiar_contrasena), error);
+                return;
+            }
             d.dismiss();
             Utilidades.toast(a, a.getString(R.string.ok_password_actualizada));
         });

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Por seguridad Android solo deja HTTPS (la API en Render va con HTTPS).
+     La excepción es 10.0.2.2, que en el emulador es el PC: así puedo probar la API en local con http. -->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">10.0.2.2</domain>
+    </domain-config>
+</network-security-config>

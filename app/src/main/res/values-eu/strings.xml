@@ -772,4 +772,6 @@
         <item>Boxeoa</item>
         <item>Aquagym</item>
     </string-array>
+    <string name="err_sin_conexion">Ezin da zerbitzariarekin konektatu. Begiratu konexioa eta saiatu berriro.</string>
+    <string name="sesion_caducada">Saioa iraungi da. Sartu berriro.</string>
 </resources>
