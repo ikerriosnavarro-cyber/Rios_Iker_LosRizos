@@ -1,0 +1,367 @@
+package com.example.rios_iker_losrizos.bbdd;
+
+import android.content.ContentValues;
+import android.content.Context;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+
+import com.example.rios_iker_losrizos.utilidades.Utilidades;
+
+import java.util.ArrayList;
+import java.util.Random;
+
+// Crea la base de datos losrizos.db con las tablas del diagrama E-R
+// y la rellena con datos de ejemplo (los mismos que la web).
+public class DBHelper extends SQLiteOpenHelper {
+
+    public static final String NOMBRE = "losrizos.db";
+
+    public DBHelper(Context context) {
+        super(context, NOMBRE, null, 1);
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        crearTablas(db);
+        datosDeEjemplo(db);
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        borrarTodo(db);
+        onCreate(db);
+    }
+
+    // Lo usa el administrador en Configuración para volver a los datos de ejemplo
+    public void reiniciar() {
+        SQLiteDatabase db = getWritableDatabase();
+        borrarTodo(db);
+        onCreate(db);
+    }
+
+    private void borrarTodo(SQLiteDatabase db) {
+        String[] tablas = {"usuarios", "clientes", "monitores", "nutricionistas", "actividades", "salas",
+                "clases", "reservas", "espera", "notificaciones", "vinculos_nutricion", "dietas",
+                "dieta_comidas", "asignaciones_dieta", "diario_comidas", "cumplimiento_dieta",
+                "seguimientos_nutricion", "recompensas", "movimientos_puntos", "canjes",
+                "recuperaciones", "configuracion"};
+        for (String t : tablas) db.execSQL("DROP TABLE IF EXISTS " + t);
+    }
+
+    private void crearTablas(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE usuarios (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT UNIQUE, password TEXT, "
+                + "rol TEXT, nombre TEXT, apellidos TEXT, telefono TEXT, estado TEXT)");
+        db.execSQL("CREATE TABLE clientes (id INTEGER PRIMARY KEY AUTOINCREMENT, usuario_id INTEGER, "
+                + "fecha_nacimiento TEXT, fecha_alta TEXT)");
+        db.execSQL("CREATE TABLE monitores (id INTEGER PRIMARY KEY AUTOINCREMENT, usuario_id INTEGER, "
+                + "especialidad TEXT, descripcion TEXT, horario TEXT)");
+        db.execSQL("CREATE TABLE nutricionistas (id INTEGER PRIMARY KEY AUTOINCREMENT, usuario_id INTEGER, "
+                + "numero_colegiado TEXT UNIQUE, especialidad TEXT, presentacion TEXT, creado_en TEXT)");
+        db.execSQL("CREATE TABLE actividades (id INTEGER PRIMARY KEY AUTOINCREMENT, nombre TEXT, descripcion TEXT, "
+                + "duracion INTEGER, capacidad_maxima INTEGER, nivel TEXT, imagen TEXT, estado TEXT)");
+        db.execSQL("CREATE TABLE salas (id INTEGER PRIMARY KEY AUTOINCREMENT, nombre TEXT, capacidad INTEGER, "
+                + "ubicacion TEXT, equipamiento TEXT, estado TEXT)");
+        db.execSQL("CREATE TABLE clases (id INTEGER PRIMARY KEY AUTOINCREMENT, actividad_id INTEGER, monitor_id INTEGER, "
+                + "sala_id INTEGER, dia_semana INTEGER, hora_inicio TEXT, hora_fin TEXT, fecha TEXT, capacidad INTEGER)");
+        db.execSQL("CREATE TABLE reservas (id INTEGER PRIMARY KEY AUTOINCREMENT, cliente_id INTEGER, clase_id INTEGER, "
+                + "estado TEXT, creada_en TEXT)");
+        db.execSQL("CREATE TABLE espera (id INTEGER PRIMARY KEY AUTOINCREMENT, cliente_id INTEGER, clase_id INTEGER, "
+                + "creada_en TEXT)");
+        db.execSQL("CREATE TABLE notificaciones (id INTEGER PRIMARY KEY AUTOINCREMENT, usuario_id INTEGER, titulo TEXT, "
+                + "mensaje TEXT, tipo TEXT, leida INTEGER, creada_en TEXT)");
+        db.execSQL("CREATE TABLE vinculos_nutricion (id INTEGER PRIMARY KEY AUTOINCREMENT, cliente_id INTEGER, "
+                + "nutricionista_id INTEGER, estado TEXT, inicio TEXT, fin TEXT, creado_en TEXT)");
+        db.execSQL("CREATE TABLE dietas (id INTEGER PRIMARY KEY AUTOINCREMENT, nutricionista_id INTEGER, nombre TEXT, "
+                + "objetivo TEXT, observaciones TEXT, estado TEXT, creada_en TEXT)");
+        db.execSQL("CREATE TABLE dieta_comidas (id INTEGER PRIMARY KEY AUTOINCREMENT, dieta_id INTEGER, dia_semana INTEGER, "
+                + "momento TEXT, alimentos TEXT, cantidades TEXT, indicaciones TEXT)");
+        db.execSQL("CREATE TABLE asignaciones_dieta (id INTEGER PRIMARY KEY AUTOINCREMENT, cliente_id INTEGER, "
+                + "nutricionista_id INTEGER, dieta_id INTEGER, fecha_inicio TEXT, fecha_fin TEXT, estado TEXT, creada_en TEXT)");
+        db.execSQL("CREATE TABLE diario_comidas (id INTEGER PRIMARY KEY AUTOINCREMENT, cliente_id INTEGER, fecha TEXT, "
+                + "momento TEXT, alimentos TEXT, cantidades TEXT, comentario TEXT, creada_en TEXT)");
+        db.execSQL("CREATE TABLE cumplimiento_dieta (id INTEGER PRIMARY KEY AUTOINCREMENT, asignacion_id INTEGER, "
+                + "comida_id INTEGER, fecha TEXT, cumplida INTEGER, comentario TEXT)");
+        db.execSQL("CREATE TABLE seguimientos_nutricion (id INTEGER PRIMARY KEY AUTOINCREMENT, cliente_id INTEGER, "
+                + "nutricionista_id INTEGER, comentario TEXT, creado_en TEXT)");
+        db.execSQL("CREATE TABLE recompensas (id INTEGER PRIMARY KEY AUTOINCREMENT, nombre TEXT, descripcion TEXT, "
+                + "puntos INTEGER, activa INTEGER, creada_en TEXT)");
+        // reserva_id es UNIQUE: una reserva solo da puntos una vez
+        db.execSQL("CREATE TABLE movimientos_puntos (id INTEGER PRIMARY KEY AUTOINCREMENT, cliente_id INTEGER, "
+                + "reserva_id INTEGER UNIQUE, canje_id INTEGER, puntos INTEGER, motivo TEXT, fecha TEXT)");
+        db.execSQL("CREATE TABLE canjes (id INTEGER PRIMARY KEY AUTOINCREMENT, cliente_id INTEGER, recompensa_id INTEGER, "
+                + "puntos INTEGER, codigo TEXT UNIQUE, estado TEXT, creado_en TEXT)");
+        db.execSQL("CREATE TABLE recuperaciones (id INTEGER PRIMARY KEY AUTOINCREMENT, usuario_id INTEGER, codigo TEXT, "
+                + "usado INTEGER, creado_en TEXT)");
+        db.execSQL("CREATE TABLE configuracion (clave TEXT PRIMARY KEY, valor TEXT)");
+    }
+
+    // ------------------------------------------------------------------
+    // DATOS DE EJEMPLO
+    // ------------------------------------------------------------------
+
+    private void usuario(SQLiteDatabase db, int id, String email, String pass, String rol, String nombre,
+                         String apellidos, String telefono, String estado) {
+        ContentValues v = new ContentValues();
+        v.put("id", id);
+        v.put("email", email);
+        v.put("password", pass);
+        v.put("rol", rol);
+        v.put("nombre", nombre);
+        v.put("apellidos", apellidos);
+        v.put("telefono", telefono);
+        v.put("estado", estado);
+        db.insert("usuarios", null, v);
+    }
+
+    // Quita las tildes para montar los correos (María -> maria)
+    private String sinTildes(String s) {
+        return s.toLowerCase().replace("á", "a").replace("é", "e").replace("í", "i")
+                .replace("ó", "o").replace("ú", "u").replace("ñ", "n");
+    }
+
+    private void datosDeEjemplo(SQLiteDatabase db) {
+        Random r = new Random(20260917); // siempre salen los mismos datos
+        String ahora = Utilidades.ahora();
+
+        // ---- Administradora
+        usuario(db, 1, "admin@losrizos.com", "admin123", "admin", "Laura", "Martín Vega", "611200340", "activo");
+
+        // ---- Monitores (8)
+        String[][] monitores = {
+                {"Carlos", "García Ruiz", "Spinning y ciclo indoor", "Lunes a viernes, 09:00 - 18:00"},
+                {"Ana", "Torres Gil", "Yoga y Pilates", "Lunes a viernes, 08:00 - 15:00"},
+                {"Diego", "Soto Ramos", "CrossFit y funcional", "Lunes a sábado, 10:00 - 20:00"},
+                {"Marta", "Ruiz Navarro", "Zumba y baile fitness", "Martes a sábado, 16:00 - 22:00"},
+                {"Sergio", "Domínguez Gil", "Boxeo y defensa personal", "Lunes a viernes, 15:00 - 22:00"},
+                {"Elena", "Vázquez Moreno", "GAP y tonificación", "Lunes a viernes, 09:00 - 17:00"},
+                {"Pablo", "Muñoz Romero", "Body Pump y musculación", "Lunes a viernes, 11:00 - 20:00"},
+                {"Nuria", "Gómez Pérez", "Aquagym y natación", "Miércoles a domingo, 08:00 - 16:00"}};
+        for (int i = 0; i < monitores.length; i++) {
+            String[] m = monitores[i];
+            String email = i == 0 ? "monitor@losrizos.com"
+                    : sinTildes(m[0]) + "." + sinTildes(m[1].split(" ")[0]) + "@losrizos.com";
+            usuario(db, 10 + i, email, "monitor123", "monitor", m[0], m[1], "62" + i + "100" + (200 + i * 7),
+                    i == 7 ? "inactivo" : "activo");
+            db.execSQL("INSERT INTO monitores (id, usuario_id, especialidad, descripcion, horario) VALUES (?,?,?,?,?)",
+                    new Object[]{i + 1, 10 + i, m[2],
+                            "Monitor especializado en " + m[2].toLowerCase() + " con amplia experiencia en clases dirigidas.", m[3]});
+        }
+
+        // ---- Clientes (30)
+        String[] chicos = {"Javier", "Carlos", "Miguel", "Alejandro", "Pablo", "Sergio", "Daniel", "Adrián", "Rubén", "Iván",
+                "Óscar", "Hugo", "Álvaro", "Marcos", "Raúl"};
+        String[] chicas = {"María", "Lucía", "Carmen", "Laura", "Marta", "Ana", "Elena", "Sara", "Paula", "Cristina",
+                "Beatriz", "Nuria", "Irene", "Rocío", "Alba"};
+        String[] apellidos = {"García", "López", "Martínez", "Sánchez", "Rodríguez", "Fernández", "Gómez", "Pérez", "Ruiz",
+                "Díaz", "Moreno", "Muñoz", "Álvarez", "Romero", "Navarro", "Torres", "Domínguez", "Vázquez", "Ramos", "Gil"};
+        int numClientes = 30;
+        for (int i = 0; i < numClientes; i++) {
+            String nombre = i % 2 == 0 ? chicos[(i / 2) % chicos.length] : chicas[(i / 2) % chicas.length];
+            String ap1 = apellidos[(i * 3) % apellidos.length];
+            String ap2 = apellidos[(i * 7 + 5) % apellidos.length];
+            String email = i == 0 ? "cliente@losrizos.com" : sinTildes(nombre) + "." + sinTildes(ap1) + i + "@correo.es";
+            usuario(db, 100 + i, email, "cliente123", "cliente", nombre, ap1 + " " + ap2,
+                    "6" + (10 + i) + "" + (100 + i) + "" + (200 + i * 3), i % 11 == 7 ? "inactivo" : "activo");
+            String nacimiento = (1975 + r.nextInt(30)) + "-" + dos(1 + r.nextInt(12)) + "-" + dos(1 + r.nextInt(28));
+            String alta = "2026-" + dos(1 + r.nextInt(11)) + "-" + dos(1 + r.nextInt(27));
+            db.execSQL("INSERT INTO clientes (id, usuario_id, fecha_nacimiento, fecha_alta) VALUES (?,?,?,?)",
+                    new Object[]{i + 1, 100 + i, nacimiento, alta});
+        }
+
+        // ---- Nutricionistas (2)
+        usuario(db, 200, "nutricionista@losrizos.com", "Nutri123", "nutricionista", "Irene", "Lozano Prieto", "633445566", "activo");
+        usuario(db, 201, "jorge.nutri@losrizos.com", "Nutri123", "nutricionista", "Jorge", "Herrera Sanz", "644556677", "activo");
+        db.execSQL("INSERT INTO nutricionistas VALUES (1, 200, 'AR00123', 'Nutrición deportiva', "
+                + "'Ayudo a deportistas a comer mejor para rendir más y recuperarse antes, sin dietas imposibles.', ?)", new Object[]{ahora});
+        db.execSQL("INSERT INTO nutricionistas VALUES (2, 201, 'AR00456', 'Pérdida de peso y hábitos', "
+                + "'Planes sencillos y realistas para perder grasa y crear hábitos que duren toda la vida.', ?)", new Object[]{ahora});
+
+        // ---- Actividades (10)
+        Object[][] actividades = {
+                {"Spinning", "Ciclo indoor de alta intensidad con música y trabajo por intervalos.", 50, 15, "Intermedio", "spinning"},
+                {"Yoga", "Sesión de posturas, respiración y relajación para mejorar la flexibilidad.", 60, 18, "Principiante", "yoga"},
+                {"Pilates", "Trabajo de core, control postural y fuerza profunda sobre colchoneta.", 55, 16, "Principiante", "pilates"},
+                {"CrossFit", "Entrenamiento funcional de alta intensidad con cargas y cronómetro.", 60, 14, "Avanzado", "crossfit"},
+                {"Zumba", "Clase de baile fitness con ritmos latinos y coreografías sencillas.", 50, 25, "Principiante", "zumba"},
+                {"Entrenamiento funcional", "Circuitos de fuerza y movilidad con el propio peso corporal.", 45, 20, "Intermedio", "funcional"},
+                {"GAP", "Glúteos, abdomen y piernas: tonificación localizada del tren inferior.", 45, 20, "Intermedio", "gap"},
+                {"Body Pump", "Trabajo de fuerza con barra guiada y repeticiones altas.", 55, 18, "Intermedio", "bodypump"},
+                {"Boxeo", "Técnica de golpeo, trabajo de saco y acondicionamiento físico.", 60, 12, "Avanzado", "boxeo"},
+                {"Aquagym", "Ejercicio aeróbico en piscina, de bajo impacto articular.", 45, 20, "Principiante", "aquagym"}};
+        for (int i = 0; i < actividades.length; i++) {
+            Object[] a = actividades[i];
+            db.execSQL("INSERT INTO actividades VALUES (?,?,?,?,?,?,?,'activo')",
+                    new Object[]{i + 1, a[0], a[1], a[2], a[3], a[4], a[5]});
+        }
+
+        // ---- Salas (6)
+        Object[][] salas = {
+                {"Sala 1", 20, "Planta baja", "Colchonetas, espejos, equipo de sonido"},
+                {"Sala 2", 25, "Planta baja", "Step, mancuernas, proyector"},
+                {"Sala de musculación", 30, "Planta 1", "Máquinas guiadas, peso libre, racks"},
+                {"Sala de spinning", 15, "Planta 1", "15 bicicletas indoor, pantalla e iluminación"},
+                {"Sala de actividades dirigidas", 28, "Planta 2", "Suelo técnico, barras, bosus"},
+                {"Piscina climatizada", 20, "Sótano", "3 calles, material de flotación"}};
+        for (int i = 0; i < salas.length; i++) {
+            Object[] s = salas[i];
+            db.execSQL("INSERT INTO salas VALUES (?,?,?,?,?,'activo')", new Object[]{i + 1, s[0], s[1], s[2], s[3]});
+        }
+
+        // ---- Clases de la semana: {día, hora, actividad, monitor, sala}
+        Object[][] plantilla = {
+                {1, "09:00", 1, 1, 4}, {1, "10:30", 2, 2, 1}, {1, "12:00", 3, 2, 1}, {1, "17:00", 4, 3, 3}, {1, "18:00", 1, 1, 4}, {1, "19:00", 5, 4, 5},
+                {2, "09:00", 6, 3, 5}, {2, "10:30", 2, 2, 1}, {2, "12:00", 10, 8, 6}, {2, "17:00", 7, 6, 2}, {2, "18:00", 9, 5, 3}, {2, "19:00", 1, 1, 4},
+                {3, "09:00", 1, 1, 4}, {3, "10:30", 3, 2, 1}, {3, "12:00", 8, 7, 3}, {3, "17:00", 5, 4, 5}, {3, "18:00", 4, 3, 3}, {3, "19:00", 2, 2, 1},
+                {4, "09:00", 6, 3, 5}, {4, "10:30", 7, 6, 2}, {4, "12:00", 10, 8, 6}, {4, "17:00", 8, 7, 3}, {4, "18:00", 1, 1, 4}, {4, "19:00", 9, 5, 2},
+                {5, "09:00", 2, 2, 1}, {5, "10:30", 1, 1, 4}, {5, "12:00", 6, 3, 5}, {5, "17:00", 5, 4, 5}, {5, "18:00", 4, 3, 3}, {5, "19:00", 7, 6, 2},
+                {6, "10:00", 1, 1, 4}, {6, "11:30", 5, 4, 5}, {6, "13:00", 2, 2, 1},
+                {7, "10:00", 10, 8, 6}, {7, "11:30", 6, 3, 5}};
+        int[] capacidadSala = {0, 20, 25, 30, 15, 28, 20};
+        ArrayList<Integer> capacidades = new ArrayList<>();
+        for (int i = 0; i < plantilla.length; i++) {
+            Object[] p = plantilla[i];
+            int dia = (int) p[0];
+            String hora = (String) p[1];
+            int act = (int) p[2];
+            int duracion = (int) actividades[act - 1][2];
+            int capacidad = Math.min((int) actividades[act - 1][3], capacidadSala[(int) p[4]]);
+            capacidades.add(capacidad);
+            db.execSQL("INSERT INTO clases VALUES (?,?,?,?,?,?,?,?,?)", new Object[]{i + 1, act, p[3], p[4], dia, hora,
+                    Utilidades.sumarMinutos(hora, duracion), Utilidades.fechaDeDia(dia), capacidad});
+        }
+
+        // ---- Reservas y lista de espera (al azar, pero siempre igual)
+        for (int clase = 1; clase <= plantilla.length; clase++) {
+            int capacidad = capacidades.get(clase - 1);
+            boolean llena = (clase - 1) % 7 == 3; // algunas clases completas
+            int objetivo = llena ? capacidad : (int) (capacidad * (0.35 + r.nextDouble() * 0.5));
+            ArrayList<Integer> usados = new ArrayList<>();
+            usados.add(1); // el cliente de demostración lo apunto aparte
+            for (int n = 0; n < objetivo; n++) {
+                int cliente = clienteLibre(r, usados, numClientes);
+                if (cliente == 0) break;
+                db.execSQL("INSERT INTO reservas (cliente_id, clase_id, estado, creada_en) VALUES (?,?,'confirmada',?)",
+                        new Object[]{cliente, clase, ahora});
+            }
+            if (llena) {
+                for (int n = 0; n < 2; n++) {
+                    int cliente = clienteLibre(r, usados, numClientes);
+                    if (cliente == 0) break;
+                    db.execSQL("INSERT INTO espera (cliente_id, clase_id, creada_en) VALUES (?,?,?)",
+                            new Object[]{cliente, clase, ahora + n});
+                }
+            }
+        }
+        // El cliente de demostración tiene sus reservas (la 22 está llena, así que va a la lista de espera)
+        int[] clasesDemo = {1, 6, 13, 23, 25};
+        for (int c : clasesDemo) {
+            db.execSQL("INSERT INTO reservas (cliente_id, clase_id, estado, creada_en) VALUES (1,?,'confirmada',?)",
+                    new Object[]{c, ahora});
+        }
+        db.execSQL("INSERT INTO espera (cliente_id, clase_id, creada_en) VALUES (1, 4, ?)", new Object[]{ahora});
+
+        // ---- Notificaciones
+        String[][] avisos = {
+                {"100", "Reserva confirmada", "Tu reserva de Spinning ha sido confirmada.", "exito", "0"},
+                {"100", "Plaza disponible", "Una plaza de Yoga está disponible.", "info", "0"},
+                {"100", "Tu clase empieza pronto", "Tu clase comienza dentro de 1 hora.", "aviso", "1"},
+                {"10", "Nuevo alumno inscrito", "Javier García se ha inscrito en tu clase de Spinning.", "info", "0"},
+                {"10", "Clase completa", "Tu clase de Spinning del jueves ha alcanzado el aforo máximo.", "aviso", "0"},
+                {"1", "Ocupación alta", "La sala de spinning supera el 90 % de ocupación esta semana.", "aviso", "0"},
+                {"1", "Nuevos clientes", "Se han dado de alta 5 clientes nuevos esta semana.", "exito", "0"},
+                {"1", "Cancelaciones", "Se han registrado 3 cancelaciones en las últimas 24 horas.", "info", "1"},
+                {"200", "Nueva solicitud", "María Sánchez quiere empezar un seguimiento contigo.", "info", "0"}};
+        for (String[] a : avisos) {
+            db.execSQL("INSERT INTO notificaciones (usuario_id, titulo, mensaje, tipo, leida, creada_en) VALUES (?,?,?,?,?,?)",
+                    new Object[]{a[0], a[1], a[2], a[3], a[4], ahora});
+        }
+
+        // ---- Premios (catálogo de la web)
+        Object[][] recompensas = {
+                {"Batido de proteínas", "Un batido a elegir en la barra del centro.", 500},
+                {"Un día gratis con un amigo", "Trae a quien quieras a entrenar contigo un día.", 1000},
+                {"Toalla Los Rizos", "Toalla de microfibra con el logo del centro.", 1500},
+                {"Botella deportiva + camiseta", "Pack con botella de 750 ml y camiseta técnica.", 2500},
+                {"Sesión de entrenamiento personal", "Una hora con el monitor que elijas.", 4000},
+                {"Un mes gratis", "La cuota de un mes completo te sale gratis.", 6000}};
+        for (Object[] p : recompensas) {
+            db.execSQL("INSERT INTO recompensas (nombre, descripcion, puntos, activa, creada_en) VALUES (?,?,?,1,?)",
+                    new Object[]{p[0], p[1], p[2], ahora});
+        }
+        // Puntos ganados en semanas anteriores por el cliente de demostración, para poder probar los canjes
+        Object[][] historial = {{"Yoga", 100, 21}, {"Spinning", 83, 19}, {"Pilates", 92, 14}, {"Body Pump", 92, 12},
+                {"Zumba", 83, 9}, {"Yoga", 100, 8}, {"Spinning", 83, 7}, {"Boxeo", 100, 5}, {"Pilates", 92, 3}, {"GAP", 75, 2}};
+        for (Object[] h : historial) {
+            db.execSQL("INSERT INTO movimientos_puntos (cliente_id, puntos, motivo, fecha) VALUES (1,?,?,?)",
+                    new Object[]{h[1], h[0], Utilidades.haceDias((int) h[2])});
+        }
+
+        // ---- Nutrición: el cliente 1 sigue a Irene, el 2 lo ha solicitado
+        String hoy = Utilidades.hoy();
+        db.execSQL("INSERT INTO vinculos_nutricion (cliente_id, nutricionista_id, estado, inicio, fin, creado_en) VALUES (1,1,'activo',?,'',?)",
+                new Object[]{Utilidades.haceDias(20), ahora});
+        db.execSQL("INSERT INTO vinculos_nutricion (cliente_id, nutricionista_id, estado, inicio, fin, creado_en) VALUES (2,1,'solicitado',?,'',?)",
+                new Object[]{hoy, ahora});
+        db.execSQL("INSERT INTO vinculos_nutricion (cliente_id, nutricionista_id, estado, inicio, fin, creado_en) VALUES (4,1,'activo',?,'',?)",
+                new Object[]{Utilidades.haceDias(10), ahora});
+        db.execSQL("INSERT INTO dietas (nutricionista_id, nombre, objetivo, observaciones, estado, creada_en) VALUES "
+                + "(1, 'Plan rendimiento', 'Ganar energía para entrenar 4 días a la semana', 'Beber 2 litros de agua al día.', 'activa', ?)", new Object[]{ahora});
+        db.execSQL("INSERT INTO dietas (nutricionista_id, nombre, objetivo, observaciones, estado, creada_en) VALUES "
+                + "(1, 'Plan definición', 'Perder grasa manteniendo el músculo', 'Evitar ultraprocesados y bebidas azucaradas.', 'activa', ?)", new Object[]{ahora});
+        String[][] comidas = {
+                {"Desayuno", "Avena con leche y plátano", "60 g avena, 250 ml leche"},
+                {"Comida", "Arroz con pollo y verduras", "80 g arroz, 150 g pollo"},
+                {"Merienda", "Yogur natural con nueces", "1 yogur, 20 g nueces"},
+                {"Cena", "Tortilla francesa y ensalada", "2 huevos, ensalada al gusto"}};
+        for (int dia = 1; dia <= 7; dia++) {
+            for (String[] c : comidas) {
+                db.execSQL("INSERT INTO dieta_comidas (dieta_id, dia_semana, momento, alimentos, cantidades, indicaciones) VALUES (1,?,?,?,?,'')",
+                        new Object[]{dia, c[0], c[1], c[2]});
+            }
+        }
+        db.execSQL("INSERT INTO dieta_comidas (dieta_id, dia_semana, momento, alimentos, cantidades, indicaciones) VALUES "
+                + "(2, 1, 'Comida', 'Merluza a la plancha con patata cocida', '200 g merluza, 150 g patata', '')");
+        db.execSQL("INSERT INTO asignaciones_dieta (cliente_id, nutricionista_id, dieta_id, fecha_inicio, fecha_fin, estado, creada_en) VALUES "
+                + "(1, 1, 1, ?, '', 'vigente', ?)", new Object[]{Utilidades.haceDias(14), ahora});
+        db.execSQL("INSERT INTO asignaciones_dieta (cliente_id, nutricionista_id, dieta_id, fecha_inicio, fecha_fin, estado, creada_en) VALUES "
+                + "(4, 1, 2, ?, '', 'vigente', ?)", new Object[]{Utilidades.haceDias(7), ahora});
+        db.execSQL("INSERT INTO diario_comidas (cliente_id, fecha, momento, alimentos, cantidades, comentario, creada_en) VALUES "
+                + "(1, ?, 'Desayuno', 'Tostadas con tomate y café', '2 tostadas', 'Con prisa', ?)", new Object[]{Utilidades.haceDias(1), ahora});
+        db.execSQL("INSERT INTO diario_comidas (cliente_id, fecha, momento, alimentos, cantidades, comentario, creada_en) VALUES "
+                + "(1, ?, 'Comida', 'Lentejas con verduras', '1 plato', '', ?)", new Object[]{Utilidades.haceDias(1), ahora});
+        // Comidas marcadas como hechas los últimos días (la asignación 1 tiene las comidas 1..28)
+        for (int d = 1; d <= 3; d++) {
+            int dia = Utilidades.diaSemanaDe(Utilidades.haceDias(d));
+            int primera = (dia - 1) * 4 + 1;
+            for (int k = 0; k < 3; k++) {
+                db.execSQL("INSERT INTO cumplimiento_dieta (asignacion_id, comida_id, fecha, cumplida, comentario) VALUES (1,?,?,1,'')",
+                        new Object[]{primera + k, Utilidades.haceDias(d)});
+            }
+        }
+        db.execSQL("INSERT INTO seguimientos_nutricion (cliente_id, nutricionista_id, comentario, creado_en) VALUES "
+                + "(1, 1, 'Muy bien la primera semana. Intenta no saltarte la merienda los días de clase.', ?)", new Object[]{ahora});
+
+        // ---- Datos del centro (pantalla Configuración)
+        db.execSQL("INSERT INTO configuracion VALUES ('nombre', 'Centro deportivo Los Rizos')");
+        db.execSQL("INSERT INTO configuracion VALUES ('correo', 'avisoslosrizos@gmail.com')");
+        db.execSQL("INSERT INTO configuracion VALUES ('telefono', '976 123 456')");
+        db.execSQL("INSERT INTO configuracion VALUES ('horario', 'Lunes a viernes 07:00 - 22:00 · Fines de semana 09:00 - 14:00')");
+        db.execSQL("INSERT INTO configuracion VALUES ('semana', ?)", new Object[]{Utilidades.fechaDeDia(1)});
+    }
+
+    // Devuelve un cliente al azar que no esté ya en la lista (0 si no encuentra)
+    private int clienteLibre(Random r, ArrayList<Integer> usados, int total) {
+        for (int intento = 0; intento < 60; intento++) {
+            int c = 1 + r.nextInt(total);
+            if (!usados.contains(c)) {
+                usados.add(c);
+                return c;
+            }
+        }
+        return 0;
+    }
+
+    private String dos(int n) {
+        return n < 10 ? "0" + n : "" + n;
+    }
+}
