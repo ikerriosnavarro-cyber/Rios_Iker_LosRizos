@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Botón con el estilo BotonSuave, para crearlo desde Java -->
+<Button xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/BotonSuave"
+    android:layout_marginTop="10dp" />

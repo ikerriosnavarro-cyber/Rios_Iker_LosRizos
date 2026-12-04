@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Botones de la derecha de la cabecera: idioma y campana -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/opIdioma"
+        android:icon="@drawable/ic_idioma"
+        android:title="@string/idioma"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/opCampana"
+        android:title="@string/notificaciones"
+        app:actionLayout="@layout/campana"
+        app:showAsAction="always" />
+</menu>

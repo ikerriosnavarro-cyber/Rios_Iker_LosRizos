@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colores sacados de styles.css de la web (estaban en oklch y los he pasado a hexadecimal) -->
+<resources>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+
+    <!-- primary: naranja de Los Rizos -->
+    <color name="naranja">#EB5708</color>
+    <color name="naranja_oscuro">#C94A06</color>
+    <color name="naranja_suave">#FDE9DD</color>
+    <!-- foreground: azul marino del texto -->
+    <color name="marino">#151D2D</color>
+    <color name="marino_suave">#ECEEF2</color>
+    <!-- background, card, muted y border -->
+    <color name="fondo">#EEF1F5</color>
+    <color name="tarjeta">#FFFFFF</color>
+    <color name="gris_campo">#F6F7F9</color>
+    <color name="texto_suave">#5E6878</color>
+    <color name="borde">#DFE3EA</color>
+    <!-- ok, warn, bad y chart-2 -->
+    <color name="verde">#22974F</color>
+    <color name="verde_suave">#E2F3E8</color>
+    <color name="ambar">#C27A0E</color>
+    <color name="ambar_suave">#F9EEDB</color>
+    <color name="rojo">#E7000B</color>
+    <color name="rojo_suave">#FDE4E4</color>
+    <color name="azul">#3B5BA9</color>
+    <color name="azul_suave">#E6EBF6</color>
+    <!-- degradado sobre la foto del login -->
+    <color name="velo_fuerte">#E6151D2D</color>
+    <color name="velo_suave">#40151D2D</color>
+    <color name="blanco_70">#B3FFFFFF</color>
+    <color name="blanco_15">#26FFFFFF</color>
+    <color name="blanco_30">#4DFFFFFF</color>
+</resources>

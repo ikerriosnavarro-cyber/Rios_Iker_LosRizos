@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Datos del monitor en su perfil -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="0dp"
+    android:paddingTop="0dp"
+    android:paddingEnd="0dp"
+    android:paddingBottom="8dp">
+
+    <TextView
+        style="@style/Etiqueta"
+        android:text="@string/especialidad" />
+
+    <Spinner
+        android:id="@+id/spEspecialidad"
+        style="@style/Lista" />
+    <TextView
+        android:id="@+id/tvErrEspecialidad"
+        style="@style/Error" />
+
+    <TextView
+        style="@style/Etiqueta"
+        android:text="@string/horario" />
+
+    <Spinner
+        android:id="@+id/spHorario"
+        style="@style/Lista" />
+    <TextView
+        android:id="@+id/tvErrHorario"
+        style="@style/Error" />
+
+    <TextView
+        style="@style/Etiqueta"
+        android:labelFor="@id/etDescripcion"
+        android:text="@string/descripcion" />
+
+    <EditText
+        android:id="@+id/etDescripcion"
+        style="@style/Campo"
+        android:autofillHints=""
+        android:inputType="textMultiLine|textCapSentences"
+        android:gravity="top"
+        android:minLines="3" />
+
+    <TextView
+        android:id="@+id/tvErrDescripcion"
+        style="@style/Error" />
+    <TextView
+        android:id="@+id/tvAyudaDescripcion"
+        style="@style/Ayuda"
+        android:text="@string/minimo_20" />
+</LinearLayout>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Campos para restablecer la contraseña -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="0dp"
+    android:paddingTop="0dp"
+    android:paddingEnd="0dp"
+    android:paddingBottom="8dp">
+
+    <TextView
+        style="@style/Etiqueta"
+        android:labelFor="@id/etToken"
+        android:text="@string/codigo_recuperacion" />
+
+    <EditText
+        android:id="@+id/etToken"
+        style="@style/Campo"
+        android:autofillHints=""
+        android:inputType="number"
+        android:maxLength="6" />
+
+    <TextView
+        android:id="@+id/tvErrToken"
+        style="@style/Error" />
+
+    <TextView
+        style="@style/Etiqueta"
+        android:labelFor="@id/etNueva"
+        android:text="@string/contrasena_nueva" />
+
+    <EditText
+        android:id="@+id/etNueva"
+        style="@style/Campo"
+        android:autofillHints=""
+        android:inputType="textPassword" />
+
+    <TextView
+        android:id="@+id/tvErrNueva"
+        style="@style/Error" />
+    <TextView
+        android:id="@+id/tvAyudaNueva"
+        style="@style/Ayuda"
+        android:text="@string/ayuda_password" />
+
+    <TextView
+        style="@style/Etiqueta"
+        android:labelFor="@id/etRepetida"
+        android:text="@string/confirmar_contrasena_nueva" />
+
+    <EditText
+        android:id="@+id/etRepetida"
+        style="@style/Campo"
+        android:autofillHints=""
+        android:inputType="textPassword" />
+
+    <TextView
+        android:id="@+id/tvErrRepetida"
+        style="@style/Error" />
+</LinearLayout>

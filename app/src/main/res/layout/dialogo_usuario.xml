@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Formulario de cliente o de monitor (administrador) -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="24dp"
+    android:paddingTop="4dp"
+    android:paddingEnd="24dp"
+    android:paddingBottom="8dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/datos_usuario_desc"
+        android:textColor="@color/texto_suave"
+        android:textSize="13sp" />
+
+    <TextView
+        style="@style/Etiqueta"
+        android:labelFor="@id/etNombre"
+        android:text="@string/nombre" />
+
+    <EditText
+        android:id="@+id/etNombre"
+        style="@style/Campo"
+        android:autofillHints=""
+        android:inputType="textPersonName|textCapWords" />
+
+    <TextView
+        android:id="@+id/tvErrNombre"
+        style="@style/Error" />
+
+    <TextView
+        style="@style/Etiqueta"
+        android:labelFor="@id/etApellidos"
+        android:text="@string/apellidos" />
+
+    <EditText
+        android:id="@+id/etApellidos"
+        style="@style/Campo"
+        android:autofillHints=""
+        android:inputType="textPersonName|textCapWords" />
+
+    <TextView
+        android:id="@+id/tvErrApellidos"
+        style="@style/Error" />
+
+    <TextView
+        style="@style/Etiqueta"
+        android:labelFor="@id/etEmail"
+        android:text="@string/correo_electronico" />
+
+    <EditText
+        android:id="@+id/etEmail"
+        style="@style/Campo"
+        android:autofillHints=""
+        android:hint="@string/ejemplo_correo"
+        android:inputType="textEmailAddress" />
+
+    <TextView
+        android:id="@+id/tvErrEmail"
+        style="@style/Error" />
+
+    <TextView
+        style="@style/Etiqueta"
+        android:labelFor="@id/etTelefono"
+        android:text="@string/telefono" />
+
+    <EditText
+        android:id="@+id/etTelefono"
+        style="@style/Campo"
+        android:autofillHints=""
+        android:inputType="phone"
+        android:maxLength="9" />
+
+    <TextView
+        android:id="@+id/tvErrTelefono"
+        style="@style/Error" />
+    <TextView
+        android:id="@+id/tvAyudaTelefono"
+        style="@style/Ayuda"
+        android:text="@string/ayuda_telefono" />
+
+    <!-- Solo clientes -->
+    <LinearLayout
+        android:id="@+id/grupoCliente"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+    <TextView
+        style="@style/Etiqueta"
+        android:labelFor="@id/etNacimiento"
+        android:text="@string/fecha_nacimiento" />
+
+    <EditText
+        android:id="@+id/etNacimiento"
+        style="@style/Campo"
+        android:autofillHints=""
+        android:inputType="none" />
+
+    <TextView
+        android:id="@+id/tvErrNacimiento"
+        style="@style/Error" />
+
+    <TextView
+        style="@style/Etiqueta"
+        android:labelFor="@id/etAlta"
+        android:text="@string/fecha_alta" />
+
+    <EditText
+        android:id="@+id/etAlta"
+        style="@style/Campo"
+        android:autofillHints=""
+        android:inputType="none" />
+
+    <TextView
+        android:id="@+id/tvErrAlta"
+        style="@style/Error" />
+    </LinearLayout>
+
+    <!-- Solo monitores -->
+    <LinearLayout
+        android:id="@+id/grupoMonitor"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+    <TextView
+        style="@style/Etiqueta"
+        android:text="@string/especialidad" />
+
+    <Spinner
+        android:id="@+id/spEspecialidad"
+        style="@style/Lista" />
+    <TextView
+        android:id="@+id/tvErrEspecialidad"
+        style="@style/Error" />
+
+    <TextView
+        style="@style/Etiqueta"
+        android:text="@string/horario" />
+
+    <Spinner
+        android:id="@+id/spHorario"
+        style="@style/Lista" />
+    <TextView
+        android:id="@+id/tvErrHorario"
+        style="@style/Error" />
+
+    <TextView
+        style="@style/Etiqueta"
+        android:labelFor="@id/etDescripcion"
+        android:text="@string/descripcion" />
+
+    <EditText
+        android:id="@+id/etDescripcion"
+        style="@style/Campo"
+        android:autofillHints=""
+        android:inputType="textMultiLine|textCapSentences"
+        android:gravity="top"
+        android:minLines="3" />
+
+    <TextView
+        android:id="@+id/tvErrDescripcion"
+        style="@style/Error" />
+    <TextView
+        android:id="@+id/tvAyudaDescripcion"
+        style="@style/Ayuda"
+        android:text="@string/minimo_20" />
+    </LinearLayout>
+
+    <TextView
+        style="@style/Etiqueta"
+        android:labelFor="@id/etPassword"
+        android:id="@+id/tvEtiquetaPassword"
+        android:text="@string/contrasena" />
+
+    <EditText
+        android:id="@+id/etPassword"
+        style="@style/Campo"
+        android:autofillHints=""
+        android:hint="@string/ejemplo_password"
+        android:inputType="textPassword" />
+
+    <TextView
+        android:id="@+id/tvErrPassword"
+        style="@style/Error" />
+    <TextView
+        android:id="@+id/tvAyudaPassword"
+        style="@style/Ayuda"
+        android:text="@string/ayuda_password_larga" />
+
+    <TextView
+        style="@style/Etiqueta"
+        android:text="@string/estado" />
+
+    <Spinner
+        android:id="@+id/spEstado"
+        style="@style/Lista" />
+</LinearLayout>
+</ScrollView>

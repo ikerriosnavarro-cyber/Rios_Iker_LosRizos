@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Formulario de horario: una clase de la semana (administrador) -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="24dp"
+    android:paddingTop="4dp"
+    android:paddingEnd="24dp"
+    android:paddingBottom="8dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/clase_desc"
+        android:textColor="@color/texto_suave"
+        android:textSize="13sp" />
+
+    <TextView
+        style="@style/Etiqueta"
+        android:text="@string/actividad" />
+
+    <Spinner
+        android:id="@+id/spActividad"
+        style="@style/Lista" />
+
+    <TextView
+        style="@style/Etiqueta"
+        android:text="@string/monitor" />
+
+    <Spinner
+        android:id="@+id/spMonitor"
+        style="@style/Lista" />
+
+    <TextView
+        style="@style/Etiqueta"
+        android:text="@string/sala" />
+
+    <Spinner
+        android:id="@+id/spSala"
+        style="@style/Lista" />
+
+    <TextView
+        style="@style/Etiqueta"
+        android:text="@string/dia" />
+
+    <Spinner
+        android:id="@+id/spDia"
+        style="@style/Lista" />
+
+    <TextView
+        style="@style/Etiqueta"
+        android:labelFor="@id/etHora"
+        android:text="@string/hora_inicio" />
+
+    <EditText
+        android:id="@+id/etHora"
+        style="@style/Campo"
+        android:autofillHints=""
+        android:inputType="none" />
+
+    <TextView
+        android:id="@+id/tvErrHora"
+        style="@style/Error" />
+
+    <TextView
+        style="@style/Etiqueta"
+        android:labelFor="@id/etCapacidad"
+        android:text="@string/capacidad" />
+
+    <EditText
+        android:id="@+id/etCapacidad"
+        style="@style/Campo"
+        android:autofillHints=""
+        android:inputType="number"
+        android:maxLength="2" />
+
+    <TextView
+        android:id="@+id/tvErrCapacidad"
+        style="@style/Error" />
+    <TextView
+        android:id="@+id/tvAyudaCapacidad"
+        style="@style/Ayuda"
+        android:text="@string/ayuda_capacidad_clase" />
+</LinearLayout>
+</ScrollView>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Degradado oscuro sobre la foto del centro (bg-gradient-to-t de la web) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient android:angle="90" android:startColor="@color/velo_fuerte" android:endColor="@color/velo_suave" />
+    <corners android:radius="16dp" />
+</shape>
