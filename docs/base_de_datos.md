@@ -120,6 +120,19 @@ Algunas reglas no se pueden poner como `CHECK` porque dependen de otras tablas. 
 | **Modificar** (UPDATE) | Editar cualquier ficha · activar/desactivar usuarios · perfil y contraseña · cancelar reserva · pasar lista (asistió / no asistió) · marcar canje como entregado · aceptar vínculo · archivar dieta · marcar notificaciones como leídas |
 | **Borrar** (DELETE) | Eliminar usuarios, actividades, salas y horarios · salir de la lista de espera · borrar comidas de una dieta y del diario · cerrar sesión |
 
+### Contraseñas cifradas
+
+Las contraseñas **no se guardan tal cual**. La clase `utilidades/Cifrado.java` guarda en `usuarios.password`
+un texto `sal:resumen`:
+
+- la **sal** son 16 bytes al azar, distintos para cada contraseña;
+- el **resumen** es SHA-256 de la sal y la contraseña, y no se puede dar la vuelta.
+
+Para entrar, `login()` busca al usuario por su correo y `Cifrado.coincide()` vuelve a calcular el resumen
+con la misma sal y lo compara. Se cifra en todos los sitios donde se guarda una contraseña: datos de ejemplo,
+alta de usuarios, registro de nutricionista, cambiar contraseña y recuperar contraseña.
+(Por este cambio la base de datos está en la **versión 2**: al actualizar la app se vuelve a crear.)
+
 Todas las consultas usan **parámetros** (`?`) en vez de pegar el texto en el SQL, para que un nombre
 con comillas no rompa nada (y para evitar inyección SQL).
 
