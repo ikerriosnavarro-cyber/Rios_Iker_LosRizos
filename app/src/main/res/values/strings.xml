@@ -210,8 +210,10 @@
     <string name="entregar_desc">El canje %1$s de %2$s se marcará como entregado.</string>
     <string name="enviar_enlace">Enviar enlace</string>
     <string name="equipamiento">Equipamiento</string>
+    <string name="err_actividad_no_valida">Selecciona una actividad válida.</string>
     <string name="err_actividad_repetida">Ya existe una actividad con ese nombre.</string>
     <string name="err_clase_completa">La clase está completa.</string>
+    <string name="err_clase_medianoche">La clase tiene que acabar antes de medianoche.</string>
     <string name="err_clase_no_existe">La clase no existe.</string>
     <string name="err_clase_pasada">Esa clase ya ha empezado: no se puede reservar.</string>
     <string name="err_colegiado_duplicado">Ese número de colegiado ya está registrado.</string>

@@ -207,8 +207,10 @@
     <string name="entregar_desc">El bescanvi %1$s de %2$s es marcarà com a lliurat.</string>
     <string name="enviar_enlace">Envia l\'enllaç</string>
     <string name="equipamiento">Equipament</string>
+    <string name="err_actividad_no_valida">Selecciona una activitat vàlida.</string>
     <string name="err_actividad_repetida">Ja hi ha una activitat amb aquest nom.</string>
     <string name="err_clase_completa">La classe és completa.</string>
+    <string name="err_clase_medianoche">La classe ha d\'acabar abans de mitjanit.</string>
     <string name="err_clase_no_existe">La classe no existeix.</string>
     <string name="err_clase_pasada">Aquesta classe ja ha començat: no es pot reservar.</string>
     <string name="err_colegiado_duplicado">Aquest número de col·legiat ja està registrat.</string>

@@ -204,8 +204,10 @@
     <string name="entregar_desc">%2$s-(r)en %1$s trukea entregatu gisa markatuko da.</string>
     <string name="enviar_enlace">Esteka bidali</string>
     <string name="equipamiento">Ekipamendua</string>
+    <string name="err_actividad_no_valida">Aukeratu baliozko jarduera.</string>
     <string name="err_actividad_repetida">Izen hori duen jarduera bat badago.</string>
     <string name="err_clase_completa">Klasea beteta dago.</string>
+    <string name="err_clase_medianoche">Klaseak gauerdia baino lehen amaitu behar du.</string>
     <string name="err_clase_no_existe">Klasea ez dago.</string>
     <string name="err_clase_pasada">Klase hori hasita dago: ezin da erreserbatu.</string>
     <string name="err_colegiado_duplicado">Elkargokide-zenbaki hori erregistratuta dago.</string>

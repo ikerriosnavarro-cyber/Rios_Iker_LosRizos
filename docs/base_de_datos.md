@@ -143,7 +143,27 @@ Se generan con un `Random` con semilla fija, así que **siempre salen los mismos
 | Cliente | cliente@losrizos.com | cliente123 |
 | Nutricionista | nutricionista@losrizos.com | Nutri123 |
 
-## 7. Cómo ver la base de datos
+## 7. Comprobación de la base de datos (4/12/2026)
+
+Copié `losrizos.db` del emulador recién restablecida y lancé estas comprobaciones. Todas salieron bien:
+
+| Comprobación | Resultado |
+|---|---|
+| `PRAGMA integrity_check` (archivo sano) | ok |
+| `PRAGMA foreign_key_check` (filas que apuntan a algo que no existe) | ninguna |
+| Clases con más reservas que plazas | ninguna |
+| Lista de espera en clases que no están llenas | ninguna |
+| Clientes en la lista de espera y con reserva a la vez | ninguno |
+| Reservas repetidas del mismo cliente en la misma clase | ninguna |
+| Clases con más plazas que su sala | ninguna |
+| Mismo monitor o misma sala dos veces a la misma hora | ninguno |
+| Clientes con saldo de puntos negativo | ninguno |
+| Usuarios sin su ficha de cliente, monitor o nutricionista | ninguno |
+
+Filas: 41 usuarios, 30 clientes, 8 monitores, 2 nutricionistas, 10 actividades, 6 salas, 35 clases,
+412 reservas, 11 en lista de espera (5 clases llenas, y las 5 tienen cola), 6 premios y 29 comidas de dieta.
+
+## 8. Cómo ver la base de datos
 
 En Android Studio: **View → Tool Windows → App Inspection → Database Inspector**, con la app abierta en el emulador.
 Ahí se ve `losrizos.db` con todas las tablas y se pueden lanzar consultas.

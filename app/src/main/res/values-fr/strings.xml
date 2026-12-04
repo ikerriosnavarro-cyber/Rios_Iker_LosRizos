@@ -207,8 +207,10 @@
     <string name="entregar_desc">L\'échange %1$s de %2$s sera marqué comme remis.</string>
     <string name="enviar_enlace">Envoyer le lien</string>
     <string name="equipamiento">Équipement</string>
+    <string name="err_actividad_no_valida">Choisissez une activité valide.</string>
     <string name="err_actividad_repetida">Une activité portant ce nom existe déjà.</string>
     <string name="err_clase_completa">Le cours est complet.</string>
+    <string name="err_clase_medianoche">Le cours doit se terminer avant minuit.</string>
     <string name="err_clase_no_existe">Le cours n\'existe pas.</string>
     <string name="err_clase_pasada">Ce cours a déjà commencé : impossible de le réserver.</string>
     <string name="err_colegiado_duplicado">Ce numéro d\'inscription est déjà enregistré.</string>
