@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Datos del nutricionista en su perfil -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="0dp"
+    android:paddingTop="0dp"
+    android:paddingEnd="0dp"
+    android:paddingBottom="8dp">
+
+    <TextView
+        style="@style/Etiqueta"
+        android:labelFor="@id/etColegiado"
+        android:text="@string/numero_colegiado" />
+
+    <EditText
+        android:id="@+id/etColegiado"
+        style="@style/Campo"
+        android:autofillHints=""
+        android:inputType="textCapCharacters"
+        android:maxLength="30" />
+
+    <TextView
+        android:id="@+id/tvErrColegiado"
+        style="@style/Error" />
+
+    <TextView
+        style="@style/Etiqueta"
+        android:labelFor="@id/etEspecialidad"
+        android:text="@string/especialidad" />
+
+    <EditText
+        android:id="@+id/etEspecialidad"
+        style="@style/Campo"
+        android:autofillHints=""
+        android:inputType="textCapSentences" />
+
+    <TextView
+        android:id="@+id/tvErrEspecialidad"
+        style="@style/Error" />
+
+    <TextView
+        style="@style/Etiqueta"
+        android:labelFor="@id/etPresentacion"
+        android:text="@string/presentacion" />
+
+    <EditText
+        android:id="@+id/etPresentacion"
+        style="@style/Campo"
+        android:autofillHints=""
+        android:inputType="textMultiLine|textCapSentences"
+        android:gravity="top"
+        android:minLines="3" />
+
+    <TextView
+        android:id="@+id/tvErrPresentacion"
+        style="@style/Error" />
+    <TextView
+        android:id="@+id/tvAyudaPresentacion"
+        style="@style/Ayuda"
+        android:text="@string/minimo_20" />
+</LinearLayout>

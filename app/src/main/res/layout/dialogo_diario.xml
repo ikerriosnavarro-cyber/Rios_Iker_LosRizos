@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Registrar una comida en el diario (cliente) -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="24dp"
+    android:paddingTop="4dp"
+    android:paddingEnd="24dp"
+    android:paddingBottom="8dp">
+
+    <TextView
+        style="@style/Etiqueta"
+        android:labelFor="@id/etFecha"
+        android:text="@string/fecha" />
+
+    <EditText
+        android:id="@+id/etFecha"
+        style="@style/Campo"
+        android:autofillHints=""
+        android:inputType="none" />
+
+    <TextView
+        android:id="@+id/tvErrFecha"
+        style="@style/Error" />
+
+    <TextView
+        style="@style/Etiqueta"
+        android:text="@string/momento" />
+
+    <Spinner
+        android:id="@+id/spMomento"
+        style="@style/Lista" />
+
+    <TextView
+        style="@style/Etiqueta"
+        android:labelFor="@id/etAlimentos"
+        android:text="@string/alimentos" />
+
+    <EditText
+        android:id="@+id/etAlimentos"
+        style="@style/Campo"
+        android:autofillHints=""
+        android:inputType="textMultiLine|textCapSentences"
+        android:gravity="top"
+        android:minLines="3" />
+
+    <TextView
+        android:id="@+id/tvErrAlimentos"
+        style="@style/Error" />
+
+    <TextView
+        style="@style/Etiqueta"
+        android:labelFor="@id/etCantidades"
+        android:text="@string/cantidad" />
+
+    <EditText
+        android:id="@+id/etCantidades"
+        style="@style/Campo"
+        android:autofillHints=""
+        android:inputType="text" />
+
+    <TextView
+        android:id="@+id/tvErrCantidades"
+        style="@style/Error" />
+
+    <TextView
+        style="@style/Etiqueta"
+        android:labelFor="@id/etComentario"
+        android:text="@string/comentario" />
+
+    <EditText
+        android:id="@+id/etComentario"
+        style="@style/Campo"
+        android:autofillHints=""
+        android:inputType="textCapSentences" />
+
+    <TextView
+        android:id="@+id/tvErrComentario"
+        style="@style/Error" />
+</LinearLayout>
+</ScrollView>

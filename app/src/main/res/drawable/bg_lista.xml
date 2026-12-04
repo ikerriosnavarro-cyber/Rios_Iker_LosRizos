@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spinner con flecha a la derecha -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <solid android:color="@color/gris_campo" />
+            <stroke android:width="1dp" android:color="@color/borde" />
+            <corners android:radius="10dp" />
+        </shape>
+    </item>
+    <item android:width="20dp" android:height="20dp" android:gravity="end|center_vertical" android:right="10dp"
+        android:drawable="@drawable/ic_desplegar" />
+</layer-list>

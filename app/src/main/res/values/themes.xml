@@ -1,0 +1,210 @@
+<resources>
+    <!-- Tema claro como la web: fondo gris azulado, tarjetas blancas y naranja de acento -->
+    <style name="Theme.LosRizos" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/naranja</item>
+        <item name="colorPrimaryVariant">@color/naranja_oscuro</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/naranja</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorAccent">@color/naranja</item>
+        <item name="android:colorBackground">@color/fondo</item>
+        <item name="android:windowBackground">@color/fondo</item>
+        <item name="android:textColorPrimary">@color/marino</item>
+        <item name="android:textColorSecondary">@color/texto_suave</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="alertDialogTheme">@style/Dialogo</item>
+        <item name="android:spinnerItemStyle">@style/ItemSpinner</item>
+    </style>
+
+    <!-- Ventanas de aviso (como los Dialog de la web) -->
+    <style name="Dialogo" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">
+        <item name="colorPrimary">@color/naranja</item>
+        <item name="colorAccent">@color/naranja</item>
+        <item name="android:windowBackground">@drawable/bg_dialogo</item>
+        <item name="buttonBarButtonStyle">@style/BotonDialogo</item>
+    </style>
+
+    <style name="BotonDialogo" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/naranja</item>
+    </style>
+
+    <style name="ItemSpinner" parent="Widget.AppCompat.TextView.SpinnerItem">
+        <item name="android:textColor">@color/marino</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- ===== Textos (Barlow y JetBrains Mono en la web) ===== -->
+
+    <!-- Título de sección (h2 de TituloSeccion) -->
+    <style name="TituloSeccion">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">@color/marino</item>
+    </style>
+
+    <!-- Descripción pequeña en letra de máquina -->
+    <style name="Mono">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/texto_suave</item>
+    </style>
+
+    <!-- Etiqueta pequeña en mayúsculas (las de las estadísticas) -->
+    <style name="MonoMayus" parent="Mono">
+        <item name="android:textSize">10sp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+
+    <!-- Etiqueta encima de cada campo de un formulario -->
+    <style name="Etiqueta">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:layout_marginBottom">4dp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/marino</item>
+    </style>
+
+    <!-- Caja de texto -->
+    <style name="Campo">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">46dp</item>
+        <item name="android:background">@drawable/bg_campo</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
+        <item name="android:textColor">@color/marino</item>
+        <item name="android:textColorHint">@color/texto_suave</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- Lista desplegable con el mismo aspecto que una caja de texto -->
+    <style name="Lista">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">46dp</item>
+        <item name="android:background">@drawable/bg_lista</item>
+        <item name="android:paddingStart">4dp</item>
+    </style>
+
+    <!-- Texto de error rojo debajo de un campo -->
+    <style name="Error">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">3dp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/rojo</item>
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <!-- Texto de ayuda gris debajo de un campo -->
+    <style name="Ayuda">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">3dp</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/texto_suave</item>
+    </style>
+
+    <!-- ===== Botones (variantes de Boton en la web) ===== -->
+
+    <style name="Boton" parent="Widget.MaterialComponents.Button.UnelevatedButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="backgroundTint">@color/naranja</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">10dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <style name="BotonSuave" parent="Boton">
+        <item name="backgroundTint">@color/tarjeta</item>
+        <item name="android:textColor">@color/marino</item>
+        <item name="strokeColor">@color/borde</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <style name="BotonPeligro" parent="Boton">
+        <item name="backgroundTint">@color/rojo_suave</item>
+        <item name="android:textColor">@color/rojo</item>
+    </style>
+
+    <style name="BotonOscuro" parent="Boton">
+        <item name="backgroundTint">@color/marino</item>
+    </style>
+
+    <!-- Tarjeta blanca con borde (Panel / .surface de la web) -->
+    <style name="Panel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_panel</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <!-- Título y subtítulo de la cabecera -->
+    <style name="TituloCabecera" parent="TextAppearance.Widget.AppCompat.Toolbar.Title">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/marino</item>
+    </style>
+
+    <style name="SubtituloCabecera" parent="TextAppearance.Widget.AppCompat.Toolbar.Subtitle">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/texto_suave</item>
+    </style>
+
+    <!-- Cajitas de datos del centro sobre la foto del login -->
+    <style name="DatoCentro">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/bg_cristal</item>
+        <item name="android:padding">12dp</item>
+    </style>
+
+    <style name="DatoCentroValor">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="DatoCentroEtiqueta" parent="MonoMayus">
+        <item name="android:textColor">@color/blanco_70</item>
+    </style>
+
+    <!-- Pestañas hechas con RadioButton -->
+    <style name="Pestana">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:background">@drawable/bg_pestana</item>
+        <item name="android:button">@null</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:textColor">@color/texto_pestana</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

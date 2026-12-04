@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pantalla de acceso (routes/index.tsx): foto del centro, formulario y cuentas de demostración -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Foto del centro con el degradado oscuro encima -->
+        <FrameLayout
+            android:id="@+id/marcoFoto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/foto_centro"
+                android:scaleType="centerCrop"
+                android:src="@drawable/foto_centro" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_degradado"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
+                        android:contentDescription="@string/app_name"
+                        android:src="@drawable/logo" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-condensed"
+                            android:text="@string/marca"
+                            android:textColor="@color/white"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            style="@style/MonoMayus"
+                            android:text="@string/centro_gestion"
+                            android:textColor="@color/blanco_70" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="36dp"
+                    android:fontFamily="sans-serif-condensed"
+                    android:text="@string/login_titular"
+                    android:textColor="@color/white"
+                    android:textSize="32sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/login_texto"
+                    android:textColor="@color/blanco_70"
+                    android:textSize="14sp" />
+
+                <!-- Datos del centro (actividades, monitores, salas, nutricionistas) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout style="@style/DatoCentro">
+                        <TextView android:id="@+id/tvNumActividades" style="@style/DatoCentroValor" />
+                        <TextView style="@style/DatoCentroEtiqueta" android:text="@string/actividades" />
+                    </LinearLayout>
+
+                    <LinearLayout style="@style/DatoCentro" android:layout_marginStart="10dp">
+                        <TextView android:id="@+id/tvNumMonitores" style="@style/DatoCentroValor" />
+                        <TextView style="@style/DatoCentroEtiqueta" android:text="@string/monitores" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout style="@style/DatoCentro">
+                        <TextView android:id="@+id/tvNumSalas" style="@style/DatoCentroValor" />
+                        <TextView style="@style/DatoCentroEtiqueta" android:text="@string/salas" />
+                    </LinearLayout>
+
+                    <LinearLayout style="@style/DatoCentro" android:layout_marginStart="10dp">
+                        <TextView android:id="@+id/tvNumNutris" style="@style/DatoCentroValor" />
+                        <TextView style="@style/DatoCentroEtiqueta" android:text="@string/nutricionistas" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:drawablePadding="8dp"
+                    android:gravity="center_vertical"
+                    android:text="@string/login_retos"
+                    android:textColor="@color/blanco_70"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:drawableStart="@drawable/ic_trofeo" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- Selector de idioma -->
+        <TextView
+            android:id="@+id/tvIdioma"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_panel"
+            android:drawablePadding="8dp"
+            android:gravity="center_vertical"
+            android:paddingStart="12dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="8dp"
+            android:textColor="@color/marino"
+            android:textSize="13sp"
+            android:drawableStart="@drawable/ic_idioma" />
+
+        <!-- Formulario de acceso -->
+        <LinearLayout
+            style="@style/Panel"
+            android:layout_marginTop="12dp"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/iniciar_sesion"
+                android:textColor="@color/marino"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                style="@style/Mono"
+                android:text="@string/introduce_credenciales" />
+
+            <TextView
+                style="@style/Etiqueta"
+                android:layout_marginTop="18dp"
+                android:labelFor="@id/etEmail"
+                android:text="@string/correo_electronico" />
+
+            <EditText
+                android:id="@+id/etEmail"
+                style="@style/Campo"
+                android:autofillHints="emailAddress"
+                android:drawableStart="@drawable/ic_correo"
+                android:drawablePadding="10dp"
+                android:hint="@string/ejemplo_correo_centro"
+                android:inputType="textEmailAddress" />
+
+            <TextView
+                style="@style/Etiqueta"
+                android:labelFor="@id/etPassword"
+                android:text="@string/contrasena" />
+
+            <EditText
+                android:id="@+id/etPassword"
+                style="@style/Campo"
+                android:autofillHints="password"
+                android:drawableStart="@drawable/ic_candado"
+                android:drawablePadding="10dp"
+                android:hint="@string/puntos_password"
+                android:inputType="textPassword" />
+
+            <TextView
+                android:id="@+id/tvError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/etiqueta_bad"
+                android:padding="10dp"
+                android:text="@string/err_login"
+                android:textColor="@color/rojo"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tvAviso"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/etiqueta_ok"
+                android:padding="10dp"
+                android:textColor="@color/verde"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btnEntrar"
+                style="@style/Boton"
+                android:layout_width="match_parent"
+                android:layout_marginTop="18dp"
+                android:text="@string/iniciar_sesion" />
+
+            <TextView
+                android:id="@+id/tvOlvido"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:padding="8dp"
+                android:text="@string/olvido_password"
+                android:textColor="@color/texto_suave"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Cuentas de demostración -->
+        <LinearLayout
+            style="@style/Panel"
+            android:layout_marginTop="12dp">
+
+            <TextView
+                style="@style/MonoMayus"
+                android:text="@string/cuentas_demo" />
+
+            <LinearLayout
+                android:id="@+id/llDemos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="vertical" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvRegistroNutri"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:padding="12dp"
+            android:text="@string/soy_nutricionista"
+            android:textColor="@color/naranja"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</ScrollView>
