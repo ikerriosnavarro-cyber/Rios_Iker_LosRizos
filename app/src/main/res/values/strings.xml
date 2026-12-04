@@ -43,7 +43,7 @@
     <string name="asignar_dieta">Asignar dieta</string>
     <string name="asignar_dieta_a">Asignar dieta a %1$s</string>
     <string name="asignar_plan">Asignar plan</string>
-    <string name="asignar_plan_desc">Elige un cliente y un nutricionista para vincularlos.</string>
+    <string name="asignar_plan_desc">El cliente queda vinculado al nutricionista autor del plan.</string>
     <string name="asistencia">Asistencia</string>
     <string name="aun_sin_datos">Aún sin datos</string>
     <string name="ausente">Ausente</string>

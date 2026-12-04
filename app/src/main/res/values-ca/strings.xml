@@ -42,7 +42,7 @@
     <string name="asignar_dieta">Assigna dieta</string>
     <string name="asignar_dieta_a">Assigna dieta a %1$s</string>
     <string name="asignar_plan">Assigna pla</string>
-    <string name="asignar_plan_desc">Tria un client i un nutricionista per vincular-los.</string>
+    <string name="asignar_plan_desc">El client queda vinculat al nutricionista autor del pla.</string>
     <string name="asistencia">Assistència</string>
     <string name="aun_sin_datos">Encara sense dades</string>
     <string name="ausente">Absent</string>

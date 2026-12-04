@@ -42,7 +42,7 @@
     <string name="asignar_dieta">Attribuer un régime</string>
     <string name="asignar_dieta_a">Attribuer un régime à %1$s</string>
     <string name="asignar_plan">Attribuer un plan</string>
-    <string name="asignar_plan_desc">Choisissez un client et un nutritionniste pour les associer.</string>
+    <string name="asignar_plan_desc">Le client est lié au nutritionniste auteur du plan.</string>
     <string name="asistencia">Présence</string>
     <string name="aun_sin_datos">Pas encore de données</string>
     <string name="ausente">Absent</string>

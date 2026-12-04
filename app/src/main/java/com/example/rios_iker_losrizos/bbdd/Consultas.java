@@ -742,29 +742,38 @@ public class Consultas {
         int clienteId = c.getInt(0), claseId = c.getInt(1);
         c.close();
         Clase k = buscarClase(claseId);
-        escribir().execSQL("UPDATE reservas SET estado = 'cancelada' WHERE id = ?", new Object[]{reservaId});
-        notificar(usuarioDeCliente(clienteId), "Reserva cancelada",
-                "Tu reserva de " + k.actividad + " ha sido cancelada.", "info");
+        // Todo en una transacción: o se cancela y se pasa al siguiente de la cola, o no se hace nada
+        SQLiteDatabase db = escribir();
+        String mensaje;
+        db.beginTransaction();
+        try {
+            db.execSQL("UPDATE reservas SET estado = 'cancelada' WHERE id = ?", new Object[]{reservaId});
+            notificar(usuarioDeCliente(clienteId), "Reserva cancelada",
+                    "Tu reserva de " + k.actividad + " ha sido cancelada.", "info");
+            mensaje = ctx.getString(R.string.ok_cancelada);
 
-        // El primero de la cola (el que se apuntó antes) pasa a tener plaza
-        Cursor e = leer().rawQuery("SELECT id, cliente_id FROM espera WHERE clase_id = ? ORDER BY creada_en, id LIMIT 1",
-                new String[]{s(claseId)});
-        if (e.moveToFirst()) {
-            int esperaId = e.getInt(0), siguiente = e.getInt(1);
+            // El primero de la cola (el que se apuntó antes) pasa a tener plaza
+            Cursor e = db.rawQuery("SELECT id, cliente_id FROM espera WHERE clase_id = ? ORDER BY creada_en, id LIMIT 1",
+                    new String[]{s(claseId)});
+            if (e.moveToFirst()) {
+                int esperaId = e.getInt(0), siguiente = e.getInt(1);
+                db.delete("espera", "id = ?", new String[]{s(esperaId)});
+                ContentValues v = new ContentValues();
+                v.put("cliente_id", siguiente);
+                v.put("clase_id", claseId);
+                v.put("estado", "confirmada");
+                v.put("creada_en", Utilidades.ahora());
+                db.insertOrThrow("reservas", null, v);
+                notificar(usuarioDeCliente(siguiente), "Plaza disponible",
+                        "Se ha liberado una plaza de " + k.actividad + " y tu reserva está confirmada.", "exito");
+                mensaje = ctx.getString(R.string.ok_cancelada_espera);
+            }
             e.close();
-            escribir().delete("espera", "id = ?", new String[]{s(esperaId)});
-            ContentValues v = new ContentValues();
-            v.put("cliente_id", siguiente);
-            v.put("clase_id", claseId);
-            v.put("estado", "confirmada");
-            v.put("creada_en", Utilidades.ahora());
-            escribir().insert("reservas", null, v);
-            notificar(usuarioDeCliente(siguiente), "Plaza disponible",
-                    "Se ha liberado una plaza de " + k.actividad + " y tu reserva está confirmada.", "exito");
-            return ctx.getString(R.string.ok_cancelada_espera);
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
         }
-        e.close();
-        return ctx.getString(R.string.ok_cancelada);
+        return mensaje;
     }
 
     public void cambiarEstadoReserva(int reservaId, String estado) {

@@ -92,6 +92,8 @@ public class PerfilActivity extends PanelActivity {
             horarios.addAll(Arrays.asList(HORARIOS_MONITOR));
             if (!horarios.contains(yo.horario)) horarios.add(yo.horario);
             Utilidades.rellenarLista(this, spHorario, horarios);
+            Formulario.quitarErrorAlElegir(spEspecialidad, tvErrEspecialidad);
+            Formulario.quitarErrorAlElegir(spHorario, tvErrHorario);
             form.campo(etDescripcion, g.findViewById(R.id.tvErrDescripcion), v -> Validacion.texto(this, v, 20, R.string.la_descripcion));
         } else if (yo.esNutri()) {
             View g = findViewById(R.id.grupoNutri);
