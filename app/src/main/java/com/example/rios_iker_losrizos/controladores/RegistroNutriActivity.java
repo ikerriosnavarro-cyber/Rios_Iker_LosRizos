@@ -15,7 +15,12 @@ import com.example.rios_iker_losrizos.utilidades.Formulario;
 import com.example.rios_iker_losrizos.utilidades.Utilidades;
 import com.example.rios_iker_losrizos.utilidades.Validacion;
 
-// Registro público de nutricionistas (routes/registro-nutricionista.tsx)
+/**
+ * Registro público de nutricionistas (routes/registro-nutricionista.tsx)
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class RegistroNutriActivity extends AppCompatActivity {
 
     private EditText etNombre, etApellidos, etEmail, etTelefono, etColegiado, etEspecialidad, etPresentacion, etPassword, etConfirmar;

@@ -13,8 +13,13 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 
 import java.util.ArrayList;
 
-// Nutricionistas del centro (routes/admin.nutricionistas.tsx): activar/desactivar, eliminar,
-// asignar un cliente y "Asignar plan a un cliente"
+/**
+ * Nutricionistas del centro (routes/admin.nutricionistas.tsx): activar/desactivar, eliminar,
+ * asignar un cliente y "Asignar plan a un cliente"
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class AdminNutriActivity extends ListaActivity {
 
     private ArrayList<Usuario> nutris = new ArrayList<>();
@@ -77,7 +82,9 @@ public class AdminNutriActivity extends ListaActivity {
         }).show();
     }
 
-    // Vincula directamente un cliente al nutricionista (queda activo)
+    /**
+     * Vincula directamente un cliente al nutricionista (queda activo)
+     */
     private void elegirCliente(Usuario nutri) {
         ArrayList<Usuario> clientes = bd.listaClientes("", "activo");
         String[] nombres = new String[clientes.size()];
@@ -89,7 +96,9 @@ public class AdminNutriActivity extends ListaActivity {
         }).setNegativeButton(R.string.cancelar, null).show();
     }
 
-    // "Asignar plan a un cliente": el cliente queda vinculado al autor del plan
+    /**
+     * "Asignar plan a un cliente": el cliente queda vinculado al autor del plan
+     */
     private void asignarPlan() {
         ArrayList<Usuario> clientes = bd.listaClientes("", "activo");
         ArrayList<Dieta> dietas = bd.dietasDeNutri(0, true);

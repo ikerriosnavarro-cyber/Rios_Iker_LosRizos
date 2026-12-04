@@ -12,8 +12,13 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 import java.util.ArrayList;
 import java.util.Random;
 
-// Crea la base de datos losrizos.db con las tablas de las migraciones de Supabase y del diagrama E-R
-// y la rellena con datos de ejemplo (los mismos que la web).
+/**
+ * Crea la base de datos losrizos.db con las tablas de las migraciones de Supabase y del diagrama E-R
+ * y la rellena con datos de ejemplo (los mismos que la web).
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class DBHelper extends SQLiteOpenHelper {
 
     public static final String NOMBRE = "losrizos.db";
@@ -21,11 +26,17 @@ public class DBHelper extends SQLiteOpenHelper {
     // vuelve a crear la base de datos con los datos de ejemplo.
     private static final int VERSION = 2;
 
+    /**
+     * Abre (o crea) el archivo losrizos.db.
+     * @param context contexto de la app
+     */
     public DBHelper(Context context) {
         super(context, NOMBRE, null, VERSION);
     }
 
-    // Activa las claves foráneas (en SQLite vienen apagadas por defecto)
+    /**
+     * Activa las claves foráneas (en SQLite vienen apagadas por defecto)
+     */
     @Override
     public void onConfigure(SQLiteDatabase db) {
         super.onConfigure(db);
@@ -44,7 +55,9 @@ public class DBHelper extends SQLiteOpenHelper {
         onCreate(db);
     }
 
-    // Lo usa el administrador en Configuración para volver a los datos de ejemplo
+    /**
+     * Lo usa el administrador en Configuración para volver a los datos de ejemplo
+     */
     public void reiniciar() {
         SQLiteDatabase db = getWritableDatabase();
         db.beginTransaction();
@@ -57,7 +70,9 @@ public class DBHelper extends SQLiteOpenHelper {
         }
     }
 
-    // Se borran en orden inverso (primero las tablas que apuntan a otras)
+    /**
+     * Se borran en orden inverso (primero las tablas que apuntan a otras)
+     */
     private void borrarTodo(SQLiteDatabase db) {
         db.execSQL("PRAGMA foreign_keys = OFF");
         String[] tablas = {"sesiones", "recuperaciones", "movimientos_puntos", "canjes", "recompensas",
@@ -69,7 +84,9 @@ public class DBHelper extends SQLiteOpenHelper {
         db.execSQL("PRAGMA foreign_keys = ON");
     }
 
-    // Las 24 tablas, igual que las migraciones de Supabase y el diagrama E-R
+    /**
+     * Las 24 tablas, igual que las migraciones de Supabase y el diagrama E-R
+     */
     private void crearTablas(SQLiteDatabase db) {
         // ---------- Usuarios y roles ----------
         db.execSQL("CREATE TABLE usuarios ("
@@ -290,7 +307,9 @@ public class DBHelper extends SQLiteOpenHelper {
         db.execSQL("INSERT INTO user_roles (user_id, role) VALUES (?, ?)", new Object[]{id, rol});
     }
 
-    // Quita las tildes para montar los correos (María -> maria)
+    /**
+     * Quita las tildes para montar los correos (María -&gt; maria)
+     */
     private String sinTildes(String s) {
         return s.toLowerCase(Locale.ROOT).replace("á", "a").replace("é", "e").replace("í", "i")
                 .replace("ó", "o").replace("ú", "u").replace("ñ", "n");
@@ -530,7 +549,9 @@ public class DBHelper extends SQLiteOpenHelper {
         db.execSQL("INSERT INTO configuracion VALUES ('semana', ?)", new Object[]{Utilidades.fechaDeDia(1)});
     }
 
-    // Devuelve un cliente al azar que no esté ya en la lista (0 si no encuentra)
+    /**
+     * Devuelve un cliente al azar que no esté ya en la lista (0 si no encuentra)
+     */
     private int clienteLibre(Random r, ArrayList<Integer> usados, int total) {
         for (int intento = 0; intento < 60; intento++) {
             int c = 1 + r.nextInt(total);

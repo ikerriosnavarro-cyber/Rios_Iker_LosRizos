@@ -6,16 +6,23 @@ import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.util.Locale;
 
-// Las contraseñas no se guardan tal cual en la base de datos: se guarda "sal:resumen".
-// - La sal son 16 bytes al azar, distintos para cada contraseña (así dos usuarios con la
-//   misma contraseña no tienen el mismo texto guardado).
-// - El resumen es SHA-256 de la sal + la contraseña. No se puede dar la vuelta: para
-//   comprobar una contraseña se vuelve a calcular con la misma sal y se compara.
+/**
+ * Las contraseñas no se guardan tal cual en la base de datos: se guarda "sal:resumen".
+ * - La sal son 16 bytes al azar, distintos para cada contraseña (así dos usuarios con la
+ * misma contraseña no tienen el mismo texto guardado).
+ * - El resumen es SHA-256 de la sal + la contraseña. No se puede dar la vuelta: para
+ * comprobar una contraseña se vuelve a calcular con la misma sal y se compara.
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class Cifrado {
 
     private static final SecureRandom AZAR = new SecureRandom();
 
-    // Lo que se guarda en usuarios.password
+    /**
+     * Lo que se guarda en usuarios.password
+     */
     public static String cifrar(String password) {
         byte[] sal = new byte[16];
         AZAR.nextBytes(sal);
@@ -23,7 +30,9 @@ public class Cifrado {
         return salHex + ":" + resumen(salHex, password);
     }
 
-    // true si la contraseña escrita es la que se guardó
+    /**
+     * true si la contraseña escrita es la que se guardó
+     */
     public static boolean coincide(String password, String guardado) {
         if (password == null || guardado == null) return false;
         int dosPuntos = guardado.indexOf(':');

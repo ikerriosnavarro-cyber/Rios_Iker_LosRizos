@@ -17,7 +17,12 @@ import com.example.rios_iker_losrizos.utilidades.Validacion;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-// Catálogo de actividades (routes/admin.actividades.tsx)
+/**
+ * Catálogo de actividades (routes/admin.actividades.tsx)
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class ActividadesActivity extends ListaActivity {
 
     // Imágenes que se pueden elegir (fotos de la web)

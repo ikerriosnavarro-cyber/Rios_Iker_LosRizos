@@ -8,10 +8,17 @@ import com.example.rios_iker_losrizos.modelo.Clase;
 import com.example.rios_iker_losrizos.modelo.Reserva;
 import com.example.rios_iker_losrizos.utilidades.Utilidades;
 
-// Convierte clases y reservas en tarjetas, porque se enseñan igual en muchas pantallas
+/**
+ * Convierte clases y reservas en tarjetas, porque se enseñan igual en muchas pantallas
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class Tarjetas {
 
-    // Clase con hora, monitor · sala, barra de plazas y etiqueta de plazas libres
+    /**
+     * Clase con hora, monitor · sala, barra de plazas y etiqueta de plazas libres
+     */
     public static Tarjeta clase(Context c, Clase k) {
         Tarjeta t = new Tarjeta(k.id, k.actividad);
         t.derecha = k.horaInicio + "–" + k.horaFin;
@@ -23,7 +30,9 @@ public class Tarjetas {
         return t;
     }
 
-    // COMPLETA (rojo), Últimas plazas (ámbar) o N plazas libres (verde)
+    /**
+     * COMPLETA (rojo), Últimas plazas (ámbar) o N plazas libres (verde)
+     */
     public static void etiquetaPlazas(Context c, Tarjeta t, Clase k) {
         if (k.completa()) {
             t.etiqueta = c.getString(R.string.completa_mayus);
@@ -37,7 +46,9 @@ public class Tarjetas {
         }
     }
 
-    // Reserva con su estado de color
+    /**
+     * Reserva con su estado de color
+     */
     public static Tarjeta reserva(Context c, Reserva r) {
         Tarjeta t = new Tarjeta(r.id, r.actividad);
         t.derecha = r.horaInicio + "–" + r.horaFin;
@@ -49,12 +60,16 @@ public class Tarjetas {
         return t;
     }
 
-    // Foto de una clase según la imagen de su actividad
+    /**
+     * Foto de una clase según la imagen de su actividad
+     */
     public static int foto(String imagen) {
         return Actividad.fotoDe(imagen);
     }
 
-    // ¿La clase ya ha empezado? (fecha + hora de inicio anteriores a ahora)
+    /**
+     * ¿La clase ya ha empezado? (fecha + hora de inicio anteriores a ahora)
+     */
     public static boolean empezada(String fecha, String horaInicio) {
         return (fecha + " " + horaInicio).compareTo(Utilidades.hoy() + " " + Utilidades.horaActual()) < 0;
     }

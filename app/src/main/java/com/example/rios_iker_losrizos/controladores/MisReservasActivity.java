@@ -8,7 +8,12 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 
 import java.util.ArrayList;
 
-// Mis reservas: próximas (se pueden cancelar) e historial (routes/cliente.reservas.tsx)
+/**
+ * Mis reservas: próximas (se pueden cancelar) e historial (routes/cliente.reservas.tsx)
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class MisReservasActivity extends ListaActivity {
 
     private int pestana = 0; // 0 = próximas, 1 = historial

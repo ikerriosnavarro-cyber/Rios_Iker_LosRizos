@@ -17,7 +17,12 @@ import com.example.rios_iker_losrizos.utilidades.Validacion;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-// Salas del centro (routes/admin.salas.tsx)
+/**
+ * Salas del centro (routes/admin.salas.tsx)
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class SalasActivity extends ListaActivity {
 
     private ArrayList<Sala> salas = new ArrayList<>();

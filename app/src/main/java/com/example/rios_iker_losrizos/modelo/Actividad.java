@@ -2,11 +2,18 @@ package com.example.rios_iker_losrizos.modelo;
 
 import com.example.rios_iker_losrizos.R;
 
+/**
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class Actividad {
     public int id, duracion, capacidadMaxima;
     public String nombre, descripcion, nivel, imagen, estado;
 
-    // Cada actividad tiene una foto (copiadas de la web)
+    /**
+     * Cada actividad tiene una foto (copiadas de la web)
+     */
     public static int fotoDe(String imagen) {
         if (imagen == null) return R.drawable.logo;
         switch (imagen) {

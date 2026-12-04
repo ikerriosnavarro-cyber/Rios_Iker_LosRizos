@@ -17,7 +17,12 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-// Inicio del cliente (routes/cliente.index.tsx)
+/**
+ * Inicio del cliente (routes/cliente.index.tsx)
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class ClienteInicioActivity extends PanelActivity {
 
     @Override

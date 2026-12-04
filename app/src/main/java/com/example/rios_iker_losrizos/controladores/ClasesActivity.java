@@ -9,7 +9,12 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 
 import java.util.ArrayList;
 
-// Clases disponibles para reservar (routes/cliente.clases.tsx)
+/**
+ * Clases disponibles para reservar (routes/cliente.clases.tsx)
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class ClasesActivity extends ListaActivity {
 
     private ArrayList<Actividad> actividades;
@@ -99,7 +104,9 @@ public class ClasesActivity extends ListaActivity {
         }
     }
 
-    // "¿Quieres reservar esta clase?" con los datos de la clase
+    /**
+     * "¿Quieres reservar esta clase?" con los datos de la clase
+     */
     private void confirmarReserva(Clase k) {
         String datos = getString(R.string.dato_actividad, k.actividad) + "\n"
                 + getString(R.string.dato_monitor, k.monitor) + "\n"

@@ -12,7 +12,12 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 
 import java.util.ArrayList;
 
-// Horarios del centro: la semana entera, día a día (routes/cliente.horarios.tsx)
+/**
+ * Horarios del centro: la semana entera, día a día (routes/cliente.horarios.tsx)
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class HorariosActivity extends PanelActivity {
 
     @Override

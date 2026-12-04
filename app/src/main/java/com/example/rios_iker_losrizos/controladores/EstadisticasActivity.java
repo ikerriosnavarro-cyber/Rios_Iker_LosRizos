@@ -10,7 +10,12 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 import java.util.ArrayList;
 import java.util.TreeMap;
 
-// Indicadores del centro (routes/admin.estadisticas.tsx)
+/**
+ * Indicadores del centro (routes/admin.estadisticas.tsx)
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class EstadisticasActivity extends PanelActivity {
 
     @Override
@@ -122,7 +127,9 @@ public class EstadisticasActivity extends PanelActivity {
         return g;
     }
 
-    // Cambia el ancho de cada barra para que el máximo sea el total de reservas
+    /**
+     * Cambia el ancho de cada barra para que el máximo sea el total de reservas
+     */
     private void escalar(LinearLayout[] graficas, int[] valores, int total) {
         for (int i = 0; i < graficas.length; i++) {
             LinearLayout fila = (LinearLayout) graficas[i].getChildAt(0);

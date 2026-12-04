@@ -19,10 +19,19 @@ import com.example.rios_iker_losrizos.utilidades.Validacion;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-// Gestión de clientes y de monitores del administrador (admin.clientes.tsx y admin.monitores.tsx).
-// Las dos pantallas son casi iguales, así que comparten esta clase; cada una dice su rol.
+/**
+ * Gestión de clientes y de monitores del administrador (admin.clientes.tsx y admin.monitores.tsx).
+ * Las dos pantallas son casi iguales, así que comparten esta clase; cada una dice su rol.
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public abstract class AdminUsuariosActivity extends ListaActivity {
 
+    /**
+     * Dice si la pantalla gestiona clientes o monitores.
+     * @return true para clientes, false para monitores
+     */
     protected abstract boolean esCliente();
 
     private ArrayList<Usuario> usuarios = new ArrayList<>();
@@ -104,7 +113,9 @@ public abstract class AdminUsuariosActivity extends ListaActivity {
                 }).show();
     }
 
-    // Ficha del cliente (solo lectura)
+    /**
+     * Ficha del cliente (solo lectura)
+     */
     private void ficha(Usuario u) {
         String texto = getString(R.string.dato_correo, u.email) + "\n"
                 + getString(R.string.dato_telefono, u.telefono) + "\n"
@@ -126,7 +137,9 @@ public abstract class AdminUsuariosActivity extends ListaActivity {
                 });
     }
 
-    // Formulario de nuevo (u == null) o editar
+    /**
+     * Formulario de nuevo (u == null) o editar
+     */
     private void formulario(Usuario u) {
         boolean nuevo = u == null;
         View v = LayoutInflater.from(this).inflate(R.layout.dialogo_usuario, null);

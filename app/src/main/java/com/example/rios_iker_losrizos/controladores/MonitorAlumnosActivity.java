@@ -11,7 +11,12 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 
-// Alumnos inscritos en las clases del monitor (routes/monitor.alumnos.tsx)
+/**
+ * Alumnos inscritos en las clases del monitor (routes/monitor.alumnos.tsx)
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class MonitorAlumnosActivity extends ListaActivity {
 
     @Override

@@ -20,7 +20,12 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 
 import java.util.ArrayList;
 
-// Clases del monitor con la lista de alumnos y su asistencia (routes/monitor.clases.tsx)
+/**
+ * Clases del monitor con la lista de alumnos y su asistencia (routes/monitor.clases.tsx)
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class MonitorClasesActivity extends ListaActivity {
 
     private ArrayList<Clase> clases = new ArrayList<>();
@@ -61,7 +66,9 @@ public class MonitorClasesActivity extends ListaActivity {
         for (Clase k : clases) if (k.id == t.id) verAlumnos(k);
     }
 
-    // Ventana con los alumnos de la clase y los botones Presente / Ausente
+    /**
+     * Ventana con los alumnos de la clase y los botones Presente / Ausente
+     */
     private void verAlumnos(Clase k) {
         ScrollView sv = new ScrollView(this);
         LinearLayout lista = new LinearLayout(this);
@@ -101,7 +108,9 @@ public class MonitorClasesActivity extends ListaActivity {
                 .show();
     }
 
-    // Presente en naranja y Ausente en rojo cuando están marcados (como en la web)
+    /**
+     * Presente en naranja y Ausente en rojo cuando están marcados (como en la web)
+     */
     private void pintarAsistencia(Button presente, Button ausente, String estado) {
         boolean si = estado.equals("asistio"), no = estado.equals("no_asistio");
         presente.setBackgroundTintList(ColorStateList.valueOf(getColor(si ? R.color.naranja : R.color.tarjeta)));

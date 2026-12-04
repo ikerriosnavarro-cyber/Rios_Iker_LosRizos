@@ -12,11 +12,22 @@ import com.example.rios_iker_losrizos.modelo.Seccion;
 
 import java.util.ArrayList;
 
-// Pinta las secciones del menú lateral. La sección en la que estás sale en naranja.
+/**
+ * Pinta las secciones del menú lateral. La sección en la que estás sale en naranja.
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class SeccionAdapter extends ArrayAdapter<Seccion> {
 
     private final int activa;
 
+    /**
+     * Crea el adaptador del menú lateral.
+     * @param context pantalla donde se pinta
+     * @param secciones secciones del menú del rol
+     * @param activa posición de la sección actual (sale en naranja)
+     */
     public SeccionAdapter(Context context, ArrayList<Seccion> secciones, int activa) {
         super(context, 0, secciones);
         this.activa = activa;

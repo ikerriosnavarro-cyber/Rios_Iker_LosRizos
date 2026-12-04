@@ -13,8 +13,13 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 
 import java.util.ArrayList;
 
-// Dashboard del administrador (routes/admin.index.tsx). Las gráficas de recharts
-// se dibujan con barras hechas con vistas (Utilidades.grafica).
+/**
+ * Dashboard del administrador (routes/admin.index.tsx). Las gráficas de recharts
+ * se dibujan con barras hechas con vistas (Utilidades.grafica).
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class AdminInicioActivity extends PanelActivity {
 
     @Override
@@ -153,7 +158,9 @@ public class AdminInicioActivity extends PanelActivity {
         return g;
     }
 
-    // Devuelve {posiciones, valores} de los "cuantos" valores más altos, de mayor a menor
+    /**
+     * Devuelve {posiciones, valores} de los "cuantos" valores más altos, de mayor a menor
+     */
     static int[][] ordenar(String[] nombres, int[] valores, int cuantos) {
         Integer[] idx = new Integer[valores.length];
         for (int i = 0; i < idx.length; i++) idx[i] = i;
@@ -167,6 +174,12 @@ public class AdminInicioActivity extends PanelActivity {
         return r;
     }
 
+    /**
+     * Devuelve los nombres que están en esas posiciones (para las etiquetas de las gráficas).
+     * @param nombres todos los nombres
+     * @param posiciones posiciones que se quieren
+     * @return los nombres elegidos
+     */
     static String[] nombresDe(String[] nombres, int[] posiciones) {
         String[] r = new String[posiciones.length];
         for (int i = 0; i < r.length; i++) r[i] = nombres[posiciones[i]];

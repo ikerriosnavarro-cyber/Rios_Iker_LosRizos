@@ -44,11 +44,18 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.function.IntConsumer;
 
-// Cosas que usan muchas pantallas: la sesión, el "esqueleto" de los paneles
-// (barra lateral + cabecera, como AppShell.tsx en la web), avisos, idiomas y fechas.
+/**
+ * Cosas que usan muchas pantallas: la sesión, el "esqueleto" de los paneles
+ * (barra lateral + cabecera, como AppShell.tsx en la web), avisos, idiomas y fechas.
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class Utilidades {
 
-    // Usuario que ha iniciado sesión (en la web se guardaba en el navegador)
+    /**
+     * Usuario que ha iniciado sesión (en la web se guardaba en el navegador)
+     */
     public static Usuario usuarioLogado;
 
     // ==================================================================
@@ -57,17 +64,26 @@ public class Utilidades {
 
     private static final String PREFS = "losrizos";
 
-    // Guarda el token de la tabla sesiones para no tener que volver a entrar (30 días)
+    /**
+     * Guarda el token de la tabla sesiones para no tener que volver a entrar (30 días)
+     */
     public static void guardarToken(Context c, String token) {
         SharedPreferences p = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         p.edit().putString("token", token).apply();
     }
 
+    /**
+     * Lee el token de sesión guardado en SharedPreferences.
+     * @param c contexto
+     * @return el token o ""
+     */
     public static String leerToken(Context c) {
         return c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("token", "");
     }
 
-    // Pantalla de inicio de cada rol (INICIO_ROL en la web)
+    /**
+     * Pantalla de inicio de cada rol (INICIO_ROL en la web)
+     */
     public static Class<?> inicioDe(Usuario u) {
         if (u.esAdmin()) return AdminInicioActivity.class;
         if (u.esMonitor()) return MonitorInicioActivity.class;
@@ -75,12 +91,20 @@ public class Utilidades {
         return ClienteInicioActivity.class;
     }
 
+    /**
+     * Abre la pantalla de inicio del rol del usuario logado y cierra las anteriores.
+     * @param a pantalla actual
+     */
     public static void irAInicio(Activity a) {
         Intent i = new Intent(a, inicioDe(usuarioLogado));
         i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         a.startActivity(i);
     }
 
+    /**
+     * Borra la sesión y vuelve al login.
+     * @param a pantalla actual
+     */
     public static void cerrarSesion(Activity a) {
         new Consultas(a).cerrarSesion(leerToken(a));
         guardarToken(a, "");
@@ -94,11 +118,13 @@ public class Utilidades {
     // ESQUELETO DE LOS PANELES
     // ==================================================================
 
-    // Lo que hacen todas las pantallas de los paneles al abrirse:
-    // 1) comprueba que hay sesión y que el rol es el de la pantalla (si no, fuera)
-    // 2) pone el layout, la cabecera y la barra lateral
-    // "seccion" es la pantalla del menú que se marca en naranja.
-    // Devuelve false si la pantalla se tiene que cerrar.
+    /**
+     * Lo que hacen todas las pantallas de los paneles al abrirse:
+     * 1) comprueba que hay sesión y que el rol es el de la pantalla (si no, fuera)
+     * 2) pone el layout, la cabecera y la barra lateral
+     * "seccion" es la pantalla del menú que se marca en naranja.
+     * Devuelve false si la pantalla se tiene que cerrar.
+     */
     public static boolean prepararPantalla(AppCompatActivity a, int layout, int titulo, String rol, Class<?> seccion) {
         if (usuarioLogado == null) {
             Intent i = new Intent(a, LoginActivity.class);
@@ -165,7 +191,9 @@ public class Utilidades {
         return true;
     }
 
-    // Pantallas sin sesión (recuperar contraseña y registro): layout y márgenes de las barras del sistema
+    /**
+     * Pantallas sin sesión (recuperar contraseña y registro): layout y márgenes de las barras del sistema
+     */
     public static void prepararPublica(AppCompatActivity a, int layout) {
         EdgeToEdge.enable(a);
         a.setContentView(layout);
@@ -176,7 +204,9 @@ public class Utilidades {
         });
     }
 
-    // Secciones de cada rol con sus contadores (NAV en AppShell.tsx)
+    /**
+     * Secciones de cada rol con sus contadores (NAV en AppShell.tsx)
+     */
     public static ArrayList<Seccion> secciones(Context c) {
         Consultas bd = new Consultas(c);
         Usuario u = usuarioLogado;
@@ -258,6 +288,12 @@ public class Utilidades {
         a.findViewById(R.id.filaSalir).setOnClickListener(v -> preguntarSalir(a));
     }
 
+    /**
+     * Nombre del rol en el idioma de la app.
+     * @param c contexto
+     * @param rol admin, monitor, cliente o nutricionista
+     * @return el nombre traducido
+     */
     public static String nombreRol(Context c, String rol) {
         switch (rol) {
             case "admin": return c.getString(R.string.rol_admin);
@@ -267,12 +303,22 @@ public class Utilidades {
         }
     }
 
+    /**
+     * Iniciales para el avatar.
+     * @param nombre nombre
+     * @param apellidos apellidos
+     * @return dos letras en mayúscula
+     */
     public static String iniciales(String nombre, String apellidos) {
         String n = nombre.isEmpty() ? "" : nombre.substring(0, 1);
         String a = apellidos.isEmpty() ? "" : apellidos.substring(0, 1);
         return (n + a).toUpperCase(Locale.getDefault());
     }
 
+    /**
+     * Pregunta si se quiere cerrar la sesión.
+     * @param a pantalla actual
+     */
     public static void preguntarSalir(Activity a) {
         new AlertDialog.Builder(a)
                 .setTitle(R.string.cerrar_sesion)
@@ -286,6 +332,11 @@ public class Utilidades {
     // CABECERA: IDIOMA Y CAMPANA
     // ==================================================================
 
+    /**
+     * Crea el menú de la cabecera (campana con número e idioma).
+     * @param a pantalla actual
+     * @param menu menú de la barra
+     */
     public static void crearMenu(AppCompatActivity a, Menu menu) {
         if (usuarioLogado == null) return;
         a.getMenuInflater().inflate(R.menu.menu_cabecera, menu);
@@ -298,6 +349,12 @@ public class Utilidades {
         vista.setOnClickListener(v -> abrirCampana(a));
     }
 
+    /**
+     * Responde a los botones de la cabecera.
+     * @param a pantalla actual
+     * @param id botón pulsado
+     * @return true si se ha tratado aquí
+     */
     public static boolean opcionMenu(AppCompatActivity a, int id) {
         if (id == R.id.opIdioma) {
             elegirIdioma(a);
@@ -306,7 +363,9 @@ public class Utilidades {
         return false;
     }
 
-    // Ventanita con los últimos avisos. Al abrirla se marcan como leídos (como en la web).
+    /**
+     * Ventanita con los últimos avisos. Al abrirla se marcan como leídos (como en la web).
+     */
     private static void abrirCampana(AppCompatActivity a) {
         Consultas bd = new Consultas(a);
         ArrayList<String[]> avisos = bd.notificaciones(usuarioLogado.id, 8);
@@ -329,7 +388,9 @@ public class Utilidades {
         b.show();
     }
 
-    // Convierte notificaciones {titulo, mensaje, tipo, leida, fecha} en tarjetas
+    /**
+     * Convierte notificaciones {titulo, mensaje, tipo, leida, fecha} en tarjetas
+     */
     public static ArrayList<Tarjeta> tarjetasAvisos(Context c, ArrayList<String[]> avisos) {
         ArrayList<Tarjeta> lista = new ArrayList<>();
         for (String[] n : avisos) {
@@ -358,6 +419,10 @@ public class Utilidades {
     public static final String[] CODIGOS_IDIOMA = {"es", "en", "fr", "ca", "eu"};
     public static final String[] NOMBRES_IDIOMA = {"Castellano", "English", "Français", "Català", "Euskara"};
 
+    /**
+     * Enseña la lista de idiomas y cambia el de la app al momento.
+     * @param a pantalla actual
+     */
     public static void elegirIdioma(Activity a) {
         int actual = 0;
         String codigo = codigoIdiomaActual(a);
@@ -372,10 +437,20 @@ public class Utilidades {
                 .show();
     }
 
+    /**
+     * Código del idioma actual (es, en, fr, ca o eu).
+     * @param c contexto
+     * @return el código
+     */
     public static String codigoIdiomaActual(Context c) {
         return c.getResources().getConfiguration().getLocales().get(0).getLanguage();
     }
 
+    /**
+     * Nombre del idioma actual.
+     * @param c contexto
+     * @return el nombre (Castellano, English...)
+     */
     public static String nombreIdiomaActual(Context c) {
         String codigo = codigoIdiomaActual(c);
         for (int i = 0; i < CODIGOS_IDIOMA.length; i++) if (CODIGOS_IDIOMA[i].equals(codigo)) return NOMBRES_IDIOMA[i];
@@ -386,18 +461,28 @@ public class Utilidades {
     // AVISOS
     // ==================================================================
 
-    // Texto con singular y plural ("1 clase" / "3 clases").
-    // posicion dice cuál de los datos es el número que decide (1 = el primero).
+    /**
+     * Texto con singular y plural ("1 clase" / "3 clases").
+     * posicion dice cuál de los datos es el número que decide (1 = el primero).
+     */
     public static String plural(Context c, int id, int posicion, Object... datos) {
         int cantidad = ((Number) datos[posicion - 1]).intValue();
         return c.getResources().getQuantityString(id, cantidad, datos);
     }
 
-    // Mensaje corto abajo (los toast de la web)
+    /**
+     * Mensaje corto abajo (los toast de la web)
+     */
     public static void toast(Context c, String texto) {
         Toast.makeText(c, texto, Toast.LENGTH_LONG).show();
     }
 
+    /**
+     * Ventana de aviso con un solo botón Aceptar.
+     * @param a pantalla actual
+     * @param titulo título
+     * @param texto mensaje
+     */
     public static void aviso(Activity a, String titulo, String texto) {
         new AlertDialog.Builder(a)
                 .setTitle(titulo)
@@ -406,7 +491,9 @@ public class Utilidades {
                 .show();
     }
 
-    // Confirmación (componente Confirmacion de la web)
+    /**
+     * Confirmación (componente Confirmacion de la web)
+     */
     public static void confirmar(Activity a, String titulo, String texto, String boton, Runnable accion) {
         new AlertDialog.Builder(a)
                 .setTitle(titulo)
@@ -420,7 +507,9 @@ public class Utilidades {
     // PIEZAS DE LOS PANELES: estadísticas, gráficas y tarjetas
     // ==================================================================
 
-    // Cuadros de estadística de dos en dos. Cada dato: {etiqueta, valor, pie, progreso (o "")}
+    /**
+     * Cuadros de estadística de dos en dos. Cada dato: {etiqueta, valor, pie, progreso (o "")}
+     */
     public static void estadisticas(Activity a, LinearLayout contenedor, String[][] datos) {
         contenedor.removeAllViews();
         LinearLayout fila = null;
@@ -451,7 +540,9 @@ public class Utilidades {
         }
     }
 
-    // Gráfica de barras horizontales (sustituye a las de recharts)
+    /**
+     * Gráfica de barras horizontales (sustituye a las de recharts)
+     */
     public static void grafica(Activity a, LinearLayout contenedor, String[] etiquetas, int[] valores, int color, String sufijo) {
         contenedor.removeAllViews();
         int maximo = 1;
@@ -489,8 +580,10 @@ public class Utilidades {
         }
     }
 
-    // Añade tarjetas al final de un LinearLayout (para listas cortas dentro de un ScrollView).
-    // No borra lo que ya hubiera en el contenedor.
+    /**
+     * Añade tarjetas al final de un LinearLayout (para listas cortas dentro de un ScrollView).
+     * No borra lo que ya hubiera en el contenedor.
+     */
     public static void pintarTarjetas(Activity a, LinearLayout contenedor, ArrayList<Tarjeta> lista, IntConsumer alPulsar) {
         TarjetaAdapter adaptador = new TarjetaAdapter(a, lista);
         for (int i = 0; i < lista.size(); i++) {
@@ -505,7 +598,9 @@ public class Utilidades {
         }
     }
 
-    // Título de sección con descripción (TituloSeccion en la web). Devuelve el contenedor para seguir añadiendo.
+    /**
+     * Título de sección con descripción (TituloSeccion en la web). Devuelve el contenedor para seguir añadiendo.
+     */
     public static void tituloSeccion(Activity a, LinearLayout contenedor, String titulo, String descripcion) {
         View v = LayoutInflater.from(a).inflate(R.layout.titulo_seccion, contenedor, false);
         ((TextView) v.findViewById(R.id.tvTituloSeccion)).setText(titulo);
@@ -515,7 +610,9 @@ public class Utilidades {
         contenedor.addView(v);
     }
 
-    // Tarjeta blanca vacía (Panel) para meter cosas dentro
+    /**
+     * Tarjeta blanca vacía (Panel) para meter cosas dentro
+     */
     public static LinearLayout panel(Activity a, LinearLayout contenedor) {
         LinearLayout p = new LinearLayout(a);
         p.setOrientation(LinearLayout.VERTICAL);
@@ -528,7 +625,9 @@ public class Utilidades {
         return p;
     }
 
-    // Texto sencillo dentro de un contenedor. estilo: 0 normal, 1 negrita grande, 2 gris pequeño
+    /**
+     * Texto sencillo dentro de un contenedor. estilo: 0 normal, 1 negrita grande, 2 gris pequeño
+     */
     public static TextView texto(Activity a, LinearLayout contenedor, String texto, int estilo) {
         TextView tv = new TextView(a);
         tv.setText(texto);
@@ -548,7 +647,9 @@ public class Utilidades {
         return tv;
     }
 
-    // Mensaje de lista vacía (componente Vacio de la web)
+    /**
+     * Mensaje de lista vacía (componente Vacio de la web)
+     */
     public static void vacio(Activity a, LinearLayout contenedor, String mensaje) {
         TextView tv = new TextView(a);
         tv.setText(mensaje);
@@ -563,14 +664,18 @@ public class Utilidades {
         contenedor.addView(tv, lp);
     }
 
-    // Rellena un Spinner con textos
+    /**
+     * Rellena un Spinner con textos
+     */
     public static void rellenarLista(Context c, android.widget.Spinner sp, java.util.List<String> opciones) {
         android.widget.ArrayAdapter<String> ad = new android.widget.ArrayAdapter<>(c, android.R.layout.simple_spinner_item, opciones);
         ad.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         sp.setAdapter(ad);
     }
 
-    // Lista de días con una primera opción (por ejemplo "Todos los días")
+    /**
+     * Lista de días con una primera opción (por ejemplo "Todos los días")
+     */
     public static ArrayList<String> listaDias(Context c, String primera) {
         ArrayList<String> l = new ArrayList<>();
         if (primera != null) l.add(primera);
@@ -578,7 +683,9 @@ public class Utilidades {
         return l;
     }
 
-    // Llama a la acción cuando cambia la opción elegida de un Spinner
+    /**
+     * Llama a la acción cuando cambia la opción elegida de un Spinner
+     */
     public static void alElegir(android.widget.Spinner sp, Runnable accion) {
         sp.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
             @Override
@@ -591,7 +698,9 @@ public class Utilidades {
         });
     }
 
-    // Llama a la acción cada vez que se escribe en una caja (buscadores)
+    /**
+     * Llama a la acción cada vez que se escribe en una caja (buscadores)
+     */
     public static void alEscribir(android.widget.EditText et, Runnable accion) {
         et.addTextChangedListener(new android.text.TextWatcher() {
             @Override
@@ -607,7 +716,9 @@ public class Utilidades {
         });
     }
 
-    // Crea pestañas dentro de un RadioGroup. Al cambiar de pestaña llama a alCambiar con su posición.
+    /**
+     * Crea pestañas dentro de un RadioGroup. Al cambiar de pestaña llama a alCambiar con su posición.
+     */
     public static void pestanas(Activity a, android.widget.RadioGroup grupo, String[] textos, int elegida, IntConsumer alCambiar) {
         grupo.removeAllViews();
         grupo.setVisibility(View.VISIBLE);
@@ -630,7 +741,9 @@ public class Utilidades {
         });
     }
 
-    // Crea un botón con uno de los estilos de la web (R.layout.boton, boton_suave o boton_peligro)
+    /**
+     * Crea un botón con uno de los estilos de la web (R.layout.boton, boton_suave o boton_peligro)
+     */
     public static android.widget.Button boton(Activity a, LinearLayout contenedor, String texto, int estilo, View.OnClickListener accion) {
         android.widget.Button b = (android.widget.Button) LayoutInflater.from(a).inflate(estilo, contenedor, false);
         b.setText(texto);
@@ -639,10 +752,22 @@ public class Utilidades {
         return b;
     }
 
+    /**
+     * Pasa de dp a píxeles según la pantalla.
+     * @param c contexto
+     * @param valor medida en dp
+     * @return medida en píxeles
+     */
     public static int dp(Context c, int valor) {
         return Math.round(valor * c.getResources().getDisplayMetrics().density);
     }
 
+    /**
+     * Cambia el color de una barra de progreso.
+     * @param pb barra
+     * @param c contexto
+     * @param color id del color (R.color...)
+     */
     public static void colorBarra(ProgressBar pb, Context c, int color) {
         pb.setProgressTintList(ColorStateList.valueOf(c.getColor(color)));
     }
@@ -653,29 +778,50 @@ public class Utilidades {
 
     private static final SimpleDateFormat FORMATO = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
 
+    /**
+     * @return la fecha de hoy en formato yyyy-MM-dd
+     */
     public static String hoy() {
         return FORMATO.format(new Date());
     }
 
+    /**
+     * @return fecha y hora actuales (yyyy-MM-dd HH:mm:ss)
+     */
     public static String ahora() {
         return new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(new Date());
     }
 
+    /**
+     * @return la hora actual (HH:mm)
+     */
     public static String horaActual() {
         return new SimpleDateFormat("HH:mm", Locale.US).format(new Date());
     }
 
+    /**
+     * Fecha de hace unos días.
+     * @param dias días hacia atrás
+     * @return la fecha (yyyy-MM-dd)
+     */
     public static String haceDias(int dias) {
         Calendar c = Calendar.getInstance();
         c.add(Calendar.DAY_OF_MONTH, -dias);
         return FORMATO.format(c.getTime());
     }
 
-    // 1 = lunes ... 7 = domingo
+    /**
+     * 1 = lunes ... 7 = domingo
+     */
     public static int diaSemanaHoy() {
         return diaSemanaDe(hoy());
     }
 
+    /**
+     * Día de la semana de una fecha.
+     * @param fecha fecha yyyy-MM-dd
+     * @return 1 = lunes ... 7 = domingo
+     */
     public static int diaSemanaDe(String fecha) {
         Calendar c = Calendar.getInstance();
         try {
@@ -687,31 +833,45 @@ public class Utilidades {
         return d == Calendar.SUNDAY ? 7 : d - 1;
     }
 
-    // Fecha del día indicado (1 lunes ... 7 domingo) de la semana actual
+    /**
+     * Fecha del día indicado (1 lunes ... 7 domingo) de la semana actual
+     */
     public static String fechaDeDia(int diaSemana) {
         Calendar c = Calendar.getInstance();
         c.add(Calendar.DAY_OF_MONTH, diaSemana - diaSemanaHoy());
         return FORMATO.format(c.getTime());
     }
 
-    // "09:00" + 50 minutos = "09:50"
+    /**
+     * "09:00" + 50 minutos = "09:50"
+     */
     public static String sumarMinutos(String hora, int minutos) {
         String[] p = hora.split(":");
         int total = Integer.parseInt(p[0]) * 60 + Integer.parseInt(p[1]) + minutos;
         return String.format(Locale.US, "%02d:%02d", (total / 60) % 24, total % 60);
     }
 
-    // Nombre del día en el idioma elegido
+    /**
+     * Nombre del día en el idioma elegido
+     */
     public static String nombreDia(Context c, int diaSemana) {
         return c.getResources().getStringArray(R.array.dias)[diaSemana - 1];
     }
 
+    /**
+     * Nombre corto del día en el idioma de la app.
+     * @param c contexto
+     * @param diaSemana 1 = lunes ... 7 = domingo
+     * @return por ejemplo «Lun»
+     */
     public static String diaCorto(Context c, int diaSemana) {
         return nombreDia(c, diaSemana).substring(0, 3);
     }
 
-    // Nombre corto del mes (1 = enero) para las gráficas. En castellano, las 3 primeras letras como
-    // la web (ene, feb… sep); en los otros idiomas, la abreviatura propia sin el punto (juin / juil.)
+    /**
+     * Nombre corto del mes (1 = enero) para las gráficas. En castellano, las 3 primeras letras como
+     * la web (ene, feb… sep); en los otros idiomas, la abreviatura propia sin el punto (juin / juil.)
+     */
     public static String mesCorto(Context c, int mes) {
         Locale idioma = c.getResources().getConfiguration().getLocales().get(0);
         java.text.DateFormatSymbols nombres = new java.text.DateFormatSymbols(idioma);
@@ -719,7 +879,9 @@ public class Utilidades {
         return nombres.getShortMonths()[mes - 1].replace(".", "");
     }
 
-    // "jueves, 3 de diciembre" en el idioma de la app (fechaLarga en la web)
+    /**
+     * "jueves, 3 de diciembre" en el idioma de la app (fechaLarga en la web)
+     */
     public static String fechaLarga(Context c, String fecha) {
         try {
             Locale idioma = c.getResources().getConfiguration().getLocales().get(0);
@@ -730,13 +892,17 @@ public class Utilidades {
         }
     }
 
-    // 2026-12-03 -> 03/12/2026
+    /**
+     * 2026-12-03 -&gt; 03/12/2026
+     */
     public static String fechaCorta(String fecha) {
         if (fecha == null || fecha.length() < 10) return "";
         return fecha.substring(8, 10) + "/" + fecha.substring(5, 7) + "/" + fecha.substring(0, 4);
     }
 
-    // "hace 5 min", "hace 2 h"... (haceCuanto en la web)
+    /**
+     * "hace 5 min", "hace 2 h"... (haceCuanto en la web)
+     */
     public static String haceCuanto(Context c, String fechaHora) {
         try {
             Date d = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).parse(fechaHora);
@@ -751,7 +917,9 @@ public class Utilidades {
         }
     }
 
-    // Texto de cada estado de reserva y su color
+    /**
+     * Texto de cada estado de reserva y su color
+     */
     public static String estadoReserva(Context c, String estado) {
         switch (estado) {
             case "cancelada": return c.getString(R.string.estado_cancelada);
@@ -761,6 +929,11 @@ public class Utilidades {
         }
     }
 
+    /**
+     * Color de la etiqueta según el estado de la reserva.
+     * @param estado confirmada, cancelada, asistio o no_asistio
+     * @return tono (primary, bad, ok o warn)
+     */
     public static String tonoReserva(String estado) {
         switch (estado) {
             case "cancelada": return "bad";

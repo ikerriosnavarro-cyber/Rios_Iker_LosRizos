@@ -14,7 +14,12 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-// Todas las reservas con filtros y cambio de estado (routes/admin.reservas.tsx)
+/**
+ * Todas las reservas con filtros y cambio de estado (routes/admin.reservas.tsx)
+ *
+ * @author Iker Ríos Navarro
+ * @version 1.0
+ */
 public class AdminReservasActivity extends ListaActivity {
 
     private static final String[] ESTADOS = {"confirmada", "asistio", "no_asistio", "cancelada"};
