@@ -1,5 +1,18 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
+}
+
+// Datos del correo de Gmail para "Recuperar contraseña". Se leen de local.properties,
+// que NO se sube a GitHub (está en .gitignore), y pasan a la clase BuildConfig.
+val propiedadesLocales = Properties().apply {
+    val archivo = rootProject.file("local.properties")
+    if (archivo.exists()) archivo.inputStream().use { load(it) }
+}
+fun datoCorreo(clave: String): String {
+    val valor = propiedadesLocales.getProperty(clave, "").replace(" ", "") // la contraseña de Google viene con espacios
+    return "\"" + valor.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
 }
 
 android {
@@ -18,6 +31,20 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField("String", "MAIL_USER", datoCorreo("MAIL_USER"))
+        buildConfigField("String", "MAIL_APP_PASSWORD", datoCorreo("MAIL_APP_PASSWORD"))
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    // Las dos librerías de JavaMail traen los mismos archivos de licencia
+    packaging {
+        resources {
+            excludes += setOf("META-INF/LICENSE.md", "META-INF/NOTICE.md")
+        }
     }
 
     buildTypes {
@@ -38,6 +65,9 @@ dependencies {
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
     implementation(libs.material)
+    // JavaMail para Android: envío de correos por SMTP (Gmail)
+    implementation(libs.android.mail)
+    implementation(libs.android.activation)
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)

@@ -119,8 +119,6 @@
     <string name="correo">Email</string>
     <string name="correo_contacto">Contact email</string>
     <string name="correo_electronico">Email</string>
-    <string name="correo_simulado">Email sent (simulated)</string>
-    <string name="correo_simulado_texto">As the app does not send real emails, here is the message %1$s would receive:\n\nYour code to reset the password is %2$s. It expires in 1 hour.</string>
     <string name="crea_dieta_antes">First create a diet in the Diets section.</string>
     <string name="crear_cuenta">Create account</string>
     <string name="crear_dieta">Create diet</string>
@@ -724,6 +722,27 @@
         <item quantity="one">%1$d client</item>
         <item quantity="other">%1$d clients</item>
     </plurals>
+    <string name="correo_asunto">Reset your password · Los Rizos</string>
+    <string name="correo_marca">SPORTS CENTRE</string>
+    <string name="correo_hola">Hi %1$s,</string>
+    <string name="correo_linea1">You asked to change the password of your Los Rizos sports centre account.</string>
+    <string name="correo_linea2">Enter this code in the app to create a new password.</string>
+    <string name="correo_tu_codigo">Your code</string>
+    <string name="correo_caduca">It expires in 30 minutes and can only be used once.</string>
+    <string name="correo_ignorar">If this wasn\'t you, you can ignore this email: your password won\'t change.</string>
+    <string name="correo_pie">Los Rizos sports centre · Automatic email, please do not reply.</string>
+    <string name="enviando_correo">Sending the email…</string>
+    <string name="correo_enviado">Email sent</string>
+    <string name="correo_enviado_texto">We have sent an email to %1$s with a 6-digit code. It expires in 30 minutes. If you can\'t see it, check your spam folder.</string>
+    <string name="escribir_codigo">Enter the code</string>
+    <string name="correo_no_enviado">The email could not be sent</string>
+    <string name="err_correo_sin_configurar">Email sending is not set up yet in this copy of the app. Here is the email instead.</string>
+    <string name="err_correo_sin_internet">There is no internet connection. Here is the email instead.</string>
+    <string name="err_correo_credenciales">Gmail did not accept the user or the app password. Here is the email instead.</string>
+    <string name="err_correo_envio">The mail server did not respond. Here is the email instead.</string>
+    <string name="ver_correo">See the email</string>
+    <string name="correo_simulado_texto">This is the message %1$s would have received:\n\nYour code to reset the password is %2$s. It expires in 30 minutes.</string>
+    <string name="correo_simulado">Email (simulated)</string>
     <!-- Días de la semana (1 = lunes) -->
     <string-array name="dias">
         <item>Monday</item>

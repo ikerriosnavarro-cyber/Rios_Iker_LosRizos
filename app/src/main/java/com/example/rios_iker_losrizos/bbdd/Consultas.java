@@ -196,8 +196,13 @@ public class Consultas {
     public String crearRecuperacion(String email) {
         int id = numero("SELECT id FROM usuarios WHERE lower(email) = lower(?) AND estado = 'activo'", email.trim());
         if (id == 0) return null;
-        // Token corto de 6 cifras para poder escribirlo a mano
-        String token = String.valueOf(100000 + new Random().nextInt(900000));
+        // Código corto de 6 cifras para poder escribirlo a mano. SecureRandom (y no Random) para que
+        // no se pueda adivinar, y distinto de los que ya hay (token es UNIQUE)
+        java.security.SecureRandom azar = new java.security.SecureRandom();
+        String token;
+        do {
+            token = String.valueOf(100000 + azar.nextInt(900000));
+        } while (numero("SELECT COUNT(*) FROM recuperaciones WHERE token = ?", token) > 0);
         ContentValues v = new ContentValues();
         v.put("usuario_id", id);
         v.put("token", token);
@@ -206,6 +211,11 @@ public class Consultas {
         v.put("creada_en", Utilidades.ahora());
         escribir().insert("recuperaciones", null, v);
         return token;
+    }
+
+    // Nombre del usuario de ese correo (para saludar en el correo de recuperación)
+    public String nombrePorEmail(String email) {
+        return texto("SELECT nombre FROM usuarios WHERE lower(email) = lower(?)", email.trim());
     }
 
     // "ok", "invalido", "usado" o "caducado"

@@ -122,8 +122,6 @@
     <string name="correo">Correu</string>
     <string name="correo_contacto">Correu de contacte</string>
     <string name="correo_electronico">Correu electrònic</string>
-    <string name="correo_simulado">Correu enviat (simulat)</string>
-    <string name="correo_simulado_texto">Com que l\'app no envia correus de veritat, aquí tens el missatge que arribaria a %1$s:\n\nEl teu codi per restablir la contrasenya és %2$s. Caduca en 1 hora.</string>
     <string name="crea_dieta_antes">Primer crea una dieta a la secció Dietes.</string>
     <string name="crear_cuenta">Crea el compte</string>
     <string name="crear_dieta">Crea dieta</string>
@@ -759,6 +757,27 @@
         <item quantity="many">%1$d clients</item>
         <item quantity="other">%1$d clients</item>
     </plurals>
+    <string name="correo_asunto">Restableix la teva contrasenya · Los Rizos</string>
+    <string name="correo_marca">CENTRE ESPORTIU</string>
+    <string name="correo_hola">Hola, %1$s:</string>
+    <string name="correo_linea1">Has demanat canviar la contrasenya del teu compte del centre esportiu Los Rizos.</string>
+    <string name="correo_linea2">Escriu aquest codi a l\'app per crear una contrasenya nova.</string>
+    <string name="correo_tu_codigo">El teu codi</string>
+    <string name="correo_caduca">Caduca en 30 minuts i només serveix una vegada.</string>
+    <string name="correo_ignorar">Si no has estat tu, pots ignorar aquest correu: la teva contrasenya no canviarà.</string>
+    <string name="correo_pie">Centre esportiu Los Rizos · Correu automàtic, si us plau no responguis.</string>
+    <string name="enviando_correo">Enviant el correu…</string>
+    <string name="correo_enviado">Correu enviat</string>
+    <string name="correo_enviado_texto">T\'hem enviat un correu a %1$s amb un codi de 6 xifres. Caduca en 30 minuts. Si no el veus, mira a la carpeta de correu brossa.</string>
+    <string name="escribir_codigo">Escriure el codi</string>
+    <string name="correo_no_enviado">No s\'ha pogut enviar el correu</string>
+    <string name="err_correo_sin_configurar">L\'enviament de correus encara no està configurat en aquesta còpia de l\'app. Et mostro el correu aquí.</string>
+    <string name="err_correo_sin_internet">No hi ha connexió a internet. Et mostro el correu aquí.</string>
+    <string name="err_correo_credenciales">Gmail no ha acceptat l\'usuari o la contrasenya d\'aplicació. Et mostro el correu aquí.</string>
+    <string name="err_correo_envio">El servidor de correu no ha respost. Et mostro el correu aquí.</string>
+    <string name="ver_correo">Veure el correu</string>
+    <string name="correo_simulado_texto">Aquest és el missatge que hauria arribat a %1$s:\n\nEl teu codi per restablir la contrasenya és %2$s. Caduca en 30 minuts.</string>
+    <string name="correo_simulado">Correu (simulat)</string>
     <!-- Días de la semana (1 = lunes) -->
     <string-array name="dias">
         <item>Dilluns</item>

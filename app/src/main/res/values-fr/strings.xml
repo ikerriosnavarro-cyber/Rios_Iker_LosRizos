@@ -122,8 +122,6 @@
     <string name="correo">E-mail</string>
     <string name="correo_contacto">E-mail de contact</string>
     <string name="correo_electronico">E-mail</string>
-    <string name="correo_simulado">E-mail envoyé (simulé)</string>
-    <string name="correo_simulado_texto">Comme l\'application n\'envoie pas de vrais e-mails, voici le message que recevrait %1$s :\n\nVotre code pour réinitialiser le mot de passe est %2$s. Il expire dans 1 heure.</string>
     <string name="crea_dieta_antes">Créez d\'abord un régime dans la section Régimes.</string>
     <string name="crear_cuenta">Créer un compte</string>
     <string name="crear_dieta">Créer un régime</string>
@@ -759,6 +757,27 @@
         <item quantity="many">%1$d clients</item>
         <item quantity="other">%1$d clients</item>
     </plurals>
+    <string name="correo_asunto">Réinitialiser votre mot de passe · Los Rizos</string>
+    <string name="correo_marca">CENTRE SPORTIF</string>
+    <string name="correo_hola">Bonjour %1$s,</string>
+    <string name="correo_linea1">Vous avez demandé à changer le mot de passe de votre compte du centre sportif Los Rizos.</string>
+    <string name="correo_linea2">Saisissez ce code dans l\'application pour créer un nouveau mot de passe.</string>
+    <string name="correo_tu_codigo">Votre code</string>
+    <string name="correo_caduca">Il expire dans 30 minutes et ne peut être utilisé qu\'une fois.</string>
+    <string name="correo_ignorar">Si ce n\'était pas vous, vous pouvez ignorer cet e-mail : votre mot de passe ne changera pas.</string>
+    <string name="correo_pie">Centre sportif Los Rizos · E-mail automatique, merci de ne pas répondre.</string>
+    <string name="enviando_correo">Envoi de l\'e-mail…</string>
+    <string name="correo_enviado">E-mail envoyé</string>
+    <string name="correo_enviado_texto">Nous avons envoyé un e-mail à %1$s avec un code à 6 chiffres. Il expire dans 30 minutes. Si vous ne le voyez pas, regardez dans les spams.</string>
+    <string name="escribir_codigo">Saisir le code</string>
+    <string name="correo_no_enviado">Impossible d\'envoyer l\'e-mail</string>
+    <string name="err_correo_sin_configurar">L\'envoi d\'e-mails n\'est pas encore configuré dans cette copie de l\'application. Voici l\'e-mail ici.</string>
+    <string name="err_correo_sin_internet">Pas de connexion internet. Voici l\'e-mail ici.</string>
+    <string name="err_correo_credenciales">Gmail n\'a pas accepté l\'utilisateur ou le mot de passe d\'application. Voici l\'e-mail ici.</string>
+    <string name="err_correo_envio">Le serveur de messagerie n\'a pas répondu. Voici l\'e-mail ici.</string>
+    <string name="ver_correo">Voir l\'e-mail</string>
+    <string name="correo_simulado_texto">Voici le message que %1$s aurait reçu :\n\nVotre code pour réinitialiser le mot de passe est %2$s. Il expire dans 30 minutes.</string>
+    <string name="correo_simulado">E-mail (simulé)</string>
     <!-- Días de la semana (1 = lunes) -->
     <string-array name="dias">
         <item>Lundi</item>

@@ -2,6 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Para enviar el correo de "Recuperar contraseña" por Gmail (SMTP) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Para saber si hay conexión antes de intentar enviarlo -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"

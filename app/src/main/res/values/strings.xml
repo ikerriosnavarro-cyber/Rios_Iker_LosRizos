@@ -124,8 +124,6 @@
     <string name="correo">Correo</string>
     <string name="correo_contacto">Correo de contacto</string>
     <string name="correo_electronico">Correo electrónico</string>
-    <string name="correo_simulado">Correo enviado (simulado)</string>
-    <string name="correo_simulado_texto">Como la app no envía correos de verdad, aquí tienes el mensaje que llegaría a %1$s:\n\nTu código para restablecer la contraseña es %2$s. Caduca en 1 hora.</string>
     <string name="crea_dieta_antes">Primero crea una dieta en la sección Dietas.</string>
     <string name="crear_cuenta">Crear cuenta</string>
     <string name="crear_dieta">Crear dieta</string>
@@ -769,6 +767,27 @@
         <item quantity="many">%1$d clientes</item>
         <item quantity="other">%1$d clientes</item>
     </plurals>
+    <string name="correo_asunto">Restablecer tu contraseña · Los Rizos</string>
+    <string name="correo_marca">CENTRO DEPORTIVO</string>
+    <string name="correo_hola">Hola, %1$s:</string>
+    <string name="correo_linea1">Has pedido cambiar la contraseña de tu cuenta del centro deportivo Los Rizos.</string>
+    <string name="correo_linea2">Escribe este código en la app para crear una contraseña nueva.</string>
+    <string name="correo_tu_codigo">Tu código</string>
+    <string name="correo_caduca">Caduca en 30 minutos y solo sirve una vez.</string>
+    <string name="correo_ignorar">Si no has sido tú, puedes ignorar este correo: tu contraseña no cambiará.</string>
+    <string name="correo_pie">Centro deportivo Los Rizos · Correo automático, por favor no respondas.</string>
+    <string name="enviando_correo">Enviando el correo…</string>
+    <string name="correo_enviado">Correo enviado</string>
+    <string name="correo_enviado_texto">Te hemos enviado un correo a %1$s con un código de 6 cifras. Caduca en 30 minutos. Si no lo ves, mira en la carpeta de spam.</string>
+    <string name="escribir_codigo">Escribir el código</string>
+    <string name="correo_no_enviado">No se ha podido enviar el correo</string>
+    <string name="err_correo_sin_configurar">El envío de correos todavía no está configurado en esta copia de la app. Te enseño el correo aquí.</string>
+    <string name="err_correo_sin_internet">No hay conexión a internet. Te enseño el correo aquí.</string>
+    <string name="err_correo_credenciales">Gmail no ha aceptado el usuario o la contraseña de aplicación. Te enseño el correo aquí.</string>
+    <string name="err_correo_envio">El servidor de correo no ha respondido. Te enseño el correo aquí.</string>
+    <string name="ver_correo">Ver el correo</string>
+    <string name="correo_simulado_texto">Este es el mensaje que habría llegado a %1$s:\n\nTu código para restablecer la contraseña es %2$s. Caduca en 30 minutos.</string>
+    <string name="correo_simulado">Correo (simulado)</string>
     <!-- Días de la semana (1 = lunes) -->
     <string-array name="dias">
         <item>Lunes</item>
