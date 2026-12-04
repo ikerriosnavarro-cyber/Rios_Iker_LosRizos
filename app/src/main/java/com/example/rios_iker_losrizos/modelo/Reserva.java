@@ -5,5 +5,6 @@ public class Reserva {
     public String estado, creadaEn;
 
     // Datos para enseñar (JOIN)
-    public String cliente, actividad, monitor, sala, fecha, hora, imagen;
+    public String cliente, actividad, monitor, sala, fecha, hora, imagen, horaInicio, horaFin;
+    public int diaSemana;
 }

@@ -10,7 +10,7 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 import java.util.ArrayList;
 import java.util.Random;
 
-// Crea la base de datos losrizos.db con las tablas del diagrama E-R
+// Crea la base de datos losrizos.db con las tablas de las migraciones de Supabase y del diagrama E-R
 // y la rellena con datos de ejemplo (los mismos que la web).
 public class DBHelper extends SQLiteOpenHelper {
 
@@ -18,6 +18,13 @@ public class DBHelper extends SQLiteOpenHelper {
 
     public DBHelper(Context context) {
         super(context, NOMBRE, null, 1);
+    }
+
+    // Activa las claves foráneas (en SQLite vienen apagadas por defecto)
+    @Override
+    public void onConfigure(SQLiteDatabase db) {
+        super.onConfigure(db);
+        db.setForeignKeyConstraintsEnabled(true);
     }
 
     @Override
@@ -35,64 +42,228 @@ public class DBHelper extends SQLiteOpenHelper {
     // Lo usa el administrador en Configuración para volver a los datos de ejemplo
     public void reiniciar() {
         SQLiteDatabase db = getWritableDatabase();
-        borrarTodo(db);
-        onCreate(db);
+        db.beginTransaction();
+        try {
+            borrarTodo(db);
+            onCreate(db);
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
     }
 
+    // Se borran en orden inverso (primero las tablas que apuntan a otras)
     private void borrarTodo(SQLiteDatabase db) {
-        String[] tablas = {"usuarios", "clientes", "monitores", "nutricionistas", "actividades", "salas",
-                "clases", "reservas", "espera", "notificaciones", "vinculos_nutricion", "dietas",
-                "dieta_comidas", "asignaciones_dieta", "diario_comidas", "cumplimiento_dieta",
-                "seguimientos_nutricion", "recompensas", "movimientos_puntos", "canjes",
-                "recuperaciones", "configuracion"};
+        db.execSQL("PRAGMA foreign_keys = OFF");
+        String[] tablas = {"sesiones", "recuperaciones", "movimientos_puntos", "canjes", "recompensas",
+                "seguimientos_nutricion", "cumplimiento_dieta", "diario_comidas", "asignaciones_dieta",
+                "dieta_comidas", "dietas", "vinculos_nutricion", "notificaciones", "espera", "reservas",
+                "clases", "salas", "actividades", "nutricionistas", "monitores", "clientes", "user_roles",
+                "usuarios", "configuracion"};
         for (String t : tablas) db.execSQL("DROP TABLE IF EXISTS " + t);
+        db.execSQL("PRAGMA foreign_keys = ON");
     }
 
+    // Las 24 tablas, igual que las migraciones de Supabase y el diagrama E-R
     private void crearTablas(SQLiteDatabase db) {
-        db.execSQL("CREATE TABLE usuarios (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT UNIQUE, password TEXT, "
-                + "rol TEXT, nombre TEXT, apellidos TEXT, telefono TEXT, estado TEXT)");
-        db.execSQL("CREATE TABLE clientes (id INTEGER PRIMARY KEY AUTOINCREMENT, usuario_id INTEGER, "
-                + "fecha_nacimiento TEXT, fecha_alta TEXT)");
-        db.execSQL("CREATE TABLE monitores (id INTEGER PRIMARY KEY AUTOINCREMENT, usuario_id INTEGER, "
-                + "especialidad TEXT, descripcion TEXT, horario TEXT)");
-        db.execSQL("CREATE TABLE nutricionistas (id INTEGER PRIMARY KEY AUTOINCREMENT, usuario_id INTEGER, "
-                + "numero_colegiado TEXT UNIQUE, especialidad TEXT, presentacion TEXT, creado_en TEXT)");
-        db.execSQL("CREATE TABLE actividades (id INTEGER PRIMARY KEY AUTOINCREMENT, nombre TEXT, descripcion TEXT, "
-                + "duracion INTEGER, capacidad_maxima INTEGER, nivel TEXT, imagen TEXT, estado TEXT)");
-        db.execSQL("CREATE TABLE salas (id INTEGER PRIMARY KEY AUTOINCREMENT, nombre TEXT, capacidad INTEGER, "
-                + "ubicacion TEXT, equipamiento TEXT, estado TEXT)");
-        db.execSQL("CREATE TABLE clases (id INTEGER PRIMARY KEY AUTOINCREMENT, actividad_id INTEGER, monitor_id INTEGER, "
-                + "sala_id INTEGER, dia_semana INTEGER, hora_inicio TEXT, hora_fin TEXT, fecha TEXT, capacidad INTEGER)");
-        db.execSQL("CREATE TABLE reservas (id INTEGER PRIMARY KEY AUTOINCREMENT, cliente_id INTEGER, clase_id INTEGER, "
-                + "estado TEXT, creada_en TEXT)");
-        db.execSQL("CREATE TABLE espera (id INTEGER PRIMARY KEY AUTOINCREMENT, cliente_id INTEGER, clase_id INTEGER, "
-                + "creada_en TEXT)");
-        db.execSQL("CREATE TABLE notificaciones (id INTEGER PRIMARY KEY AUTOINCREMENT, usuario_id INTEGER, titulo TEXT, "
-                + "mensaje TEXT, tipo TEXT, leida INTEGER, creada_en TEXT)");
-        db.execSQL("CREATE TABLE vinculos_nutricion (id INTEGER PRIMARY KEY AUTOINCREMENT, cliente_id INTEGER, "
-                + "nutricionista_id INTEGER, estado TEXT, inicio TEXT, fin TEXT, creado_en TEXT)");
-        db.execSQL("CREATE TABLE dietas (id INTEGER PRIMARY KEY AUTOINCREMENT, nutricionista_id INTEGER, nombre TEXT, "
-                + "objetivo TEXT, observaciones TEXT, estado TEXT, creada_en TEXT)");
-        db.execSQL("CREATE TABLE dieta_comidas (id INTEGER PRIMARY KEY AUTOINCREMENT, dieta_id INTEGER, dia_semana INTEGER, "
-                + "momento TEXT, alimentos TEXT, cantidades TEXT, indicaciones TEXT)");
-        db.execSQL("CREATE TABLE asignaciones_dieta (id INTEGER PRIMARY KEY AUTOINCREMENT, cliente_id INTEGER, "
-                + "nutricionista_id INTEGER, dieta_id INTEGER, fecha_inicio TEXT, fecha_fin TEXT, estado TEXT, creada_en TEXT)");
-        db.execSQL("CREATE TABLE diario_comidas (id INTEGER PRIMARY KEY AUTOINCREMENT, cliente_id INTEGER, fecha TEXT, "
-                + "momento TEXT, alimentos TEXT, cantidades TEXT, comentario TEXT, creada_en TEXT)");
-        db.execSQL("CREATE TABLE cumplimiento_dieta (id INTEGER PRIMARY KEY AUTOINCREMENT, asignacion_id INTEGER, "
-                + "comida_id INTEGER, fecha TEXT, cumplida INTEGER, comentario TEXT)");
-        db.execSQL("CREATE TABLE seguimientos_nutricion (id INTEGER PRIMARY KEY AUTOINCREMENT, cliente_id INTEGER, "
-                + "nutricionista_id INTEGER, comentario TEXT, creado_en TEXT)");
-        db.execSQL("CREATE TABLE recompensas (id INTEGER PRIMARY KEY AUTOINCREMENT, nombre TEXT, descripcion TEXT, "
-                + "puntos INTEGER, activa INTEGER, creada_en TEXT)");
+        // ---------- Usuarios y roles ----------
+        db.execSQL("CREATE TABLE usuarios ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "email TEXT NOT NULL UNIQUE, "
+                + "password TEXT NOT NULL, "
+                + "rol TEXT NOT NULL CHECK (rol IN ('admin','monitor','cliente','nutricionista')), "
+                + "nombre TEXT NOT NULL, "
+                + "apellidos TEXT NOT NULL, "
+                + "telefono TEXT NOT NULL DEFAULT '', "
+                + "estado TEXT NOT NULL DEFAULT 'activo' CHECK (estado IN ('activo','inactivo')))");
+        // En la web el rol "de verdad" está en user_roles (usuarios.rol quedó como antiguo)
+        db.execSQL("CREATE TABLE user_roles ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "user_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE, "
+                + "role TEXT NOT NULL CHECK (role IN ('admin','monitor','cliente','nutricionista')), "
+                + "UNIQUE (user_id, role))");
+        db.execSQL("CREATE TABLE clientes ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "usuario_id INTEGER NOT NULL UNIQUE REFERENCES usuarios(id) ON DELETE CASCADE, "
+                + "fecha_nacimiento TEXT, "
+                + "fecha_alta TEXT NOT NULL)");
+        db.execSQL("CREATE TABLE monitores ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "usuario_id INTEGER NOT NULL UNIQUE REFERENCES usuarios(id) ON DELETE CASCADE, "
+                + "especialidad TEXT NOT NULL DEFAULT '', "
+                + "descripcion TEXT NOT NULL DEFAULT '', "
+                + "horario TEXT NOT NULL DEFAULT '')");
+        db.execSQL("CREATE TABLE nutricionistas ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "usuario_id INTEGER NOT NULL UNIQUE REFERENCES usuarios(id) ON DELETE CASCADE, "
+                + "numero_colegiado TEXT NOT NULL UNIQUE, "
+                + "especialidad TEXT NOT NULL, "
+                + "presentacion TEXT NOT NULL DEFAULT '', "
+                + "creado_en TEXT NOT NULL)");
+
+        // ---------- Centro: actividades, salas y clases ----------
+        db.execSQL("CREATE TABLE actividades ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "nombre TEXT NOT NULL, "
+                + "descripcion TEXT NOT NULL DEFAULT '', "
+                + "duracion INTEGER NOT NULL DEFAULT 45 CHECK (duracion BETWEEN 15 AND 180), "
+                + "capacidad_maxima INTEGER NOT NULL DEFAULT 20 CHECK (capacidad_maxima BETWEEN 1 AND 60), "
+                + "nivel TEXT NOT NULL DEFAULT 'Principiante' CHECK (nivel IN ('Principiante','Intermedio','Avanzado')), "
+                + "imagen TEXT NOT NULL DEFAULT '', "
+                + "estado TEXT NOT NULL DEFAULT 'activo' CHECK (estado IN ('activo','inactivo')))");
+        db.execSQL("CREATE TABLE salas ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "nombre TEXT NOT NULL, "
+                + "capacidad INTEGER NOT NULL DEFAULT 20 CHECK (capacidad BETWEEN 1 AND 80), "
+                + "ubicacion TEXT NOT NULL DEFAULT '', "
+                + "equipamiento TEXT NOT NULL DEFAULT '', "
+                + "estado TEXT NOT NULL DEFAULT 'activo' CHECK (estado IN ('activo','inactivo')))");
+        db.execSQL("CREATE TABLE clases ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "actividad_id INTEGER NOT NULL REFERENCES actividades(id) ON DELETE CASCADE, "
+                + "monitor_id INTEGER NOT NULL REFERENCES monitores(id) ON DELETE CASCADE, "
+                + "sala_id INTEGER NOT NULL REFERENCES salas(id) ON DELETE CASCADE, "
+                + "dia_semana INTEGER NOT NULL CHECK (dia_semana BETWEEN 1 AND 7), "
+                + "hora_inicio TEXT NOT NULL, "
+                + "hora_fin TEXT NOT NULL, "
+                + "fecha TEXT NOT NULL, "
+                + "capacidad INTEGER NOT NULL DEFAULT 20 CHECK (capacidad > 0))");
+        db.execSQL("CREATE TABLE reservas ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "cliente_id INTEGER NOT NULL REFERENCES clientes(id) ON DELETE CASCADE, "
+                + "clase_id INTEGER NOT NULL REFERENCES clases(id) ON DELETE CASCADE, "
+                + "estado TEXT NOT NULL DEFAULT 'confirmada' CHECK (estado IN ('confirmada','cancelada','asistio','no_asistio')), "
+                + "creada_en TEXT NOT NULL)");
+        db.execSQL("CREATE TABLE espera ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "cliente_id INTEGER NOT NULL REFERENCES clientes(id) ON DELETE CASCADE, "
+                + "clase_id INTEGER NOT NULL REFERENCES clases(id) ON DELETE CASCADE, "
+                + "creada_en TEXT NOT NULL, "
+                + "UNIQUE (cliente_id, clase_id))");
+        db.execSQL("CREATE TABLE notificaciones ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "usuario_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE, "
+                + "titulo TEXT NOT NULL, "
+                + "mensaje TEXT NOT NULL DEFAULT '', "
+                + "tipo TEXT NOT NULL DEFAULT 'info' CHECK (tipo IN ('exito','info','aviso','error')), "
+                + "leida INTEGER NOT NULL DEFAULT 0 CHECK (leida IN (0,1)), "
+                + "creada_en TEXT NOT NULL)");
+
+        // ---------- Nutrición ----------
+        db.execSQL("CREATE TABLE vinculos_nutricion ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "cliente_id INTEGER NOT NULL REFERENCES clientes(id) ON DELETE CASCADE, "
+                + "nutricionista_id INTEGER NOT NULL REFERENCES nutricionistas(id) ON DELETE CASCADE, "
+                + "estado TEXT NOT NULL DEFAULT 'activo' CHECK (estado IN ('solicitado','activo','finalizado')), "
+                + "inicio TEXT NOT NULL, "
+                + "fin TEXT, "
+                + "creado_en TEXT NOT NULL)");
+        // Un cliente solo puede tener un nutricionista a la vez
+        db.execSQL("CREATE UNIQUE INDEX vinculo_activo_cliente ON vinculos_nutricion(cliente_id) "
+                + "WHERE estado IN ('solicitado','activo')");
+        db.execSQL("CREATE TABLE dietas ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "nutricionista_id INTEGER NOT NULL REFERENCES nutricionistas(id) ON DELETE CASCADE, "
+                + "nombre TEXT NOT NULL, "
+                + "objetivo TEXT NOT NULL DEFAULT '', "
+                + "observaciones TEXT NOT NULL DEFAULT '', "
+                + "estado TEXT NOT NULL DEFAULT 'activa' CHECK (estado IN ('activa','archivada')), "
+                + "creada_en TEXT NOT NULL)");
+        db.execSQL("CREATE TABLE dieta_comidas ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "dieta_id INTEGER NOT NULL REFERENCES dietas(id) ON DELETE CASCADE, "
+                + "dia_semana INTEGER NOT NULL CHECK (dia_semana BETWEEN 1 AND 7), "
+                + "momento TEXT NOT NULL CHECK (momento IN ('Desayuno','Media mañana','Comida','Merienda','Cena')), "
+                + "alimentos TEXT NOT NULL, "
+                + "cantidades TEXT NOT NULL DEFAULT '', "
+                + "indicaciones TEXT NOT NULL DEFAULT '')");
+        db.execSQL("CREATE TABLE asignaciones_dieta ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "cliente_id INTEGER NOT NULL REFERENCES clientes(id) ON DELETE CASCADE, "
+                + "nutricionista_id INTEGER NOT NULL REFERENCES nutricionistas(id) ON DELETE CASCADE, "
+                + "dieta_id INTEGER NOT NULL REFERENCES dietas(id) ON DELETE CASCADE, "
+                + "fecha_inicio TEXT NOT NULL, "
+                + "fecha_fin TEXT, "
+                + "estado TEXT NOT NULL DEFAULT 'vigente' CHECK (estado IN ('vigente','finalizada')), "
+                + "creada_en TEXT NOT NULL)");
+        // Un cliente solo tiene una dieta vigente
+        db.execSQL("CREATE UNIQUE INDEX asignacion_vigente_cliente ON asignaciones_dieta(cliente_id) "
+                + "WHERE estado = 'vigente'");
+        db.execSQL("CREATE TABLE diario_comidas ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "cliente_id INTEGER NOT NULL REFERENCES clientes(id) ON DELETE CASCADE, "
+                + "fecha TEXT NOT NULL, "
+                + "momento TEXT NOT NULL CHECK (momento IN ('Desayuno','Media mañana','Comida','Merienda','Cena','Otro')), "
+                + "alimentos TEXT NOT NULL, "
+                + "cantidades TEXT NOT NULL DEFAULT '', "
+                + "comentario TEXT NOT NULL DEFAULT '', "
+                + "creada_en TEXT NOT NULL)");
+        db.execSQL("CREATE TABLE cumplimiento_dieta ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "asignacion_id INTEGER NOT NULL REFERENCES asignaciones_dieta(id) ON DELETE CASCADE, "
+                + "comida_id INTEGER NOT NULL REFERENCES dieta_comidas(id) ON DELETE CASCADE, "
+                + "fecha TEXT NOT NULL, "
+                + "cumplida INTEGER NOT NULL DEFAULT 0 CHECK (cumplida IN (0,1)), "
+                + "comentario TEXT NOT NULL DEFAULT '', "
+                + "UNIQUE (asignacion_id, comida_id, fecha))");
+        db.execSQL("CREATE TABLE seguimientos_nutricion ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "cliente_id INTEGER NOT NULL REFERENCES clientes(id) ON DELETE CASCADE, "
+                + "nutricionista_id INTEGER NOT NULL REFERENCES nutricionistas(id) ON DELETE CASCADE, "
+                + "comentario TEXT NOT NULL, "
+                + "creado_en TEXT NOT NULL)");
+
+        // ---------- Retos y premios ----------
+        db.execSQL("CREATE TABLE recompensas ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "nombre TEXT NOT NULL, "
+                + "descripcion TEXT NOT NULL DEFAULT '', "
+                + "puntos INTEGER NOT NULL CHECK (puntos > 0), "
+                + "activa INTEGER NOT NULL DEFAULT 1 CHECK (activa IN (0,1)), "
+                + "creada_en TEXT NOT NULL)");
+        db.execSQL("CREATE TABLE canjes ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "cliente_id INTEGER NOT NULL REFERENCES clientes(id) ON DELETE CASCADE, "
+                + "recompensa_id INTEGER NOT NULL REFERENCES recompensas(id) ON DELETE CASCADE, "
+                + "puntos INTEGER NOT NULL, "
+                + "codigo TEXT NOT NULL UNIQUE, "
+                + "estado TEXT NOT NULL DEFAULT 'pendiente' CHECK (estado IN ('pendiente','entregado')), "
+                + "creado_en TEXT NOT NULL)");
         // reserva_id es UNIQUE: una reserva solo da puntos una vez
-        db.execSQL("CREATE TABLE movimientos_puntos (id INTEGER PRIMARY KEY AUTOINCREMENT, cliente_id INTEGER, "
-                + "reserva_id INTEGER UNIQUE, canje_id INTEGER, puntos INTEGER, motivo TEXT, fecha TEXT)");
-        db.execSQL("CREATE TABLE canjes (id INTEGER PRIMARY KEY AUTOINCREMENT, cliente_id INTEGER, recompensa_id INTEGER, "
-                + "puntos INTEGER, codigo TEXT UNIQUE, estado TEXT, creado_en TEXT)");
-        db.execSQL("CREATE TABLE recuperaciones (id INTEGER PRIMARY KEY AUTOINCREMENT, usuario_id INTEGER, codigo TEXT, "
-                + "usado INTEGER, creado_en TEXT)");
-        db.execSQL("CREATE TABLE configuracion (clave TEXT PRIMARY KEY, valor TEXT)");
+        db.execSQL("CREATE TABLE movimientos_puntos ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "cliente_id INTEGER NOT NULL REFERENCES clientes(id) ON DELETE CASCADE, "
+                + "reserva_id INTEGER UNIQUE REFERENCES reservas(id) ON DELETE SET NULL, "
+                + "canje_id INTEGER REFERENCES canjes(id) ON DELETE SET NULL, "
+                + "puntos INTEGER NOT NULL, "
+                + "motivo TEXT NOT NULL DEFAULT '', "
+                + "fecha TEXT NOT NULL)");
+
+        // ---------- Acceso ----------
+        db.execSQL("CREATE TABLE recuperaciones ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "usuario_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE, "
+                + "token TEXT NOT NULL UNIQUE, "
+                + "caduca_en INTEGER NOT NULL, " // milisegundos (ahora + 30 minutos)
+                + "usada INTEGER NOT NULL DEFAULT 0 CHECK (usada IN (0,1)), "
+                + "creada_en TEXT NOT NULL)");
+        db.execSQL("CREATE TABLE sesiones ("
+                + "token TEXT PRIMARY KEY, "
+                + "usuario_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE, "
+                + "creada_en TEXT NOT NULL, "
+                + "caduca_en INTEGER NOT NULL)"); // milisegundos (ahora + 30 días)
+        // Datos del centro que se ven en Configuración
+        db.execSQL("CREATE TABLE configuracion (clave TEXT PRIMARY KEY, valor TEXT NOT NULL)");
+
+        // Índices (los mismos que la web) para que las búsquedas vayan rápidas
+        db.execSQL("CREATE INDEX idx_clases_monitor ON clases(monitor_id)");
+        db.execSQL("CREATE INDEX idx_clases_sala ON clases(sala_id)");
+        db.execSQL("CREATE INDEX idx_reservas_cliente ON reservas(cliente_id)");
+        db.execSQL("CREATE INDEX idx_reservas_clase ON reservas(clase_id)");
+        db.execSQL("CREATE INDEX idx_espera_clase ON espera(clase_id)");
+        db.execSQL("CREATE INDEX idx_notificaciones_usuario ON notificaciones(usuario_id)");
+        db.execSQL("CREATE INDEX idx_movimientos_cliente ON movimientos_puntos(cliente_id)");
+        db.execSQL("CREATE INDEX idx_diario_cliente ON diario_comidas(cliente_id, fecha)");
     }
 
     // ------------------------------------------------------------------
@@ -111,6 +282,7 @@ public class DBHelper extends SQLiteOpenHelper {
         v.put("telefono", telefono);
         v.put("estado", estado);
         db.insert("usuarios", null, v);
+        db.execSQL("INSERT INTO user_roles (user_id, role) VALUES (?, ?)", new Object[]{id, rol});
     }
 
     // Quita las tildes para montar los correos (María -> maria)
@@ -343,9 +515,9 @@ public class DBHelper extends SQLiteOpenHelper {
 
         // ---- Datos del centro (pantalla Configuración)
         db.execSQL("INSERT INTO configuracion VALUES ('nombre', 'Centro deportivo Los Rizos')");
-        db.execSQL("INSERT INTO configuracion VALUES ('correo', 'avisoslosrizos@gmail.com')");
-        db.execSQL("INSERT INTO configuracion VALUES ('telefono', '976 123 456')");
-        db.execSQL("INSERT INTO configuracion VALUES ('horario', 'Lunes a viernes 07:00 - 22:00 · Fines de semana 09:00 - 14:00')");
+        db.execSQL("INSERT INTO configuracion VALUES ('correo', 'info@losrizos.com')");
+        db.execSQL("INSERT INTO configuracion VALUES ('telefono', '955 123 456')");
+        db.execSQL("INSERT INTO configuracion VALUES ('horario', '07:00 – 22:00')");
         db.execSQL("INSERT INTO configuracion VALUES ('semana', ?)", new Object[]{Utilidades.fechaDeDia(1)});
     }
 

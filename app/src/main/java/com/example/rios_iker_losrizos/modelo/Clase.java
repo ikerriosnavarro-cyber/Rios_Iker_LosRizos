@@ -6,9 +6,11 @@ public class Clase {
     public String horaInicio, horaFin, fecha;
 
     // Datos que se rellenan con JOIN para enseñarlos en pantalla
-    public String actividad, monitor, sala, imagen, nivel;
-    public int ocupadas;
+    public String actividad, monitor, sala, imagen, nivel, descripcion;
+    public int ocupadas, duracion;
 
     public int libres() { return Math.max(0, capacidad - ocupadas); }
     public boolean completa() { return libres() == 0; }
+    // Como en la web: quedan 1 o 2 plazas
+    public boolean ultimasPlazas() { return libres() > 0 && libres() <= 2; }
 }
