@@ -1,5 +1,6 @@
 package com.example.rios_iker_losrizos.bbdd;
 
+import java.util.Locale;
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
@@ -287,7 +288,7 @@ public class DBHelper extends SQLiteOpenHelper {
 
     // Quita las tildes para montar los correos (María -> maria)
     private String sinTildes(String s) {
-        return s.toLowerCase().replace("á", "a").replace("é", "e").replace("í", "i")
+        return s.toLowerCase(Locale.ROOT).replace("á", "a").replace("é", "e").replace("í", "i")
                 .replace("ó", "o").replace("ú", "u").replace("ñ", "n");
     }
 
@@ -316,7 +317,7 @@ public class DBHelper extends SQLiteOpenHelper {
                     i == 7 ? "inactivo" : "activo");
             db.execSQL("INSERT INTO monitores (id, usuario_id, especialidad, descripcion, horario) VALUES (?,?,?,?,?)",
                     new Object[]{i + 1, 10 + i, m[2],
-                            "Monitor especializado en " + m[2].toLowerCase() + " con amplia experiencia en clases dirigidas.", m[3]});
+                            "Monitor especializado en " + m[2].toLowerCase(Locale.ROOT) + " con amplia experiencia en clases dirigidas.", m[3]});
         }
 
         // ---- Clientes (30)

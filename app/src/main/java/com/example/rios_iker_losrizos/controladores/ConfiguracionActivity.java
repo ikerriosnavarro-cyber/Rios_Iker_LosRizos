@@ -1,5 +1,6 @@
 package com.example.rios_iker_losrizos.controladores;
 
+import java.util.Locale;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.EditText;
@@ -67,7 +68,7 @@ public class ConfiguracionActivity extends PanelActivity {
             }
             yo.nombre = etNombre.getText().toString().trim();
             yo.apellidos = etApellidos.getText().toString().trim();
-            yo.email = etEmail.getText().toString().trim().toLowerCase();
+            yo.email = etEmail.getText().toString().trim().toLowerCase(Locale.ROOT);
             yo.telefono = etTelefono.getText().toString().trim();
             String error = bd.actualizarDatosUsuario(yo);
             if (error != null) {

@@ -53,11 +53,11 @@ public class AdminInicioActivity extends PanelActivity {
         Utilidades.estadisticas(this, stats, new String[][]{
                 {getString(R.string.clientes), String.valueOf(bd.numero("SELECT COUNT(*) FROM clientes")), "", "100"},
                 {getString(R.string.monitores), String.valueOf(bd.numero("SELECT COUNT(*) FROM monitores")),
-                        getString(R.string.n_activos, bd.numero("SELECT COUNT(*) FROM monitores m JOIN usuarios u ON u.id = m.usuario_id WHERE u.estado = 'activo'")), ""},
+                        Utilidades.plural(this, R.plurals.n_activos, 1, bd.numero("SELECT COUNT(*) FROM monitores m JOIN usuarios u ON u.id = m.usuario_id WHERE u.estado = 'activo'")), ""},
                 {getString(R.string.actividades), String.valueOf(bd.numero("SELECT COUNT(*) FROM actividades")),
-                        getString(R.string.n_salas_disponibles, bd.numero("SELECT COUNT(*) FROM salas WHERE estado = 'activo'")), ""},
-                {getString(R.string.reservas_hoy), String.valueOf(reservasHoy), getString(R.string.sobre_n_plazas, plazasHoy), ""},
-                {getString(R.string.clases_hoy), String.valueOf(clasesHoy.size()), getString(R.string.n_completas, completasHoy), ""},
+                        Utilidades.plural(this, R.plurals.n_salas_disponibles, 1, bd.numero("SELECT COUNT(*) FROM salas WHERE estado = 'activo'")), ""},
+                {getString(R.string.reservas_hoy), String.valueOf(reservasHoy), Utilidades.plural(this, R.plurals.sobre_n_plazas, 1, plazasHoy), ""},
+                {getString(R.string.clases_hoy), String.valueOf(clasesHoy.size()), Utilidades.plural(this, R.plurals.n_completas, 1, completasHoy), ""},
                 {getString(R.string.ocupacion), ocupacion + "%", "", String.valueOf(ocupacion)},
         });
 

@@ -1,0 +1,747 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos de la app (en). Los mismos que el diccionario de idiomas de la web. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="abrir_enlace">Open link</string>
+    <string name="abrir_menu">Open menu</string>
+    <string name="aceptar">Accept</string>
+    <string name="aceptar_cliente">Accept client</string>
+    <string name="aceptar_cliente_desc">%1$s wants you to follow their nutrition. Accept the request?</string>
+    <string name="activa">Active</string>
+    <string name="activar">Activate</string>
+    <string name="actividad">Activity</string>
+    <string name="actividad_desc">Define the activity: name, photo, duration, places and level.</string>
+    <string name="actividad_favorita">Favourite activity</string>
+    <string name="actividad_reciente">Recent activity</string>
+    <string name="actividades">Activities</string>
+    <string name="actividades_deportivas">Sports activities</string>
+    <string name="actividades_mas_reservadas">Most booked activities</string>
+    <string name="actividades_populares">Popular activities</string>
+    <string name="activo">Active</string>
+    <string name="activos">Active</string>
+    <string name="ahora_mismo">Just now</string>
+    <string name="alimentos">Food</string>
+    <string name="alta_fecha">Joined: %1$s</string>
+    <string name="altas_acumuladas">Cumulative sign-ups in %1$s</string>
+    <string name="altas_registradas">Registered sign-ups</string>
+    <string name="alumnos_de_hoy">Today\'s students</string>
+    <string name="anadir">Add</string>
+    <string name="anadir_comida">Add meal</string>
+    <string name="anadir_comida_mas">+ Add meal</string>
+    <string name="anadir_diario">Add to diary</string>
+    <string name="anotaciones_hoy">Today\'s entries</string>
+    <string name="apellidos">Surname</string>
+    <plurals name="apuntado_en_n">
+        <item quantity="one">You are on %1$d waiting list</item>
+        <item quantity="other">You are on %1$d waiting lists</item>
+    </plurals>
+    <string name="apuntarme_espera">Join the waiting list</string>
+    <string name="archivada">Archived</string>
+    <string name="archivar">Archive</string>
+    <string name="asignar_cliente">Assign client</string>
+    <string name="asignar_dieta">Assign diet</string>
+    <string name="asignar_dieta_a">Assign diet to %1$s</string>
+    <string name="asignar_plan">Assign plan</string>
+    <string name="asignar_plan_desc">Choose a client and a nutritionist to link them.</string>
+    <string name="asistencia">Attendance</string>
+    <string name="aun_sin_datos">No data yet</string>
+    <string name="ausente">Absent</string>
+    <string name="avisos_admin">Centre notices</string>
+    <string name="ayuda_capacidad_clase">It cannot exceed the room capacity.</string>
+    <string name="ayuda_capacidad_sala">Between 1 and 200 people.</string>
+    <string name="ayuda_nombre_sala">Letters and, at most, one number at the end (Room 1).</string>
+    <string name="ayuda_password">At least 6 characters, a capital letter and a number.</string>
+    <string name="ayuda_password_larga">At least 6 characters, with at least one capital letter and one number.</string>
+    <string name="ayuda_telefono">9 digits, starting with 6, 7, 8 or 9.</string>
+    <string name="buscar_actividad">Search activity…</string>
+    <string name="buscar_alumno">Search student…</string>
+    <string name="buscar_cliente_correo">Search client or email…</string>
+    <string name="buscar_cliente_largo">Search by name, surname or email…</string>
+    <string name="buscar_codigo">Search by code…</string>
+    <string name="buscar_monitor_largo">Search by name, speciality or email…</string>
+    <string name="cambiar_contrasena">Change password</string>
+    <string name="cambiar_dieta">Change diet</string>
+    <string name="cambiar_estado">Change status</string>
+    <string name="cancelaciones">Cancellations</string>
+    <string name="canceladas">Cancelled</string>
+    <string name="cancelar">Cancel</string>
+    <string name="cancelar_reserva">Cancel booking</string>
+    <string name="cancelar_reserva_desc">Your place will be freed for someone else.</string>
+    <string name="cancelar_reserva_pregunta">Cancel the booking?</string>
+    <string name="canjear">Redeem</string>
+    <plurals name="canjear_desc">
+        <item quantity="one">You are going to redeem “%1$s” for %2$d point.</item>
+        <item quantity="other">You are going to redeem “%1$s” for %2$d points.</item>
+    </plurals>
+    <string name="canjear_pregunta">Redeem the reward?</string>
+    <string name="canjes">Redemptions</string>
+    <string name="cantidad">Amount</string>
+    <string name="capacidad">Capacity</string>
+    <string name="capacidad_maxima">Maximum capacity</string>
+    <string name="carga">Load</string>
+    <string name="cena">Dinner</string>
+    <string name="centro_gestion">Sports centre · Management</string>
+    <string name="cerrada">Closed</string>
+    <string name="cerrar">Close</string>
+    <string name="cerrar_sesion">Log out</string>
+    <string name="clase_completada">Class completed</string>
+    <string name="clase_desc">Choose the activity, instructor, room, day and time.</string>
+    <string name="clase_pasada">Class already started</string>
+    <string name="clases">Classes</string>
+    <string name="clases_de_hoy">Today\'s classes</string>
+    <string name="clases_disponibles">Available classes</string>
+    <string name="clases_hoy">Classes today</string>
+    <string name="clases_semanales">Weekly classes</string>
+    <string name="cliente_desde">Client since %1$s</string>
+    <plurals name="cliente_saludo">
+        <item quantity="one">%1$s, you have %2$d active booking.</item>
+        <item quantity="other">%1$s, you have %2$d active bookings.</item>
+    </plurals>
+    <string name="clientes">Clients</string>
+    <string name="clientes_activos">Active clients</string>
+    <string name="clientes_con_dieta">Clients with a diet</string>
+    <string name="clientes_nuevos_mes">New clients per month</string>
+    <string name="codigo_recuperacion">Recovery code</string>
+    <string name="comentario">Comment</string>
+    <string name="comentario_seguimiento">Write a comment for the client…</string>
+    <string name="comentarios_nutri">Nutritionist\'s comments</string>
+    <string name="comida">Lunch</string>
+    <string name="completa">Full</string>
+    <string name="completa_mayus">FULL</string>
+    <string name="configuracion">Settings</string>
+    <string name="confirmadas">Confirmed</string>
+    <string name="confirmar_contrasena">Confirm password</string>
+    <string name="confirmar_contrasena_nueva">Confirm new password</string>
+    <string name="confirmar_nueva_contrasena">Confirm new password</string>
+    <string name="confirmar_reserva">Confirm booking</string>
+    <string name="contrasena">Password</string>
+    <string name="contrasena_actual">Current password</string>
+    <string name="contrasena_nueva">New password</string>
+    <string name="correo">Email</string>
+    <string name="correo_contacto">Contact email</string>
+    <string name="correo_electronico">Email</string>
+    <string name="correo_simulado">Email sent (simulated)</string>
+    <string name="correo_simulado_texto">As the app does not send real emails, here is the message %1$s would receive:\n\nYour code to reset the password is %2$s. It expires in 1 hour.</string>
+    <string name="crea_dieta_antes">First create a diet in the Diets section.</string>
+    <string name="crear_cuenta">Create account</string>
+    <string name="crear_dieta">Create diet</string>
+    <string name="cualquier_fecha">Any date</string>
+    <string name="cuentas_demo">Test accounts (tap one to use it)</string>
+    <string name="cumplimiento_medio">Average compliance</string>
+    <string name="cumplimiento_plan">Plan compliance</string>
+    <string name="dashboard">Dashboard</string>
+    <string name="dato_actividad">Activity: %1$s</string>
+    <string name="dato_alta">Joined: %1$s</string>
+    <string name="dato_correo">Email: %1$s</string>
+    <string name="dato_estado">Status: %1$s</string>
+    <string name="dato_fecha">Date: %1$s</string>
+    <string name="dato_hora">Time: %1$s</string>
+    <string name="dato_monitor">Instructor: %1$s</string>
+    <string name="dato_nacimiento">Birth: %1$s</string>
+    <string name="dato_puntos">Points: %1$d</string>
+    <string name="dato_reservas_activas">Active bookings: %1$d</string>
+    <string name="dato_sala">Room: %1$s</string>
+    <string name="dato_telefono">Phone: %1$s</string>
+    <string name="datos_centro">Centre details</string>
+    <string name="datos_centro_desc">General information about the gym.</string>
+    <string name="datos_demo">Demo data</string>
+    <string name="datos_demo_desc">Restore the database as it was when the app was installed, with the sample data.</string>
+    <string name="datos_usuario_desc">Fill in the details. Fields with errors are marked in red.</string>
+    <string name="desactivar">Deactivate</string>
+    <string name="desayuno">Breakfast</string>
+    <string name="descripcion">Description</string>
+    <string name="desde_fecha">Since %1$s</string>
+    <string name="desde_hora">From %1$s</string>
+    <string name="dia">Day</string>
+    <string name="diario_comidas">Food diary</string>
+    <string name="diario_desc">Write down what you eat every day</string>
+    <string name="dias_sin_anotar" tools:ignore="PluralsCandidate">%1$d days without entries</string>
+    <string name="dieta_vigente">Current diet</string>
+    <string name="dietas">Diets</string>
+    <string name="dietas_activas">Active diets</string>
+    <string name="dietas_desc">Create plans and assign them to your clients.</string>
+    <string name="disponibilidad">Availability</string>
+    <string name="disponibilidad_desc">Your free and busy hours this week</string>
+    <string name="disponible">Available</string>
+    <string name="distribucion_global">Overall distribution</string>
+    <string name="duracion_minutos">Duration (minutes)</string>
+    <string name="editar">Edit</string>
+    <string name="editar_actividad">Edit activity</string>
+    <string name="editar_cliente">Edit client</string>
+    <string name="editar_comida">Edit meal</string>
+    <string name="editar_dieta">Edit diet</string>
+    <string name="editar_horario">Edit schedule</string>
+    <string name="editar_monitor">Edit instructor</string>
+    <string name="editar_perfil">Edit profile</string>
+    <string name="editar_recompensa">Edit reward</string>
+    <string name="editar_sala">Edit room</string>
+    <string name="ejemplo_correo">name@email.com</string>
+    <string name="ejemplo_correo_centro">you@losrizos.com</string>
+    <string name="ejemplo_password">E.g. Rizos2025</string>
+    <string name="el_colegiado">The licence number</string>
+    <string name="el_equipamiento">The equipment</string>
+    <string name="el_nombre">The name</string>
+    <string name="el_objetivo">The goal</string>
+    <string name="elige_cliente_plan">Choose a client and a plan.</string>
+    <string name="elige_nutricionista">Choose a nutritionist and ask them to follow you.</string>
+    <string name="eliminar">Delete</string>
+    <string name="eliminar_actividad_desc">Its classes and bookings will also be deleted.</string>
+    <string name="eliminar_actividad_pregunta">Delete the activity?</string>
+    <string name="eliminar_anotacion">Delete the entry?</string>
+    <string name="eliminar_clase_desc">Its bookings will also be deleted.</string>
+    <string name="eliminar_clase_pregunta">Delete the schedule?</string>
+    <string name="eliminar_cliente_desc">Their bookings, points and nutrition data will be deleted.</string>
+    <string name="eliminar_cliente_pregunta">Delete the client?</string>
+    <string name="eliminar_comida">Delete the meal?</string>
+    <string name="eliminar_monitor_desc">Their classes and availability will also be deleted.</string>
+    <string name="eliminar_monitor_pregunta">Delete the instructor?</string>
+    <string name="eliminar_nutri_desc">Their diets and linked clients will also be deleted.</string>
+    <string name="eliminar_nutri_pregunta">Delete the nutritionist?</string>
+    <string name="eliminar_sala_desc">The classes in this room will also be deleted.</string>
+    <string name="eliminar_sala_pregunta">Delete the room?</string>
+    <string name="en_lista_espera">On the waiting list</string>
+    <string name="ensena_codigo">Show the code at reception</string>
+    <string name="entregado">Delivered</string>
+    <string name="entregar_desc">Redemption %1$s by %2$s will be marked as delivered.</string>
+    <string name="enviar_enlace">Send link</string>
+    <string name="equipamiento">Equipment</string>
+    <string name="err_actividad_repetida">An activity with that name already exists.</string>
+    <string name="err_clase_completa">The class is full.</string>
+    <string name="err_clase_no_existe">The class does not exist.</string>
+    <string name="err_clase_pasada">That class has already started: it cannot be booked.</string>
+    <string name="err_colegiado_duplicado">That licence number is already registered.</string>
+    <string name="err_correo_no_existe">There is no account with that email.</string>
+    <string name="err_email_duplicado">An account with that email already exists.</string>
+    <string name="err_enlace_caducado">The code has expired. Ask for a new one.</string>
+    <string name="err_enlace_invalido">The code is not valid.</string>
+    <string name="err_enlace_usado">That code has already been used.</string>
+    <string name="err_faltan_datos_horario">Active activities, instructors or rooms are missing to create schedules.</string>
+    <string name="err_login">Wrong email or password, or the account is deactivated.</string>
+    <string name="err_login_vacio">Enter your email and password.</string>
+    <string name="err_monitor_ocupado">The instructor already has another class at that time.</string>
+    <string name="err_password_actual">The current password is incorrect.</string>
+    <string name="err_reserva_no_existe">The booking doesn\'t exist.</string>
+    <string name="err_sala_ocupada">The room is already busy at that time.</string>
+    <string name="err_sala_repetida">A room with that name already exists.</string>
+    <string name="err_sin_puntos">Not enough points.</string>
+    <string name="err_ya_en_espera">You\'re already on this class\'s waiting list.</string>
+    <string name="err_ya_reservada">You have already booked this class.</string>
+    <string name="especialidad">Speciality</string>
+    <string name="estadisticas">Statistics</string>
+    <string name="estado">Status</string>
+    <string name="estado_asistio">Attended</string>
+    <string name="estado_cancelada">Cancelled</string>
+    <string name="estado_confirmada">Confirmed</string>
+    <string name="estado_no_asistio">Did not attend</string>
+    <string name="estado_reservas">Booking status</string>
+    <string name="evolucion_clientes">Client growth</string>
+    <string name="explicacion_puntos">Earn 10 points for every class you attend.</string>
+    <string name="fecha">Date</string>
+    <string name="fecha_alta">Sign-up date</string>
+    <string name="fecha_nacimiento">Date of birth</string>
+    <string name="foto_actividad">Activity photo</string>
+    <string name="foto_centro">Photo of the sports centre</string>
+    <string name="gestion_deportiva">Sports management</string>
+    <string name="gestionar">Manage</string>
+    <string name="gestionar_horarios">Manage schedules</string>
+    <string name="guardar">Save</string>
+    <string name="guardar_actividad">Save activity</string>
+    <string name="guardar_cambios">Save changes</string>
+    <string name="guardar_cliente">Save client</string>
+    <string name="guardar_contrasena">Save password</string>
+    <string name="guardar_horario">Save schedule</string>
+    <string name="guardar_monitor">Save instructor</string>
+    <string name="guardar_sala">Save room</string>
+    <string name="hace_d">%1$d d ago</string>
+    <string name="hace_h">%1$d h ago</string>
+    <string name="hace_min">%1$d min ago</string>
+    <string name="historial">History</string>
+    <string name="hola_nombre">Hi, %1$s!</string>
+    <string name="hora_inicio">Start time</string>
+    <string name="hora_libre">Free</string>
+    <string name="hora_ocupada">Busy</string>
+    <string name="horario">Schedule</string>
+    <string name="horario_apertura">Opening hours</string>
+    <string name="horarios">Timetables</string>
+    <string name="horarios_centro">Centre timetable</string>
+    <string name="horarios_centro_desc">All classes of the week</string>
+    <string name="horarios_demanda">Busiest times</string>
+    <string name="horarios_desc">Schedule the week\'s classes.</string>
+    <string name="horas_libres">Free hours</string>
+    <string name="horas_ocupadas">Busy hours</string>
+    <string name="horas_semanales">Weekly hours</string>
+    <string name="hoy">Today</string>
+    <string name="hoy_sin_clases">You have no classes booked today.</string>
+    <string name="hoy_sin_clases_monitor">You have no classes today.</string>
+    <string name="idioma">Language</string>
+    <string name="imagen">Image</string>
+    <string name="inactiva">Inactive</string>
+    <string name="inactivo">Inactive</string>
+    <string name="inactivos">Inactive</string>
+    <string name="indicaciones">Instructions</string>
+    <string name="indicadores_centro">Centre indicators</string>
+    <string name="iniciar_sesion">Log in</string>
+    <string name="inicio">Home</string>
+    <string name="introduce_credenciales">Enter your login details</string>
+    <string name="ir_iniciar_sesion">Go to login</string>
+    <string name="la_descripcion">The description</string>
+    <string name="la_especialidad">The speciality</string>
+    <string name="la_presentacion">The introduction</string>
+    <string name="la_ubicacion">The location</string>
+    <string name="libres_de" tools:ignore="PluralsCandidate">%1$d free of %2$d</string>
+    <string name="limpiar_filtros">Clear filters</string>
+    <string name="lista_espera">Waiting list</string>
+    <string name="login_retos">Challenges and rewards for clients: earn points with every class.</string>
+    <string name="login_texto">Group classes, qualified instructors and equipped rooms. Manage your bookings, timetables and challenges from one panel.</string>
+    <string name="login_titular">Train, book and progress with us</string>
+    <string name="los_alimentos">The food</string>
+    <string name="marca_cumplidas">Tick the meals you have followed</string>
+    <string name="marcar_entregado">Mark delivered</string>
+    <string name="marcar_leidas">Mark all as read</string>
+    <string name="media_manana">Mid-morning</string>
+    <string name="media_semanal">Weekly average</string>
+    <string name="merienda">Snack</string>
+    <string name="mi_cuenta">My account</string>
+    <string name="mi_dieta">My diet</string>
+    <string name="mi_horario">My timetable</string>
+    <string name="mi_nutricionista">My nutritionist</string>
+    <string name="mi_perfil">My profile</string>
+    <string name="min_plazas_nivel" tools:ignore="PluralsCandidate">%1$d min · %2$d places · %3$s</string>
+    <string name="minimo_15">At least 15 characters.</string>
+    <string name="minimo_20">At least 20 characters.</string>
+    <string name="mis_alumnos">My students</string>
+    <string name="mis_canjes">My redemptions</string>
+    <string name="mis_clases">My classes</string>
+    <string name="mis_clases_de_hoy">My classes today</string>
+    <string name="mis_clientes">My clients</string>
+    <string name="mis_proximas_clases">My upcoming classes</string>
+    <string name="mis_reservas">My bookings</string>
+    <string name="momento">Meal time</string>
+    <string name="monitor">Instructor</string>
+    <string name="monitor_de">%1$s instructor</string>
+    <string name="monitor_dos_puntos">Instructor: %1$s</string>
+    <plurals name="monitor_saludo">
+        <item quantity="one">%1$s instructor · %2$s · %3$d class today</item>
+        <item quantity="other">%1$s instructor · %2$s · %3$d classes today</item>
+    </plurals>
+    <string name="monitores">Instructors</string>
+    <plurals name="n_actividades_catalogo">
+        <item quantity="one">%1$d activity in the catalogue</item>
+        <item quantity="other">%1$d activities in the catalogue</item>
+    </plurals>
+    <plurals name="n_activos">
+        <item quantity="one">%1$d active</item>
+        <item quantity="other">%1$d active</item>
+    </plurals>
+    <string name="n_alumnos" tools:ignore="PluralsCandidate">%1$d/%2$d students</string>
+    <string name="n_alumnos_de" tools:ignore="PluralsCandidate">%1$d/%2$d students</string>
+    <plurals name="n_alumnos_inscritos">
+        <item quantity="one">%1$d student enrolled in your classes</item>
+        <item quantity="other">%1$d students enrolled in your classes</item>
+    </plurals>
+    <plurals name="n_asistencias">
+        <item quantity="one">%1$d attendance</item>
+        <item quantity="other">%1$d attendances</item>
+    </plurals>
+    <plurals name="n_canjes_pendientes">
+        <item quantity="one">%1$d redemption · %2$d pending</item>
+        <item quantity="other">%1$d redemptions · %2$d pending</item>
+    </plurals>
+    <plurals name="n_clases">
+        <item quantity="one">%1$d class</item>
+        <item quantity="other">%1$d classes</item>
+    </plurals>
+    <plurals name="n_clases_asignadas">
+        <item quantity="one">%1$d class assigned this week</item>
+        <item quantity="other">%1$d classes assigned this week</item>
+    </plurals>
+    <string name="n_clases_horas" tools:ignore="PluralsCandidate">%1$d classes · %2$s hours</string>
+    <plurals name="n_clases_programadas">
+        <item quantity="one">%1$d scheduled class</item>
+        <item quantity="other">%1$d scheduled classes</item>
+    </plurals>
+    <plurals name="n_clases_semana">
+        <item quantity="one">%1$d class this week</item>
+        <item quantity="other">%1$d classes this week</item>
+    </plurals>
+    <plurals name="n_clientes_activos">
+        <item quantity="one">%1$d active client</item>
+        <item quantity="other">%1$d active clients</item>
+    </plurals>
+    <plurals name="n_clientes_registrados">
+        <item quantity="one">%1$d registered client</item>
+        <item quantity="other">%1$d registered clients</item>
+    </plurals>
+    <plurals name="n_comidas">
+        <item quantity="one">%1$d meal</item>
+        <item quantity="other">%1$d meals</item>
+    </plurals>
+    <plurals name="n_comidas_clientes">
+        <item quantity="one">%1$d meals · %2$d client</item>
+        <item quantity="other">%1$d meals · %2$d clients</item>
+    </plurals>
+    <plurals name="n_completas">
+        <item quantity="one">%1$d full</item>
+        <item quantity="other">%1$d full</item>
+    </plurals>
+    <string name="n_en_semana">%1$d in the week</string>
+    <plurals name="n_espacios">
+        <item quantity="one">%1$d space</item>
+        <item quantity="other">%1$d spaces</item>
+    </plurals>
+    <plurals name="n_monitores_plantilla">
+        <item quantity="one">%1$d instructor on staff</item>
+        <item quantity="other">%1$d instructors on staff</item>
+    </plurals>
+    <plurals name="n_plazas">
+        <item quantity="one">%1$d place</item>
+        <item quantity="other">%1$d places</item>
+    </plurals>
+    <plurals name="n_profesionales">
+        <item quantity="one">%1$d professional</item>
+        <item quantity="other">%1$d professionals</item>
+    </plurals>
+    <plurals name="n_puntos">
+        <item quantity="one">%1$d point</item>
+        <item quantity="other">%1$d points</item>
+    </plurals>
+    <plurals name="n_recompensas">
+        <item quantity="one">%1$d reward</item>
+        <item quantity="other">%1$d rewards</item>
+    </plurals>
+    <plurals name="n_reservas">
+        <item quantity="one">%1$d booking</item>
+        <item quantity="other">%1$d bookings</item>
+    </plurals>
+    <plurals name="n_reservas_encontradas">
+        <item quantity="one">%1$d of %2$d booking</item>
+        <item quantity="other">%1$d of %2$d bookings</item>
+    </plurals>
+    <plurals name="n_salas_disponibles">
+        <item quantity="one">%1$d room available</item>
+        <item quantity="other">%1$d rooms available</item>
+    </plurals>
+    <string name="n_sin_leer" tools:ignore="PluralsCandidate">%1$d unread</string>
+    <plurals name="n_solicitudes">
+        <item quantity="one">%1$d request</item>
+        <item quantity="other">%1$d requests</item>
+    </plurals>
+    <plurals name="n_vinculaciones">
+        <item quantity="one">%1$d linked client</item>
+        <item quantity="other">%1$d linked clients</item>
+    </plurals>
+    <string name="nac_fecha">Born %1$s</string>
+    <string name="necesitan_revision">Need review</string>
+    <string name="nivel">Level</string>
+    <string name="no_deshacer">This action cannot be undone.</string>
+    <string name="no_dos_clases">An instructor cannot teach two classes at the same time.</string>
+    <string name="nombre">Name</string>
+    <string name="nombre_centro">Centre name</string>
+    <string name="notificaciones">Notifications</string>
+    <string name="nueva">New</string>
+    <string name="nueva_actividad">New activity</string>
+    <string name="nueva_actividad_mas">+ New activity</string>
+    <string name="nueva_contrasena">New password</string>
+    <string name="nueva_contrasena_opcional">New password (leave empty to keep it)</string>
+    <string name="nueva_dieta">New diet</string>
+    <string name="nueva_dieta_mas">+ New diet</string>
+    <string name="nueva_mas">+ New</string>
+    <string name="nueva_recompensa">New reward</string>
+    <string name="nueva_sala">New room</string>
+    <string name="nueva_sala_mas">+ New room</string>
+    <string name="nuevo_cliente">New client</string>
+    <string name="nuevo_cliente_mas">+ New client</string>
+    <string name="nuevo_horario">New schedule</string>
+    <string name="nuevo_horario_mas">+ New schedule</string>
+    <string name="nuevo_monitor">New instructor</string>
+    <string name="nuevo_monitor_mas">+ New instructor</string>
+    <string name="numero_colegiado">Registration number</string>
+    <string name="nutri_colegiado">%1$s · Licence %2$s</string>
+    <string name="nutricion">Nutrition</string>
+    <string name="nutricion_deportiva">Sports nutrition</string>
+    <string name="nutricion_desc">Your nutritionist, your diet and your diary</string>
+    <string name="nutricionistas">Nutritionists</string>
+    <string name="objetivo">Goal</string>
+    <string name="observaciones">Notes</string>
+    <string name="ocupacion">Occupancy</string>
+    <string name="ocupacion_actividades">Occupancy by activity</string>
+    <string name="ocupacion_media">Average occupancy</string>
+    <string name="ocupado_con">Busy with %1$s</string>
+    <string name="ok_actividad_creada">Activity created</string>
+    <string name="ok_actividad_eliminada">Activity deleted</string>
+    <string name="ok_actividad_guardada">Activity saved</string>
+    <string name="ok_anotacion_eliminada">Entry deleted</string>
+    <string name="ok_ausente">%1$s marked as absent</string>
+    <string name="ok_cancelada">Booking cancelled</string>
+    <string name="ok_cancelada_espera">Booking cancelled. The place goes to the first person on the waiting list.</string>
+    <string name="ok_canje">Your redemption code is %1$s. Show it at reception to collect the reward.</string>
+    <string name="ok_cliente_aceptado">Client accepted</string>
+    <string name="ok_cliente_activado">Account activated</string>
+    <string name="ok_cliente_asignado">%1$s assigned to %2$s</string>
+    <string name="ok_cliente_creado">Client created</string>
+    <string name="ok_cliente_desactivado">Account deactivated</string>
+    <string name="ok_cliente_eliminado">Client deleted</string>
+    <string name="ok_cliente_guardado">Client saved</string>
+    <string name="ok_comentario">Comment sent</string>
+    <string name="ok_comida_anadida">Meal added</string>
+    <string name="ok_comida_cumplida">Meal marked as done</string>
+    <string name="ok_comida_desmarcada">Meal unticked</string>
+    <string name="ok_comida_eliminada">Meal deleted</string>
+    <string name="ok_comida_guardada">Meal saved</string>
+    <string name="ok_comida_registrada">Meal recorded in the diary</string>
+    <string name="ok_cuenta_creada">Account created. You can now sign in.</string>
+    <string name="ok_dieta_asignada">Diet assigned</string>
+    <string name="ok_dieta_creada">Diet created</string>
+    <string name="ok_dieta_guardada">Diet saved</string>
+    <string name="ok_en_espera">Class full: you have been added to the waiting list (position %1$d).</string>
+    <string name="ok_entregado">Reward marked as delivered</string>
+    <string name="ok_estado">Status updated</string>
+    <string name="ok_horario_creado">Schedule created</string>
+    <string name="ok_horario_eliminado">Schedule deleted</string>
+    <string name="ok_horario_guardado">Schedule saved</string>
+    <string name="ok_leidas">Notifications marked as read</string>
+    <string name="ok_monitor_creado">Instructor created</string>
+    <string name="ok_monitor_eliminado">Instructor deleted</string>
+    <string name="ok_monitor_guardado">Instructor saved</string>
+    <string name="ok_nutri_eliminado">Nutritionist deleted</string>
+    <string name="ok_password_actualizada">Password updated</string>
+    <string name="ok_password_cambiada">Password changed. You can now sign in.</string>
+    <string name="ok_password_cambiada_larga">Your password has been changed. You can now sign in with the new one.</string>
+    <string name="ok_perfil">Profile updated</string>
+    <string name="ok_plan_asignado">Plan assigned</string>
+    <string name="ok_presente">%1$s marked as present</string>
+    <string name="ok_recompensa">Reward saved</string>
+    <string name="ok_reserva">Booking confirmed: %1$s</string>
+    <string name="ok_reserva_marcada">Booking marked as “%1$s”</string>
+    <string name="ok_restablecido">Data restored</string>
+    <string name="ok_sala_creada">Room created</string>
+    <string name="ok_sala_eliminada">Room deleted</string>
+    <string name="ok_sala_guardada">Room saved</string>
+    <string name="ok_salir_espera">You have left the waiting list</string>
+    <string name="ok_solicitud">Request sent</string>
+    <string name="olvido_password">Forgot your password?</string>
+    <string name="operativa">Operational</string>
+    <string name="otro">Other</string>
+    <string name="panel_de">%1$s panel</string>
+    <string name="pendiente">Pending</string>
+    <string name="planta_baja">Ground floor</string>
+    <plurals name="plazas_libres">
+        <item quantity="one">%1$d place left</item>
+        <item quantity="other">%1$d places left</item>
+    </plurals>
+    <string name="plazas_ubicacion" tools:ignore="PluralsCandidate">%1$d places · %2$s</string>
+    <string name="porcentaje_ocupadas" formatted="false">% of places taken</string>
+    <string name="porcentaje_semanal">%1$d %% this week</string>
+    <string name="posicion_de">Position %1$d of %2$d</string>
+    <string name="posicion_n">Position %1$d</string>
+    <string name="premio_canjeado">Reward redeemed</string>
+    <string name="premios">Rewards</string>
+    <string name="presentacion">About me</string>
+    <string name="presente">Present</string>
+    <string name="proxima_clase">Next class</string>
+    <string name="proxima_hora_libre">Next free hour</string>
+    <string name="proxima_reserva">Next booking</string>
+    <string name="proximas">Upcoming</string>
+    <string name="proximas_historial" tools:ignore="PluralsCandidate">%1$d upcoming · %2$d in history</string>
+    <string name="puntos">Points</string>
+    <string name="quieres_reservar">Do you want to book this class?</string>
+    <string name="recompensas">Rewards</string>
+    <string name="recuperar_explicacion">Enter your email and we will send you a code to create a new password.</string>
+    <string name="recuperar_password">Recover password</string>
+    <string name="recuperar_texto">Enter the code we sent you and choose a new password.</string>
+    <string name="registrar_comida">Record meal</string>
+    <string name="registrar_comida_titulo">Record a meal</string>
+    <string name="registro_nutri">Nutritionist sign-up</string>
+    <string name="registro_nutri_texto">Create your nutritionist account to follow the centre\'s clients.</string>
+    <string name="reserva_ya_cancelada">This booking is already cancelled.</string>
+    <string name="reservada">Booked</string>
+    <string name="reservar_clase">Book class</string>
+    <string name="reservar_mayus">BOOK</string>
+    <string name="reservas">Bookings</string>
+    <string name="reservas_acumuladas">Total bookings</string>
+    <string name="reservas_confirmadas">Confirmed bookings</string>
+    <string name="reservas_dia">Bookings per day</string>
+    <string name="reservas_este_mes">Bookings this month</string>
+    <string name="reservas_hoy">Bookings today</string>
+    <string name="reservas_por_dia">Bookings per day</string>
+    <string name="reservas_por_franja">Bookings by time slot</string>
+    <string name="reservas_semana">This week\'s bookings</string>
+    <string name="reservas_semana_stat">Bookings this week</string>
+    <string name="reservas_totales">Total bookings</string>
+    <string name="restablecer">Restore</string>
+    <string name="restablecer_datos">Restore sample data</string>
+    <string name="restablecer_desc">Everything you have changed will be deleted and the sample data will be loaded again.</string>
+    <string name="restablecer_password">Reset password</string>
+    <string name="restablecer_pregunta">Restore the data?</string>
+    <string name="resumen_centro">Users: %1$d\nClasses: %2$d\nRooms: %3$d</string>
+    <string name="revisa_campos">Check the fields marked in red.</string>
+    <string name="revisa_datos">Check the details.</string>
+    <string name="rol_admin">Administrator</string>
+    <string name="rol_cliente">Client</string>
+    <string name="rol_monitor">Instructor</string>
+    <string name="rol_nutri">Nutritionist</string>
+    <string name="sala">Room</string>
+    <string name="sala_desc">Define the space: name, capacity, location and equipment.</string>
+    <string name="sala_dos_puntos">Room: %1$s</string>
+    <string name="salas">Rooms</string>
+    <string name="salir">Leave</string>
+    <string name="salir_espera_desc">You will lose your place on the list.</string>
+    <string name="salir_espera_pregunta">Leave the waiting list?</string>
+    <string name="salir_lista">Leave the list</string>
+    <string name="salir_texto">Are you sure you want to sign out?</string>
+    <string name="seguimiento">Follow-up</string>
+    <string name="seguimiento_desc">How your clients follow their diet</string>
+    <string name="seguro_cancelar">Are you sure you want to cancel?</string>
+    <string name="seguro_cancelar_desc">The booking will be cancelled and the place freed.</string>
+    <string name="selecciona_cliente">Choose a client</string>
+    <string name="selecciona_especialidad">Choose a speciality</string>
+    <string name="selecciona_especialidad_punto">Choose a speciality.</string>
+    <string name="selecciona_horario">Choose a schedule</string>
+    <string name="selecciona_horario_punto">Choose a schedule.</string>
+    <string name="selecciona_plan">Choose a plan</string>
+    <string name="semana_en_curso">Current week</string>
+    <string name="si_cancelar">Yes, cancel</string>
+    <string name="siguiente_premio_dos_puntos">Next reward: %1$s</string>
+    <plurals name="siguiente_premio_faltan">
+        <item quantity="one">Next reward: %1$s (%2$d point to go)</item>
+        <item quantity="other">Next reward: %1$s (%2$d points to go)</item>
+    </plurals>
+    <string name="sin_actividades">There are no activities.</string>
+    <string name="sin_alumnos_busqueda">No students match that search.</string>
+    <string name="sin_alumnos_clase">Nobody has booked this class yet.</string>
+    <string name="sin_anotaciones">No entries.</string>
+    <string name="sin_canjes">You have not redeemed any reward yet.</string>
+    <string name="sin_canjes_admin">No redemptions.</string>
+    <string name="sin_clases">There are no classes.</string>
+    <string name="sin_clases_filtros">No classes match those filters.</string>
+    <string name="sin_clases_monitor">You have no classes assigned.</string>
+    <string name="sin_clases_pendientes">No upcoming classes</string>
+    <string name="sin_clientes_busqueda">No clients match that search.</string>
+    <string name="sin_clientes_seguir">You have no clients to follow yet.</string>
+    <string name="sin_clientes_vinculados">You have no linked clients yet.</string>
+    <string name="sin_comentarios">No comments yet.</string>
+    <string name="sin_comidas">This diet has no meals yet.</string>
+    <string name="sin_diario">You have not recorded any meal yet.</string>
+    <string name="sin_diario_etiqueta">No diary</string>
+    <string name="sin_dieta">Your nutritionist hasn\'t assigned you a diet yet.</string>
+    <string name="sin_dieta_asignada">No diet assigned</string>
+    <string name="sin_dieta_vigente">No current diet</string>
+    <string name="sin_dietas">You have not created any diet yet.</string>
+    <string name="sin_espera">You\'re not on any waiting list.</string>
+    <string name="sin_historial">No past bookings yet.</string>
+    <string name="sin_monitores_busqueda">No instructors match that search.</string>
+    <string name="sin_notificaciones">You have no notifications.</string>
+    <string name="sin_nutris">There are no nutritionists.</string>
+    <string name="sin_puntos">You have not earned any points yet.</string>
+    <string name="sin_recompensas">There are no rewards.</string>
+    <string name="sin_reservas_filtros">There are no bookings.</string>
+    <string name="sin_reservas_primera">You have no bookings yet. Book your first class!</string>
+    <string name="sin_reservas_proximas">No upcoming bookings</string>
+    <string name="sin_reservas_proximas_largo">No upcoming bookings.</string>
+    <string name="sin_salas">There are no rooms.</string>
+    <plurals name="sobre_n_plazas">
+        <item quantity="one">of %1$d place</item>
+        <item quantity="other">of %1$d places</item>
+    </plurals>
+    <string name="solicitar">Request</string>
+    <string name="solicitar_pregunta">Ask %1$s to follow you?</string>
+    <string name="solicitar_seguimiento">Request follow-up</string>
+    <string name="solicitud_pendiente">Request pending</string>
+    <string name="soy_nutricionista">I am a nutritionist: create account</string>
+    <plurals name="te_faltan_n">
+        <item quantity="one">%1$d point to go</item>
+        <item quantity="other">%1$d points to go</item>
+    </plurals>
+    <string name="telefono">Phone</string>
+    <string name="tipo_aviso">Notice</string>
+    <string name="tipo_error">Error</string>
+    <string name="tipo_exito">Success</string>
+    <string name="tipo_info">Info</string>
+    <string name="todas_actividades">All activities</string>
+    <string name="todo_el_dia">All day</string>
+    <string name="todos_estados">All statuses</string>
+    <string name="todos_los_dias">Every day</string>
+    <string name="todos_monitores">All instructors</string>
+    <string name="todos_premios">You can now redeem every reward!</string>
+    <string name="tu_proxima_reserva">Your next booking</string>
+    <string name="tus_puntos">Your points</string>
+    <string name="ubicacion">Location</string>
+    <string name="ultimas_anotaciones">Latest entries</string>
+    <string name="ultimas_plazas">Last places</string>
+    <string name="ultimas_reservas">Latest bookings</string>
+    <string name="usar">Use</string>
+    <string name="v_alta_obligatoria">Sign-up date is required.</string>
+    <string name="v_alta_pasada">Sign-up date can\'t be before today.</string>
+    <string name="v_apellidos_cortos">The surname must have at least 2 letters.</string>
+    <string name="v_apellidos_letras">The surname can only contain letters.</string>
+    <string name="v_apellidos_obligatorios">The surname is required.</string>
+    <string name="v_codigo">The code has 6 characters.</string>
+    <string name="v_comentario">Write a comment.</string>
+    <string name="v_email_arroba">The email must contain @.</string>
+    <string name="v_email_obligatorio">The email is required.</string>
+    <string name="v_email_valido">Enter a valid email.</string>
+    <string name="v_entre" tools:ignore="PluralsCandidate">It must be between %1$d and %2$d.</string>
+    <string name="v_fecha_futura">The date cannot be in the future.</string>
+    <string name="v_hora">Write the time as HH:MM.</string>
+    <string name="v_hora_centro">The centre is open from 06:00 to 22:00.</string>
+    <string name="v_nacimiento_futura">Date of birth can\'t be in the future.</string>
+    <string name="v_nacimiento_obligatoria">Date of birth is required.</string>
+    <string name="v_nacimiento_revisa">Check the date of birth.</string>
+    <string name="v_no_coinciden">The passwords do not match.</string>
+    <string name="v_nombre_corto">The name must have at least 2 letters.</string>
+    <string name="v_nombre_letras">The name can only contain letters.</string>
+    <string name="v_nombre_obligatorio">The name is required.</string>
+    <string name="v_numero">Enter a number.</string>
+    <string name="v_password_actual">Enter your current password.</string>
+    <string name="v_password_corta">The password must have at least 6 characters.</string>
+    <string name="v_password_mayuscula">The password must have at least one capital letter.</string>
+    <string name="v_password_numero">The password must have at least one number.</string>
+    <string name="v_password_obligatoria">Password is required.</string>
+    <string name="v_repite_password">Repeat the password.</string>
+    <string name="v_sala_formato">Only letters and, at most, one number at the end.</string>
+    <string name="v_sala_longitud">The name must have between 3 and 30 characters.</string>
+    <string name="v_sala_obligatoria">Room name is required.</string>
+    <string name="v_telefono_formato">It must have 9 digits and start with 6, 7, 8 or 9.</string>
+    <string name="v_telefono_numeros">Phone may only contain digits.</string>
+    <string name="v_telefono_obligatorio">Phone is required.</string>
+    <string name="v_texto_minimo" tools:ignore="PluralsCandidate">%1$s must have at least %2$d characters.</string>
+    <string name="vale">OK</string>
+    <string name="ver_alumnos">See students</string>
+    <string name="ver_comidas">See meals</string>
+    <string name="ver_ficha">See record</string>
+    <string name="ver_mis_reservas">See my bookings</string>
+    <string name="ver_todas">See all</string>
+    <string name="ver_todas_mis_clases">See all my classes</string>
+    <string name="volver">Back</string>
+    <string name="ya_reservada">Already booked</string>
+    <string name="dato_idioma">Language: %1$s</string>
+    <string name="premios_flecha">Rewards →</string>
+    <!-- Días de la semana (1 = lunes) -->
+    <string-array name="dias">
+        <item>Monday</item>
+        <item>Tuesday</item>
+        <item>Wednesday</item>
+        <item>Thursday</item>
+        <item>Friday</item>
+        <item>Saturday</item>
+        <item>Sunday</item>
+    </string-array>
+    <!-- Niveles de las actividades, en el mismo orden que en la base de datos -->
+    <string-array name="niveles">
+        <item>Beginner</item>
+        <item>Intermediate</item>
+        <item>Advanced</item>
+    </string-array>
+    <!-- Fotos que se pueden elegir para una actividad -->
+    <string-array name="imagenes">
+        <item>Spinning</item>
+        <item>Yoga</item>
+        <item>Pilates</item>
+        <item>CrossFit</item>
+        <item>Zumba</item>
+        <item>Functional</item>
+        <item>GAP</item>
+        <item>BodyPump</item>
+        <item>Boxing</item>
+        <item>Aquagym</item>
+    </string-array>
+</resources>

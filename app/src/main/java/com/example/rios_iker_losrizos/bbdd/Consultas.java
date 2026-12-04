@@ -1,5 +1,6 @@
 package com.example.rios_iker_losrizos.bbdd;
 
+import java.util.Locale;
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
@@ -153,7 +154,7 @@ public class Consultas {
         ContentValues v = new ContentValues();
         v.put("nombre", u.nombre.trim());
         v.put("apellidos", u.apellidos.trim());
-        v.put("email", u.email.trim().toLowerCase());
+        v.put("email", u.email.trim().toLowerCase(Locale.ROOT));
         v.put("telefono", u.telefono.trim());
         escribir().update("usuarios", v, "id = ?", new String[]{s(u.id)});
         return null;
@@ -228,7 +229,7 @@ public class Consultas {
     // estado: "" = todos, "activo" o "inactivo"
     public ArrayList<Usuario> listaClientes(String busqueda, String estado) {
         ArrayList<Usuario> lista = new ArrayList<>();
-        String b = "%" + busqueda.trim().toLowerCase() + "%";
+        String b = "%" + busqueda.trim().toLowerCase(Locale.ROOT) + "%";
         Cursor c = leer().rawQuery(SELECT_USUARIO.replace("FROM usuarios u", ", cl.id, cl.fecha_nacimiento, cl.fecha_alta "
                         + "FROM usuarios u JOIN clientes cl ON cl.usuario_id = u.id")
                         + "WHERE (? = '' OR u.estado = ?) AND lower(u.nombre || ' ' || u.apellidos || ' ' || u.email || ' ' || u.telefono) LIKE ? "
@@ -260,7 +261,7 @@ public class Consultas {
             ContentValues v = new ContentValues();
             v.put("nombre", u.nombre.trim());
             v.put("apellidos", u.apellidos.trim());
-            v.put("email", u.email.trim().toLowerCase());
+            v.put("email", u.email.trim().toLowerCase(Locale.ROOT));
             v.put("telefono", u.telefono.trim());
             v.put("estado", u.estado);
             if (!u.password.isEmpty()) v.put("password", u.password);
@@ -309,7 +310,7 @@ public class Consultas {
 
     public ArrayList<Usuario> listaMonitores(String busqueda) {
         ArrayList<Usuario> lista = new ArrayList<>();
-        String b = "%" + busqueda.trim().toLowerCase() + "%";
+        String b = "%" + busqueda.trim().toLowerCase(Locale.ROOT) + "%";
         Cursor c = leer().rawQuery(SELECT_USUARIO.replace("FROM usuarios u", ", m.id, m.especialidad, m.descripcion, m.horario "
                         + "FROM usuarios u JOIN monitores m ON m.usuario_id = u.id")
                         + "WHERE lower(u.nombre || ' ' || u.apellidos || ' ' || u.email || ' ' || m.especialidad) LIKE ? ORDER BY m.id",
@@ -373,7 +374,7 @@ public class Consultas {
         db.beginTransaction();
         try {
             ContentValues v = new ContentValues();
-            v.put("email", u.email.trim().toLowerCase());
+            v.put("email", u.email.trim().toLowerCase(Locale.ROOT));
             v.put("password", u.password);
             v.put("rol", "nutricionista");
             v.put("nombre", u.nombre.trim());
@@ -384,7 +385,7 @@ public class Consultas {
             db.execSQL("INSERT INTO user_roles (user_id, role) VALUES (?, 'nutricionista')", new Object[]{id});
             ContentValues n = new ContentValues();
             n.put("usuario_id", id);
-            n.put("numero_colegiado", u.colegiado.trim().toUpperCase());
+            n.put("numero_colegiado", u.colegiado.trim().toUpperCase(Locale.ROOT));
             n.put("especialidad", u.especialidad.trim());
             n.put("presentacion", u.presentacion.trim());
             n.put("creado_en", Utilidades.ahora());
@@ -399,7 +400,7 @@ public class Consultas {
     public String guardarPerfilNutri(int nutriId, String colegiado, String especialidad, String presentacion) {
         if (colegiadoExiste(colegiado, nutriId)) return ctx.getString(R.string.err_colegiado_duplicado);
         ContentValues v = new ContentValues();
-        v.put("numero_colegiado", colegiado.trim().toUpperCase());
+        v.put("numero_colegiado", colegiado.trim().toUpperCase(Locale.ROOT));
         v.put("especialidad", especialidad.trim());
         v.put("presentacion", presentacion.trim());
         escribir().update("nutricionistas", v, "id = ?", new String[]{s(nutriId)});
@@ -538,7 +539,7 @@ public class Consultas {
                         + "WHERE (? = 0 OR c.dia_semana = ?) AND (? = 0 OR c.actividad_id = ?) AND (? = 0 OR c.monitor_id = ?) "
                         + "AND lower(a.nombre) LIKE ? ORDER BY c.dia_semana, c.hora_inicio",
                 new String[]{s(dia), s(dia), s(actividadId), s(actividadId), s(monitorId), s(monitorId),
-                        "%" + busqueda.trim().toLowerCase() + "%"});
+                        "%" + busqueda.trim().toLowerCase(Locale.ROOT) + "%"});
         while (c.moveToNext()) lista.add(leerClase(c));
         c.close();
         return lista;
@@ -678,7 +679,7 @@ public class Consultas {
                         + "WHERE lower(uc.nombre || ' ' || uc.apellidos || ' ' || uc.email) LIKE ? AND (? = 0 OR c.actividad_id = ?) "
                         + "AND (? = 0 OR c.monitor_id = ?) AND (? = '' OR r.estado = ?) AND (? = '' OR c.fecha = ?) "
                         + "ORDER BY r.creada_en DESC, r.id DESC",
-                new String[]{"%" + busqueda.trim().toLowerCase() + "%", s(actividadId), s(actividadId), s(monitorId), s(monitorId),
+                new String[]{"%" + busqueda.trim().toLowerCase(Locale.ROOT) + "%", s(actividadId), s(actividadId), s(monitorId), s(monitorId),
                         estado, estado, fecha, fecha});
         while (c.moveToNext()) lista.add(leerReserva(c));
         c.close();
@@ -956,7 +957,7 @@ public class Consultas {
                         + "FROM canjes k JOIN recompensas r ON r.id = k.recompensa_id JOIN clientes cl ON cl.id = k.cliente_id "
                         + "JOIN usuarios u ON u.id = cl.usuario_id WHERE (? = 0 OR k.cliente_id = ?) AND lower(k.codigo) LIKE ? "
                         + "ORDER BY k.id DESC",
-                new String[]{s(clienteId), s(clienteId), "%" + busquedaCodigo.trim().toLowerCase() + "%"});
+                new String[]{s(clienteId), s(clienteId), "%" + busquedaCodigo.trim().toLowerCase(Locale.ROOT) + "%"});
         while (c.moveToNext()) {
             lista.add(new String[]{c.getString(0), c.getString(1), c.getString(2), c.getString(3), c.getString(4), c.getString(5)});
         }

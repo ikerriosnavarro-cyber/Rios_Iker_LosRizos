@@ -1,5 +1,6 @@
 package com.example.rios_iker_losrizos.controladores;
 
+import java.util.Locale;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.EditText;
@@ -76,7 +77,7 @@ public class RegistroNutriActivity extends AppCompatActivity {
         Utilidades.toast(this, getString(R.string.ok_cuenta_creada));
         // Vuelve al login con el correo ya escrito
         Intent i = new Intent(this, LoginActivity.class);
-        i.putExtra("email", u.email.trim().toLowerCase());
+        i.putExtra("email", u.email.trim().toLowerCase(Locale.ROOT));
         i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(i);
         finish();

@@ -32,7 +32,7 @@ public class Tarjetas {
             t.etiqueta = c.getString(R.string.ultimas_plazas);
             t.tono = "warn";
         } else {
-            t.etiqueta = c.getString(R.string.plazas_libres, k.libres());
+            t.etiqueta = Utilidades.plural(c, R.plurals.plazas_libres, 1, k.libres());
             t.tono = "ok";
         }
     }

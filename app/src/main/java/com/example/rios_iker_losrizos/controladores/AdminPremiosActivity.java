@@ -49,11 +49,11 @@ public class AdminPremiosActivity extends ListaActivity {
         if (pestana == 0) {
             tvTitulo.setText(R.string.recompensas);
             recompensas = bd.listaRecompensas(false);
-            tvDescripcion.setText(getString(R.string.n_recompensas, recompensas.size()));
+            tvDescripcion.setText(Utilidades.plural(this, R.plurals.n_recompensas, 1, recompensas.size()));
             for (Recompensa r : recompensas) {
                 Tarjeta t = new Tarjeta(r.id, r.nombre);
                 t.subtitulo = r.descripcion;
-                t.derecha = getString(R.string.n_puntos, r.puntos);
+                t.derecha = Utilidades.plural(this, R.plurals.n_puntos, 1, r.puntos);
                 t.etiqueta = getString(r.activa ? R.string.activa : R.string.inactiva);
                 t.tono = r.activa ? "ok" : "neutro";
                 t.accion = getString(R.string.gestionar);
@@ -76,7 +76,7 @@ public class AdminPremiosActivity extends ListaActivity {
                 t.accion = entregado ? "" : getString(R.string.marcar_entregado);
                 lista.add(t);
             }
-            tvDescripcion.setText(getString(R.string.n_canjes_pendientes, canjes.size(), pendientes));
+            tvDescripcion.setText(Utilidades.plural(this, R.plurals.n_canjes_pendientes, 1, canjes.size(), pendientes));
             mostrar(lista, getString(R.string.sin_canjes_admin));
         }
     }
@@ -118,7 +118,7 @@ public class AdminPremiosActivity extends ListaActivity {
                 etDescripcion = v.findViewById(R.id.etDescripcion);
         CheckBox cbActiva = v.findViewById(R.id.cbActiva);
         if (nueva) {
-            etPuntos.setText("500");
+            etPuntos.setText(String.valueOf(500));
             cbActiva.setChecked(true);
         } else {
             etNombre.setText(r.nombre);

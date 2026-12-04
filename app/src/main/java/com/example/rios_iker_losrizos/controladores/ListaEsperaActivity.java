@@ -20,7 +20,7 @@ public class ListaEsperaActivity extends ListaActivity {
     @Override
     protected void cargar() {
         ArrayList<Clase> clases = bd.clasesEnEspera(yo.idPerfil);
-        tvDescripcion.setText(getString(R.string.apuntado_en_n, clases.size()));
+        tvDescripcion.setText(Utilidades.plural(this, R.plurals.apuntado_en_n, 1, clases.size()));
         ArrayList<Tarjeta> lista = new ArrayList<>();
         for (Clase k : clases) {
             int posicion = bd.posicionEspera(yo.idPerfil, k.id);

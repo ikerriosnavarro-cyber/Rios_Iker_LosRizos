@@ -1,0 +1,747 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos de la app (eu). Los mismos que el diccionario de idiomas de la web. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="eu">
+    <string name="abrir_enlace">Esteka ireki</string>
+    <string name="abrir_menu">Menua ireki</string>
+    <string name="aceptar">Onartu</string>
+    <string name="aceptar_cliente">Bezeroa onartu</string>
+    <string name="aceptar_cliente_desc">%1$s pertsonak bere nutrizio-jarraipena egitea nahi du. Eskaera onartzen duzu?</string>
+    <string name="activa">Aktiboa</string>
+    <string name="activar">Aktibatu</string>
+    <string name="actividad">Jarduera</string>
+    <string name="actividad_desc">Zehaztu jarduera: izena, argazkia, iraupena, plazak eta maila.</string>
+    <string name="actividad_favorita">Jarduera gogokoena</string>
+    <string name="actividad_reciente">Azken jarduera</string>
+    <string name="actividades">Jarduerak</string>
+    <string name="actividades_deportivas">Kirol jarduerak</string>
+    <string name="actividades_mas_reservadas">Gehien erreserbatutako jarduerak</string>
+    <string name="actividades_populares">Jarduera ezagunenak</string>
+    <string name="activo">Aktiboa</string>
+    <string name="activos">Aktiboak</string>
+    <string name="ahora_mismo">Oraintxe</string>
+    <string name="alimentos">Elikagaiak</string>
+    <string name="alta_fecha">Alta: %1$s</string>
+    <string name="altas_acumuladas">%1$s urteko alta metatuak</string>
+    <string name="altas_registradas">Erregistratutako altak</string>
+    <string name="alumnos_de_hoy">Gaurko ikasleak</string>
+    <string name="anadir">Gehitu</string>
+    <string name="anadir_comida">Otordua gehitu</string>
+    <string name="anadir_comida_mas">+ Otordua gehitu</string>
+    <string name="anadir_diario">Egunkarira gehitu</string>
+    <string name="anotaciones_hoy">Gaurko oharrak</string>
+    <string name="apellidos">Abizenak</string>
+    <plurals name="apuntado_en_n">
+        <item quantity="one">%1$d itxaron-zerrendatan zaude</item>
+        <item quantity="other">%1$d itxaron-zerrendatan zaude</item>
+    </plurals>
+    <string name="apuntarme_espera">Itxaron-zerrendan sartu</string>
+    <string name="archivada">Artxibatuta</string>
+    <string name="archivar">Artxibatu</string>
+    <string name="asignar_cliente">Bezeroa esleitu</string>
+    <string name="asignar_dieta">Dieta esleitu</string>
+    <string name="asignar_dieta_a">Dieta esleitu: %1$s</string>
+    <string name="asignar_plan">Plana esleitu</string>
+    <string name="asignar_plan_desc">Aukeratu bezero bat eta nutrizionista bat lotzeko.</string>
+    <string name="asistencia">Asistentzia</string>
+    <string name="aun_sin_datos">Daturik ez oraindik</string>
+    <string name="ausente">Ez dago</string>
+    <string name="avisos_admin">Zentroko oharrak</string>
+    <string name="ayuda_capacidad_clase">Ezin du aretoaren edukiera gainditu.</string>
+    <string name="ayuda_capacidad_sala">1 eta 200 pertsona artean.</string>
+    <string name="ayuda_nombre_sala">Letrak eta, gehienez, zenbaki bat amaieran (Sala 1).</string>
+    <string name="ayuda_password">Gutxienez 6 karaktere, letra larri bat eta zenbaki bat.</string>
+    <string name="ayuda_password_larga">Gutxienez 6 karaktere, maiuskula bat eta zenbaki bat gutxienez.</string>
+    <string name="ayuda_telefono">9 zifra, 6, 7, 8 edo 9rekin hasita.</string>
+    <string name="buscar_actividad">Jarduera bilatu…</string>
+    <string name="buscar_alumno">Ikaslea bilatu…</string>
+    <string name="buscar_cliente_correo">Bezeroa edo posta bilatu…</string>
+    <string name="buscar_cliente_largo">Bilatu izena, abizenak edo postaren arabera…</string>
+    <string name="buscar_codigo">Kodearen arabera bilatu…</string>
+    <string name="buscar_monitor_largo">Bilatu izena, espezialitatea edo postaren arabera…</string>
+    <string name="cambiar_contrasena">Pasahitza aldatu</string>
+    <string name="cambiar_dieta">Dieta aldatu</string>
+    <string name="cambiar_estado">Egoera aldatu</string>
+    <string name="cancelaciones">Ezeztapenak</string>
+    <string name="canceladas">Ezeztatuak</string>
+    <string name="cancelar">Utzi</string>
+    <string name="cancelar_reserva">Erreserba ezeztatu</string>
+    <string name="cancelar_reserva_desc">Zure plaza beste norbaitentzat libre geratuko da.</string>
+    <string name="cancelar_reserva_pregunta">Erreserba bertan behera utzi?</string>
+    <string name="canjear">Trukatu</string>
+    <plurals name="canjear_desc">
+        <item quantity="one">«%1$s» trukatuko duzu %2$d punturen truke.</item>
+        <item quantity="other">«%1$s» trukatuko duzu %2$d punturen truke.</item>
+    </plurals>
+    <string name="canjear_pregunta">Saria trukatu?</string>
+    <string name="canjes">Trukeak</string>
+    <string name="cantidad">Kopurua</string>
+    <string name="capacidad">Edukiera</string>
+    <string name="capacidad_maxima">Gehienezko edukiera</string>
+    <string name="carga">Karga</string>
+    <string name="cena">Afaria</string>
+    <string name="centro_gestion">Kirol zentroa · Kudeaketa</string>
+    <string name="cerrada">Itxita</string>
+    <string name="cerrar">Itxi</string>
+    <string name="cerrar_sesion">Saioa itxi</string>
+    <string name="clase_completada">Klasea eginda</string>
+    <string name="clase_desc">Aukeratu jarduera, monitorea, aretoa, eguna eta ordua.</string>
+    <string name="clase_pasada">Klasea hasita dago</string>
+    <string name="clases">Klaseak</string>
+    <string name="clases_de_hoy">Gaurko klaseak</string>
+    <string name="clases_disponibles">Klase erabilgarriak</string>
+    <string name="clases_hoy">Klaseak gaur</string>
+    <string name="clases_semanales">Asteko klaseak</string>
+    <string name="cliente_desde">Bezeroa %1$s-(e)tik</string>
+    <plurals name="cliente_saludo">
+        <item quantity="one">%1$s, %2$d erreserba aktibo duzu.</item>
+        <item quantity="other">%1$s, %2$d erreserba aktibo dituzu.</item>
+    </plurals>
+    <string name="clientes">Bezeroak</string>
+    <string name="clientes_activos">Bezero aktiboak</string>
+    <string name="clientes_con_dieta">Dieta duten bezeroak</string>
+    <string name="clientes_nuevos_mes">Hileko bezero berriak</string>
+    <string name="codigo_recuperacion">Berreskuratze-kodea</string>
+    <string name="comentario">Iruzkina</string>
+    <string name="comentario_seguimiento">Idatzi iruzkin bat bezeroarentzat…</string>
+    <string name="comentarios_nutri">Nutrizionistaren iruzkinak</string>
+    <string name="comida">Bazkaria</string>
+    <string name="completa">Beteta</string>
+    <string name="completa_mayus">BETETA</string>
+    <string name="configuracion">Ezarpenak</string>
+    <string name="confirmadas">Berretsiak</string>
+    <string name="confirmar_contrasena">Pasahitza berretsi</string>
+    <string name="confirmar_contrasena_nueva">Pasahitz berria berretsi</string>
+    <string name="confirmar_nueva_contrasena">Pasahitz berria berretsi</string>
+    <string name="confirmar_reserva">Erreserba berretsi</string>
+    <string name="contrasena">Pasahitza</string>
+    <string name="contrasena_actual">Uneko pasahitza</string>
+    <string name="contrasena_nueva">Pasahitz berria</string>
+    <string name="correo">Posta</string>
+    <string name="correo_contacto">Harremanetarako posta</string>
+    <string name="correo_electronico">Posta elektronikoa</string>
+    <string name="correo_simulado">Posta bidalita (simulatua)</string>
+    <string name="correo_simulado_texto">Aplikazioak benetako mezurik bidaltzen ez duenez, hona %1$s helbidera iritsiko litzatekeen mezua:\n\nPasahitza berrezartzeko zure kodea %2$s da. Ordubete barru iraungiko da.</string>
+    <string name="crea_dieta_antes">Lehenik sortu dieta bat Dietak atalean.</string>
+    <string name="crear_cuenta">Kontua sortu</string>
+    <string name="crear_dieta">Dieta sortu</string>
+    <string name="cualquier_fecha">Edozein data</string>
+    <string name="cuentas_demo">Proba-kontuak (ukitu bat erabiltzeko)</string>
+    <string name="cumplimiento_medio">Batez besteko betetzea</string>
+    <string name="cumplimiento_plan">Planaren betetzea</string>
+    <string name="dashboard">Aginte-panela</string>
+    <string name="dato_actividad">Jarduera: %1$s</string>
+    <string name="dato_alta">Alta: %1$s</string>
+    <string name="dato_correo">Posta: %1$s</string>
+    <string name="dato_estado">Egoera: %1$s</string>
+    <string name="dato_fecha">Data: %1$s</string>
+    <string name="dato_hora">Ordua: %1$s</string>
+    <string name="dato_monitor">Monitorea: %1$s</string>
+    <string name="dato_nacimiento">Jaiotza: %1$s</string>
+    <string name="dato_puntos">Puntuak: %1$d</string>
+    <string name="dato_reservas_activas">Erreserba aktiboak: %1$d</string>
+    <string name="dato_sala">Aretoa: %1$s</string>
+    <string name="dato_telefono">Telefonoa: %1$s</string>
+    <string name="datos_centro">Zentroaren datuak</string>
+    <string name="datos_centro_desc">Gimnasioaren informazio orokorra.</string>
+    <string name="datos_demo">Demo datuak</string>
+    <string name="datos_demo_desc">Datu-basea aplikazioa instalatu zenean bezala utzi, adibide-datuekin.</string>
+    <string name="datos_usuario_desc">Bete datuak. Akatsak dituzten eremuak gorriz markatzen dira.</string>
+    <string name="desactivar">Desaktibatu</string>
+    <string name="desayuno">Gosaria</string>
+    <string name="descripcion">Deskribapena</string>
+    <string name="desde_fecha">%1$s-(e)tik</string>
+    <string name="desde_hora">%1$s-(e)tik aurrera</string>
+    <string name="dia">Eguna</string>
+    <string name="diario_comidas">Otorduen egunkaria</string>
+    <string name="diario_desc">Idatzi egunero zer jaten duzun</string>
+    <string name="dias_sin_anotar" tools:ignore="PluralsCandidate">%1$d egun oharrik gabe</string>
+    <string name="dieta_vigente">Indarreko dieta</string>
+    <string name="dietas">Dietak</string>
+    <string name="dietas_activas">Dieta aktiboak</string>
+    <string name="dietas_desc">Sortu planak eta esleitu zure bezeroei.</string>
+    <string name="disponibilidad">Erabilgarritasuna</string>
+    <string name="disponibilidad_desc">Asteko zure ordu libreak eta okupatuak</string>
+    <string name="disponible">Libre</string>
+    <string name="distribucion_global">Banaketa orokorra</string>
+    <string name="duracion_minutos">Iraupena (minutuak)</string>
+    <string name="editar">Editatu</string>
+    <string name="editar_actividad">Jarduera editatu</string>
+    <string name="editar_cliente">Bezeroa editatu</string>
+    <string name="editar_comida">Otordua editatu</string>
+    <string name="editar_dieta">Dieta editatu</string>
+    <string name="editar_horario">Ordutegia editatu</string>
+    <string name="editar_monitor">Monitorea editatu</string>
+    <string name="editar_perfil">Profila editatu</string>
+    <string name="editar_recompensa">Saria editatu</string>
+    <string name="editar_sala">Aretoa editatu</string>
+    <string name="ejemplo_correo">izena@posta.com</string>
+    <string name="ejemplo_correo_centro">zu@losrizos.com</string>
+    <string name="ejemplo_password">Adib. Rizos2025</string>
+    <string name="el_colegiado">Elkargokide-zenbakiak</string>
+    <string name="el_equipamiento">Ekipamenduak</string>
+    <string name="el_nombre">Izenak</string>
+    <string name="el_objetivo">Helburuak</string>
+    <string name="elige_cliente_plan">Aukeratu bezero bat eta plan bat.</string>
+    <string name="elige_nutricionista">Aukeratu nutrizionista bat eta eskatu jarraipena egiteko.</string>
+    <string name="eliminar">Ezabatu</string>
+    <string name="eliminar_actividad_desc">Bere klaseak eta erreserbak ere ezabatuko dira.</string>
+    <string name="eliminar_actividad_pregunta">Jarduera ezabatu?</string>
+    <string name="eliminar_anotacion">Oharra ezabatu?</string>
+    <string name="eliminar_clase_desc">Bere erreserbak ere ezabatuko dira.</string>
+    <string name="eliminar_clase_pregunta">Ordutegia ezabatu?</string>
+    <string name="eliminar_cliente_desc">Bere erreserbak, puntuak eta nutrizio-datuak ezabatuko dira.</string>
+    <string name="eliminar_cliente_pregunta">Bezeroa ezabatu?</string>
+    <string name="eliminar_comida">Otordua ezabatu?</string>
+    <string name="eliminar_monitor_desc">Bere klaseak eta erabilgarritasuna ere ezabatuko dira.</string>
+    <string name="eliminar_monitor_pregunta">Monitorea ezabatu?</string>
+    <string name="eliminar_nutri_desc">Bere dietak eta lotutako bezeroak ere ezabatuko dira.</string>
+    <string name="eliminar_nutri_pregunta">Nutrizionista ezabatu?</string>
+    <string name="eliminar_sala_desc">Areto honetako klaseak ere ezabatuko dira.</string>
+    <string name="eliminar_sala_pregunta">Aretoa ezabatu?</string>
+    <string name="en_lista_espera">Itxaron-zerrendan</string>
+    <string name="ensena_codigo">Erakutsi kodea harreran</string>
+    <string name="entregado">Emanda</string>
+    <string name="entregar_desc">%2$s-(r)en %1$s trukea entregatu gisa markatuko da.</string>
+    <string name="enviar_enlace">Esteka bidali</string>
+    <string name="equipamiento">Ekipamendua</string>
+    <string name="err_actividad_repetida">Izen hori duen jarduera bat badago.</string>
+    <string name="err_clase_completa">Klasea beteta dago.</string>
+    <string name="err_clase_no_existe">Klasea ez dago.</string>
+    <string name="err_clase_pasada">Klase hori hasita dago: ezin da erreserbatu.</string>
+    <string name="err_colegiado_duplicado">Elkargokide-zenbaki hori erregistratuta dago.</string>
+    <string name="err_correo_no_existe">Ez dago posta hori duen konturik.</string>
+    <string name="err_email_duplicado">Badago posta hori duen kontu bat.</string>
+    <string name="err_enlace_caducado">Kodea iraungi da. Eskatu berri bat.</string>
+    <string name="err_enlace_invalido">Kodea ez da baliozkoa.</string>
+    <string name="err_enlace_usado">Kode hori dagoeneko erabili da.</string>
+    <string name="err_faltan_datos_horario">Jarduera, monitore edo areto aktiboak falta dira ordutegiak sortzeko.</string>
+    <string name="err_login">Posta edo pasahitz okerra, edo kontua desaktibatuta dago.</string>
+    <string name="err_login_vacio">Idatzi zure posta eta pasahitza.</string>
+    <string name="err_monitor_ocupado">Monitoreak beste klase bat du ordu horretan.</string>
+    <string name="err_password_actual">Uneko pasahitza ez da zuzena.</string>
+    <string name="err_reserva_no_existe">Erreserba ez da existitzen.</string>
+    <string name="err_sala_ocupada">Aretoa okupatuta dago ordu horretan.</string>
+    <string name="err_sala_repetida">Izen hori duen areto bat badago.</string>
+    <string name="err_sin_puntos">Ez duzu puntu nahikorik.</string>
+    <string name="err_ya_en_espera">Dagoeneko itxaron-zerrendan zaude.</string>
+    <string name="err_ya_reservada">Klase hau erreserbatuta duzu jada.</string>
+    <string name="especialidad">Espezialitatea</string>
+    <string name="estadisticas">Estatistikak</string>
+    <string name="estado">Egoera</string>
+    <string name="estado_asistio">Joan zen</string>
+    <string name="estado_cancelada">Ezeztatua</string>
+    <string name="estado_confirmada">Berretsita</string>
+    <string name="estado_no_asistio">Ez zen joan</string>
+    <string name="estado_reservas">Erreserben egoera</string>
+    <string name="evolucion_clientes">Bezeroen bilakaera</string>
+    <string name="explicacion_puntos">Lortu 10 puntu joaten zaren klase bakoitzeko.</string>
+    <string name="fecha">Data</string>
+    <string name="fecha_alta">Alta data</string>
+    <string name="fecha_nacimiento">Jaiotze data</string>
+    <string name="foto_actividad">Jardueraren argazkia</string>
+    <string name="foto_centro">Kirol-zentroaren argazkia</string>
+    <string name="gestion_deportiva">Kirol kudeaketa</string>
+    <string name="gestionar">Kudeatu</string>
+    <string name="gestionar_horarios">Ordutegiak kudeatu</string>
+    <string name="guardar">Gorde</string>
+    <string name="guardar_actividad">Jarduera gorde</string>
+    <string name="guardar_cambios">Aldaketak gorde</string>
+    <string name="guardar_cliente">Bezeroa gorde</string>
+    <string name="guardar_contrasena">Pasahitza gorde</string>
+    <string name="guardar_horario">Ordutegia gorde</string>
+    <string name="guardar_monitor">Monitorea gorde</string>
+    <string name="guardar_sala">Aretoa gorde</string>
+    <string name="hace_d">Duela %1$d e</string>
+    <string name="hace_h">Duela %1$d h</string>
+    <string name="hace_min">Duela %1$d min</string>
+    <string name="historial">Historia</string>
+    <string name="hola_nombre">Kaixo, %1$s!</string>
+    <string name="hora_inicio">Hasiera ordua</string>
+    <string name="hora_libre">Libre</string>
+    <string name="hora_ocupada">Okupatua</string>
+    <string name="horario">Ordutegia</string>
+    <string name="horario_apertura">Irekiera ordutegia</string>
+    <string name="horarios">Ordutegiak</string>
+    <string name="horarios_centro">Zentroko ordutegiak</string>
+    <string name="horarios_centro_desc">Asteko klase guztiak</string>
+    <string name="horarios_demanda">Eskari handieneko ordutegiak</string>
+    <string name="horarios_desc">Programatu asteko klaseak.</string>
+    <string name="horas_libres">Ordu libreak</string>
+    <string name="horas_ocupadas">Ordu okupatuak</string>
+    <string name="horas_semanales">Asteko orduak</string>
+    <string name="hoy">Gaur</string>
+    <string name="hoy_sin_clases">Gaur ez duzu klaserik erreserbatuta.</string>
+    <string name="hoy_sin_clases_monitor">Gaur ez duzu klaserik.</string>
+    <string name="idioma">Hizkuntza</string>
+    <string name="imagen">Irudia</string>
+    <string name="inactiva">Ez aktiboa</string>
+    <string name="inactivo">Ez aktiboa</string>
+    <string name="inactivos">Ez aktiboak</string>
+    <string name="indicaciones">Jarraibideak</string>
+    <string name="indicadores_centro">Zentroko adierazleak</string>
+    <string name="iniciar_sesion">Hasi saioa</string>
+    <string name="inicio">Hasiera</string>
+    <string name="introduce_credenciales">Sartu zure sarbide-datuak</string>
+    <string name="ir_iniciar_sesion">Saioa hastera joan</string>
+    <string name="la_descripcion">Deskribapenak</string>
+    <string name="la_especialidad">Espezialitateak</string>
+    <string name="la_presentacion">Aurkezpenak</string>
+    <string name="la_ubicacion">Kokapenak</string>
+    <string name="libres_de" tools:ignore="PluralsCandidate">%1$d libre %2$d-(e)tik</string>
+    <string name="limpiar_filtros">Iragazkiak garbitu</string>
+    <string name="lista_espera">Itxaron-zerrenda</string>
+    <string name="login_retos">Erronkak eta sariak bezeroentzat: lortu puntuak klase bakoitzarekin.</string>
+    <string name="login_texto">Klase gidatuak, monitore tituludunak eta areto hornituak. Kudeatu zure erreserbak, ordutegiak eta erronkak panel bakar batetik.</string>
+    <string name="login_titular">Entrenatu, erreserbatu eta aurrera egin gurekin</string>
+    <string name="los_alimentos">Elikagaiek</string>
+    <string name="marca_cumplidas">Markatu bete dituzun otorduak</string>
+    <string name="marcar_entregado">Emandakotzat markatu</string>
+    <string name="marcar_leidas">Denak irakurritzat markatu</string>
+    <string name="media_manana">Hamaiketakoa</string>
+    <string name="media_semanal">Asteko batez bestekoa</string>
+    <string name="merienda">Askaria</string>
+    <string name="mi_cuenta">Nire kontua</string>
+    <string name="mi_dieta">Nire dieta</string>
+    <string name="mi_horario">Nire ordutegia</string>
+    <string name="mi_nutricionista">Nire nutrizionista</string>
+    <string name="mi_perfil">Nire profila</string>
+    <string name="min_plazas_nivel" tools:ignore="PluralsCandidate">%1$d min · %2$d plaza · %3$s</string>
+    <string name="minimo_15">Gutxienez 15 karaktere.</string>
+    <string name="minimo_20">Gutxienez 20 karaktere.</string>
+    <string name="mis_alumnos">Nire ikasleak</string>
+    <string name="mis_canjes">Nire trukeak</string>
+    <string name="mis_clases">Nire klaseak</string>
+    <string name="mis_clases_de_hoy">Gaurko nire klaseak</string>
+    <string name="mis_clientes">Nire bezeroak</string>
+    <string name="mis_proximas_clases">Nire hurrengo klaseak</string>
+    <string name="mis_reservas">Nire erreserbak</string>
+    <string name="momento">Unea</string>
+    <string name="monitor">Monitorea</string>
+    <string name="monitor_de">%1$s monitorea</string>
+    <string name="monitor_dos_puntos">Monitorea: %1$s</string>
+    <plurals name="monitor_saludo">
+        <item quantity="one">%1$s monitorea · %2$s · %3$d klase gaur</item>
+        <item quantity="other">%1$s monitorea · %2$s · %3$d klase gaur</item>
+    </plurals>
+    <string name="monitores">Monitoreak</string>
+    <plurals name="n_actividades_catalogo">
+        <item quantity="one">%1$d jarduera katalogoan</item>
+        <item quantity="other">%1$d jarduera katalogoan</item>
+    </plurals>
+    <plurals name="n_activos">
+        <item quantity="one">%1$d aktibo</item>
+        <item quantity="other">%1$d aktibo</item>
+    </plurals>
+    <string name="n_alumnos" tools:ignore="PluralsCandidate">%1$d/%2$d ikasle</string>
+    <string name="n_alumnos_de" tools:ignore="PluralsCandidate">%1$d/%2$d ikasle</string>
+    <plurals name="n_alumnos_inscritos">
+        <item quantity="one">%1$d ikasle zure klaseetan</item>
+        <item quantity="other">%1$d ikasle zure klaseetan</item>
+    </plurals>
+    <plurals name="n_asistencias">
+        <item quantity="one">%1$d asistentzia</item>
+        <item quantity="other">%1$d asistentzia</item>
+    </plurals>
+    <plurals name="n_canjes_pendientes">
+        <item quantity="one">%1$d truke · %2$d zain</item>
+        <item quantity="other">%1$d truke · %2$d zain</item>
+    </plurals>
+    <plurals name="n_clases">
+        <item quantity="one">%1$d klase</item>
+        <item quantity="other">%1$d klase</item>
+    </plurals>
+    <plurals name="n_clases_asignadas">
+        <item quantity="one">%1$d klase esleituta aste honetan</item>
+        <item quantity="other">%1$d klase esleituta aste honetan</item>
+    </plurals>
+    <string name="n_clases_horas" tools:ignore="PluralsCandidate">%1$d klase · %2$s ordu</string>
+    <plurals name="n_clases_programadas">
+        <item quantity="one">%1$d klase programatuta</item>
+        <item quantity="other">%1$d klase programatuta</item>
+    </plurals>
+    <plurals name="n_clases_semana">
+        <item quantity="one">%1$d klase aste honetan</item>
+        <item quantity="other">%1$d klase aste honetan</item>
+    </plurals>
+    <plurals name="n_clientes_activos">
+        <item quantity="one">%1$d bezero aktibo</item>
+        <item quantity="other">%1$d bezero aktibo</item>
+    </plurals>
+    <plurals name="n_clientes_registrados">
+        <item quantity="one">%1$d bezero erregistratuta</item>
+        <item quantity="other">%1$d bezero erregistratuta</item>
+    </plurals>
+    <plurals name="n_comidas">
+        <item quantity="one">%1$d otordu</item>
+        <item quantity="other">%1$d otordu</item>
+    </plurals>
+    <plurals name="n_comidas_clientes">
+        <item quantity="one">%1$d otordu · %2$d bezero</item>
+        <item quantity="other">%1$d otordu · %2$d bezero</item>
+    </plurals>
+    <plurals name="n_completas">
+        <item quantity="one">%1$d beteta</item>
+        <item quantity="other">%1$d beteta</item>
+    </plurals>
+    <string name="n_en_semana">%1$d astean</string>
+    <plurals name="n_espacios">
+        <item quantity="one">%1$d gune</item>
+        <item quantity="other">%1$d gune</item>
+    </plurals>
+    <plurals name="n_monitores_plantilla">
+        <item quantity="one">%1$d monitore plantillan</item>
+        <item quantity="other">%1$d monitore plantillan</item>
+    </plurals>
+    <plurals name="n_plazas">
+        <item quantity="one">%1$d plaza</item>
+        <item quantity="other">%1$d plaza</item>
+    </plurals>
+    <plurals name="n_profesionales">
+        <item quantity="one">%1$d profesional</item>
+        <item quantity="other">%1$d profesional</item>
+    </plurals>
+    <plurals name="n_puntos">
+        <item quantity="one">%1$d puntu</item>
+        <item quantity="other">%1$d puntu</item>
+    </plurals>
+    <plurals name="n_recompensas">
+        <item quantity="one">%1$d sari</item>
+        <item quantity="other">%1$d sari</item>
+    </plurals>
+    <plurals name="n_reservas">
+        <item quantity="one">%1$d erreserba</item>
+        <item quantity="other">%1$d erreserba</item>
+    </plurals>
+    <plurals name="n_reservas_encontradas">
+        <item quantity="one">%1$d / %2$d erreserba</item>
+        <item quantity="other">%1$d / %2$d erreserba</item>
+    </plurals>
+    <plurals name="n_salas_disponibles">
+        <item quantity="one">%1$d areto erabilgarri</item>
+        <item quantity="other">%1$d areto erabilgarri</item>
+    </plurals>
+    <string name="n_sin_leer" tools:ignore="PluralsCandidate">%1$d irakurri gabe</string>
+    <plurals name="n_solicitudes">
+        <item quantity="one">%1$d eskaera</item>
+        <item quantity="other">%1$d eskaera</item>
+    </plurals>
+    <plurals name="n_vinculaciones">
+        <item quantity="one">%1$d bezero lotuta</item>
+        <item quantity="other">%1$d bezero lotuta</item>
+    </plurals>
+    <string name="nac_fecha">Jaio. %1$s</string>
+    <string name="necesitan_revision">Berrikusi behar dira</string>
+    <string name="nivel">Maila</string>
+    <string name="no_deshacer">Ekintza hau ezin da desegin.</string>
+    <string name="no_dos_clases">Monitore batek ezin ditu bi klase aldi berean eman.</string>
+    <string name="nombre">Izena</string>
+    <string name="nombre_centro">Zentroaren izena</string>
+    <string name="notificaciones">Jakinarazpenak</string>
+    <string name="nueva">Berria</string>
+    <string name="nueva_actividad">Jarduera berria</string>
+    <string name="nueva_actividad_mas">+ Jarduera berria</string>
+    <string name="nueva_contrasena">Pasahitz berria</string>
+    <string name="nueva_contrasena_opcional">Pasahitz berria (utzi hutsik ez aldatzeko)</string>
+    <string name="nueva_dieta">Dieta berria</string>
+    <string name="nueva_dieta_mas">+ Dieta berria</string>
+    <string name="nueva_mas">+ Berria</string>
+    <string name="nueva_recompensa">Sari berria</string>
+    <string name="nueva_sala">Areto berria</string>
+    <string name="nueva_sala_mas">+ Areto berria</string>
+    <string name="nuevo_cliente">Bezero berria</string>
+    <string name="nuevo_cliente_mas">+ Bezero berria</string>
+    <string name="nuevo_horario">Ordutegi berria</string>
+    <string name="nuevo_horario_mas">+ Ordutegi berria</string>
+    <string name="nuevo_monitor">Monitore berria</string>
+    <string name="nuevo_monitor_mas">+ Monitore berria</string>
+    <string name="numero_colegiado">Elkargokide zenbakia</string>
+    <string name="nutri_colegiado">%1$s · Elkargokidea %2$s</string>
+    <string name="nutricion">Nutrizioa</string>
+    <string name="nutricion_deportiva">Kirol-nutrizioa</string>
+    <string name="nutricion_desc">Zure nutrizionista, zure dieta eta zure egunerokoa</string>
+    <string name="nutricionistas">Nutrizionistak</string>
+    <string name="objetivo">Helburua</string>
+    <string name="observaciones">Oharrak</string>
+    <string name="ocupacion">Okupazioa</string>
+    <string name="ocupacion_actividades">Okupazioa jardueraka</string>
+    <string name="ocupacion_media">Batez besteko okupazioa</string>
+    <string name="ocupado_con">Okupatuta: %1$s</string>
+    <string name="ok_actividad_creada">Jarduera sortuta</string>
+    <string name="ok_actividad_eliminada">Jarduera ezabatuta</string>
+    <string name="ok_actividad_guardada">Jarduera gordeta</string>
+    <string name="ok_anotacion_eliminada">Oharra ezabatuta</string>
+    <string name="ok_ausente">%1$s ez-etorritzat markatuta</string>
+    <string name="ok_cancelada">Erreserba bertan behera</string>
+    <string name="ok_cancelada_espera">Erreserba bertan behera. Plaza itxaron-zerrendako lehenengoarentzat da.</string>
+    <string name="ok_canje">Zure truke-kodea %1$s da. Erakutsi harreran saria jasotzeko.</string>
+    <string name="ok_cliente_aceptado">Bezeroa onartuta</string>
+    <string name="ok_cliente_activado">Kontua aktibatuta</string>
+    <string name="ok_cliente_asignado">%1$s %2$s-(r)i esleituta</string>
+    <string name="ok_cliente_creado">Bezeroa sortuta</string>
+    <string name="ok_cliente_desactivado">Kontua desaktibatuta</string>
+    <string name="ok_cliente_eliminado">Bezeroa ezabatuta</string>
+    <string name="ok_cliente_guardado">Bezeroa gordeta</string>
+    <string name="ok_comentario">Iruzkina bidalita</string>
+    <string name="ok_comida_anadida">Otordua gehituta</string>
+    <string name="ok_comida_cumplida">Otordua beteta markatuta</string>
+    <string name="ok_comida_desmarcada">Otordua desmarkatuta</string>
+    <string name="ok_comida_eliminada">Otordua ezabatuta</string>
+    <string name="ok_comida_guardada">Otordua gordeta</string>
+    <string name="ok_comida_registrada">Otordua egunerokoan erregistratuta</string>
+    <string name="ok_cuenta_creada">Kontua sortuta. Orain saioa has dezakezu.</string>
+    <string name="ok_dieta_asignada">Dieta esleituta</string>
+    <string name="ok_dieta_creada">Dieta sortuta</string>
+    <string name="ok_dieta_guardada">Dieta gordeta</string>
+    <string name="ok_en_espera">Klasea beteta: itxaron-zerrendan sartu zaitugu (%1$d. postua).</string>
+    <string name="ok_entregado">Saria entregatu gisa markatuta</string>
+    <string name="ok_estado">Egoera eguneratuta</string>
+    <string name="ok_horario_creado">Ordutegia sortuta</string>
+    <string name="ok_horario_eliminado">Ordutegia ezabatuta</string>
+    <string name="ok_horario_guardado">Ordutegia gordeta</string>
+    <string name="ok_leidas">Jakinarazpenak irakurritzat markatuta</string>
+    <string name="ok_monitor_creado">Monitorea sortuta</string>
+    <string name="ok_monitor_eliminado">Monitorea ezabatuta</string>
+    <string name="ok_monitor_guardado">Monitorea gordeta</string>
+    <string name="ok_nutri_eliminado">Nutrizionista ezabatuta</string>
+    <string name="ok_password_actualizada">Pasahitza eguneratuta</string>
+    <string name="ok_password_cambiada">Pasahitza aldatuta. Orain saioa has dezakezu.</string>
+    <string name="ok_password_cambiada_larga">Zure pasahitza ondo aldatu da. Orain berriarekin has dezakezu saioa.</string>
+    <string name="ok_perfil">Profila eguneratuta</string>
+    <string name="ok_plan_asignado">Plana esleituta</string>
+    <string name="ok_presente">%1$s etorritzat markatuta</string>
+    <string name="ok_recompensa">Saria gordeta</string>
+    <string name="ok_reserva">Erreserba berretsita: %1$s</string>
+    <string name="ok_reserva_marcada">Erreserba «%1$s» gisa markatuta</string>
+    <string name="ok_restablecido">Datuak berrezarrita</string>
+    <string name="ok_sala_creada">Aretoa sortuta</string>
+    <string name="ok_sala_eliminada">Aretoa ezabatuta</string>
+    <string name="ok_sala_guardada">Aretoa gordeta</string>
+    <string name="ok_salir_espera">Itxaron-zerrendatik irten zara</string>
+    <string name="ok_solicitud">Eskaera bidalita</string>
+    <string name="olvido_password">Pasahitza ahaztu duzu?</string>
+    <string name="operativa">Martxan</string>
+    <string name="otro">Beste bat</string>
+    <string name="panel_de">%1$s panela</string>
+    <string name="pendiente">Zain</string>
+    <string name="planta_baja">Beheko solairua</string>
+    <plurals name="plazas_libres">
+        <item quantity="one">%1$d plaza libre</item>
+        <item quantity="other">%1$d plaza libre</item>
+    </plurals>
+    <string name="plazas_ubicacion" tools:ignore="PluralsCandidate">%1$d plaza · %2$s</string>
+    <string name="porcentaje_ocupadas" formatted="false">Okupatutako plazen %</string>
+    <string name="porcentaje_semanal">%%%1$d aste honetan</string>
+    <string name="posicion_de">%1$d. postua / %2$d</string>
+    <string name="posicion_n">%1$d. postua</string>
+    <string name="premio_canjeado">Saria trukatuta</string>
+    <string name="premios">Sariak</string>
+    <string name="presentacion">Aurkezpena</string>
+    <string name="presente">Bertan</string>
+    <string name="proxima_clase">Hurrengo klasea</string>
+    <string name="proxima_hora_libre">Hurrengo ordu librea</string>
+    <string name="proxima_reserva">Hurrengo erreserba</string>
+    <string name="proximas">Hurrengoak</string>
+    <string name="proximas_historial" tools:ignore="PluralsCandidate">%1$d hurrengo · %2$d historian</string>
+    <string name="puntos">Puntuak</string>
+    <string name="quieres_reservar">Klase hau erreserbatu nahi duzu?</string>
+    <string name="recompensas">Sariak</string>
+    <string name="recuperar_explicacion">Idatzi zure posta eta kode bat bidaliko dizugu pasahitz berria sortzeko.</string>
+    <string name="recuperar_password">Pasahitza berreskuratu</string>
+    <string name="recuperar_texto">Idatzi bidali dizugun kodea eta aukeratu pasahitz berria.</string>
+    <string name="registrar_comida">Otordua erregistratu</string>
+    <string name="registrar_comida_titulo">Otordu bat erregistratu</string>
+    <string name="registro_nutri">Nutrizionisten erregistroa</string>
+    <string name="registro_nutri_texto">Sortu zure nutrizionista-kontua zentroko bezeroen jarraipena egiteko.</string>
+    <string name="reserva_ya_cancelada">Erreserba hau bertan behera dago jada.</string>
+    <string name="reservada">Erreserbatuta</string>
+    <string name="reservar_clase">Klasea erreserbatu</string>
+    <string name="reservar_mayus">ERRESERBATU</string>
+    <string name="reservas">Erreserbak</string>
+    <string name="reservas_acumuladas">Erreserba metatuak</string>
+    <string name="reservas_confirmadas">Berretsitako erreserbak</string>
+    <string name="reservas_dia">Eguneko erreserbak</string>
+    <string name="reservas_este_mes">Erreserbak hilabete honetan</string>
+    <string name="reservas_hoy">Erreserbak gaur</string>
+    <string name="reservas_por_dia">Eguneko erreserbak</string>
+    <string name="reservas_por_franja">Erreserbak ordu-tarteka</string>
+    <string name="reservas_semana">Aste honetako erreserbak</string>
+    <string name="reservas_semana_stat">Asteko erreserbak</string>
+    <string name="reservas_totales">Erreserbak guztira</string>
+    <string name="restablecer">Berrezarri</string>
+    <string name="restablecer_datos">Adibide-datuak berrezarri</string>
+    <string name="restablecer_desc">Aldatu duzun guztia ezabatuko da eta adibide-datuak berriro kargatuko dira.</string>
+    <string name="restablecer_password">Pasahitza berrezarri</string>
+    <string name="restablecer_pregunta">Datuak berrezarri?</string>
+    <string name="resumen_centro">Erabiltzaileak: %1$d\nKlaseak: %2$d\nAretoak: %3$d</string>
+    <string name="revisa_campos">Berrikusi gorriz markatutako eremuak.</string>
+    <string name="revisa_datos">Berrikusi datuak.</string>
+    <string name="rol_admin">Administratzailea</string>
+    <string name="rol_cliente">Bezeroa</string>
+    <string name="rol_monitor">Monitorea</string>
+    <string name="rol_nutri">Nutrizionista</string>
+    <string name="sala">Aretoa</string>
+    <string name="sala_desc">Zehaztu gunea: izena, edukiera, kokapena eta ekipamendua.</string>
+    <string name="sala_dos_puntos">Aretoa: %1$s</string>
+    <string name="salas">Aretoak</string>
+    <string name="salir">Irten</string>
+    <string name="salir_espera_desc">Zerrendako zure postua galduko duzu.</string>
+    <string name="salir_espera_pregunta">Itxaron-zerrendatik irten?</string>
+    <string name="salir_lista">Zerrendatik irten</string>
+    <string name="salir_texto">Ziur saioa itxi nahi duzula?</string>
+    <string name="seguimiento">Jarraipena</string>
+    <string name="seguimiento_desc">Zure bezeroek nola betetzen duten dieta</string>
+    <string name="seguro_cancelar">Ziur bertan behera utzi nahi duzula?</string>
+    <string name="seguro_cancelar_desc">Erreserba bertan behera geratuko da eta plaza libre geratuko da.</string>
+    <string name="selecciona_cliente">Aukeratu bezero bat</string>
+    <string name="selecciona_especialidad">Aukeratu espezialitate bat</string>
+    <string name="selecciona_especialidad_punto">Aukeratu espezialitate bat.</string>
+    <string name="selecciona_horario">Aukeratu ordutegi bat</string>
+    <string name="selecciona_horario_punto">Aukeratu ordutegi bat.</string>
+    <string name="selecciona_plan">Aukeratu plan bat</string>
+    <string name="semana_en_curso">Aurtengo astea</string>
+    <string name="si_cancelar">Bai, ezeztatu</string>
+    <string name="siguiente_premio_dos_puntos">Hurrengo saria: %1$s</string>
+    <plurals name="siguiente_premio_faltan">
+        <item quantity="one">Hurrengo saria: %1$s (%2$d puntu falta zaizu)</item>
+        <item quantity="other">Hurrengo saria: %1$s (%2$d puntu falta zaizkizu)</item>
+    </plurals>
+    <string name="sin_actividades">Ez dago jarduerarik.</string>
+    <string name="sin_alumnos_busqueda">Ez dago bilaketa horrekin bat datorren ikaslerik.</string>
+    <string name="sin_alumnos_clase">Oraindik inork ez du klase hau erreserbatu.</string>
+    <string name="sin_anotaciones">Oharrik ez.</string>
+    <string name="sin_canjes">Oraindik ez duzu saririk trukatu.</string>
+    <string name="sin_canjes_admin">Ez dago trukerik.</string>
+    <string name="sin_clases">Ez dago klaserik.</string>
+    <string name="sin_clases_filtros">Ez dago iragazki horiekin bat datorren klaserik.</string>
+    <string name="sin_clases_monitor">Ez duzu klaserik esleituta.</string>
+    <string name="sin_clases_pendientes">Klase zain gabe</string>
+    <string name="sin_clientes_busqueda">Ez dago bilaketa horrekin bat datorren bezerorik.</string>
+    <string name="sin_clientes_seguir">Oraindik ez duzu jarraitzeko bezerorik.</string>
+    <string name="sin_clientes_vinculados">Oraindik ez duzu bezero loturik.</string>
+    <string name="sin_comentarios">Oraindik ez dago iruzkinik.</string>
+    <string name="sin_comidas">Dieta honek ez du otordurik oraindik.</string>
+    <string name="sin_diario">Oraindik ez duzu otordurik idatzi.</string>
+    <string name="sin_diario_etiqueta">Egunkaririk ez</string>
+    <string name="sin_dieta">Zure nutrizionistak oraindik ez dizu dietarik esleitu.</string>
+    <string name="sin_dieta_asignada">Dietarik esleitu gabe</string>
+    <string name="sin_dieta_vigente">Indarreko dietarik ez</string>
+    <string name="sin_dietas">Oraindik ez duzu dietarik sortu.</string>
+    <string name="sin_espera">Ez zaude itxaron-zerrendarik.</string>
+    <string name="sin_historial">Oraindik ez dago iraganeko erreserbarik.</string>
+    <string name="sin_monitores_busqueda">Ez dago bilaketa horrekin bat datorren monitorerik.</string>
+    <string name="sin_notificaciones">Ez duzu jakinarazpenik.</string>
+    <string name="sin_nutris">Ez dago nutrizionistarik.</string>
+    <string name="sin_puntos">Oraindik ez duzu punturik lortu.</string>
+    <string name="sin_recompensas">Ez dago saririk.</string>
+    <string name="sin_reservas_filtros">Ez dago erreserbarik.</string>
+    <string name="sin_reservas_primera">Oraindik ez duzu erreserbarik. Erreserbatu zure lehen klasea!</string>
+    <string name="sin_reservas_proximas">Hurrengo erreserbarik ez</string>
+    <string name="sin_reservas_proximas_largo">Ez duzu hurrengo erreserbarik.</string>
+    <string name="sin_salas">Ez dago aretorik.</string>
+    <plurals name="sobre_n_plazas">
+        <item quantity="one">%1$d plazatik</item>
+        <item quantity="other">%1$d plazatik</item>
+    </plurals>
+    <string name="solicitar">Eskatu</string>
+    <string name="solicitar_pregunta">%1$s-(r)i jarraipena eskatu?</string>
+    <string name="solicitar_seguimiento">Jarraipena eskatu</string>
+    <string name="solicitud_pendiente">Eskaera zain</string>
+    <string name="soy_nutricionista">Nutrizionista naiz: kontua sortu</string>
+    <plurals name="te_faltan_n">
+        <item quantity="one">%1$d puntu falta zaizu</item>
+        <item quantity="other">%1$d puntu falta zaizkizu</item>
+    </plurals>
+    <string name="telefono">Telefonoa</string>
+    <string name="tipo_aviso">Oharra</string>
+    <string name="tipo_error">Errorea</string>
+    <string name="tipo_exito">Arrakasta</string>
+    <string name="tipo_info">Info</string>
+    <string name="todas_actividades">Jarduera guztiak</string>
+    <string name="todo_el_dia">Egun osoa</string>
+    <string name="todos_estados">Egoera guztiak</string>
+    <string name="todos_los_dias">Egun guztiak</string>
+    <string name="todos_monitores">Monitore guztiak</string>
+    <string name="todos_premios">Sari guztiak trukatu ditzakezu jada!</string>
+    <string name="tu_proxima_reserva">Zure hurrengo erreserba</string>
+    <string name="tus_puntos">Zure puntuak</string>
+    <string name="ubicacion">Kokapena</string>
+    <string name="ultimas_anotaciones">Azken oharrak</string>
+    <string name="ultimas_plazas">Azken plazak</string>
+    <string name="ultimas_reservas">Azken erreserbak</string>
+    <string name="usar">Erabili</string>
+    <string name="v_alta_obligatoria">Alta data derrigorrezkoa da.</string>
+    <string name="v_alta_pasada">Alta data ezin da gaur baino lehenagokoa izan.</string>
+    <string name="v_apellidos_cortos">Abizenek gutxienez 2 letra izan behar dituzte.</string>
+    <string name="v_apellidos_letras">Abizenek letrak soilik izan ditzakete.</string>
+    <string name="v_apellidos_obligatorios">Abizenak derrigorrezkoak dira.</string>
+    <string name="v_codigo">Kodeak 6 karaktere ditu.</string>
+    <string name="v_comentario">Idatzi iruzkin bat.</string>
+    <string name="v_email_arroba">Postak @ izan behar du.</string>
+    <string name="v_email_obligatorio">Posta derrigorrezkoa da.</string>
+    <string name="v_email_valido">Idatzi baliozko posta bat.</string>
+    <string name="v_entre" tools:ignore="PluralsCandidate">%1$d eta %2$d artean egon behar du.</string>
+    <string name="v_fecha_futura">Data ezin da etorkizunekoa izan.</string>
+    <string name="v_hora">Idatzi ordua HH:MM moduan.</string>
+    <string name="v_hora_centro">Zentroa 06:00etatik 22:00etara dago irekita.</string>
+    <string name="v_nacimiento_futura">Jaiotze data ezin da etorkizunekoa izan.</string>
+    <string name="v_nacimiento_obligatoria">Jaiotze data derrigorrezkoa da.</string>
+    <string name="v_nacimiento_revisa">Berrikusi jaiotze data.</string>
+    <string name="v_no_coinciden">Pasahitzak ez datoz bat.</string>
+    <string name="v_nombre_corto">Izenak gutxienez 2 letra izan behar ditu.</string>
+    <string name="v_nombre_letras">Izenak letrak soilik izan ditzake.</string>
+    <string name="v_nombre_obligatorio">Izena derrigorrezkoa da.</string>
+    <string name="v_numero">Idatzi zenbaki bat.</string>
+    <string name="v_password_actual">Idatzi zure egungo pasahitza.</string>
+    <string name="v_password_corta">Pasahitzak gutxienez 6 karaktere izan behar ditu.</string>
+    <string name="v_password_mayuscula">Pasahitzak gutxienez maiuskula bat izan behar du.</string>
+    <string name="v_password_numero">Pasahitzak gutxienez zenbaki bat izan behar du.</string>
+    <string name="v_password_obligatoria">Pasahitza derrigorrezkoa da.</string>
+    <string name="v_repite_password">Errepikatu pasahitza.</string>
+    <string name="v_sala_formato">Letrak soilik eta, gehienez, zenbaki bat amaieran.</string>
+    <string name="v_sala_longitud">Izenak 3 eta 30 karaktere artean izan behar ditu.</string>
+    <string name="v_sala_obligatoria">Aretoaren izena derrigorrezkoa da.</string>
+    <string name="v_telefono_formato">9 zifra izan behar ditu eta 6, 7, 8 edo 9rekin hasi.</string>
+    <string name="v_telefono_numeros">Telefonoak zenbakiak bakarrik izan ditzake.</string>
+    <string name="v_telefono_obligatorio">Telefonoa derrigorrezkoa da.</string>
+    <string name="v_texto_minimo" tools:ignore="PluralsCandidate">%1$s gutxienez %2$d karaktere izan behar ditu.</string>
+    <string name="vale">Ados</string>
+    <string name="ver_alumnos">Ikasleak ikusi</string>
+    <string name="ver_comidas">Otorduak ikusi</string>
+    <string name="ver_ficha">Fitxa ikusi</string>
+    <string name="ver_mis_reservas">Nire erreserbak ikusi</string>
+    <string name="ver_todas">Guztiak ikusi</string>
+    <string name="ver_todas_mis_clases">Nire klase guztiak ikusi</string>
+    <string name="volver">Itzuli</string>
+    <string name="ya_reservada">Erreserbatuta jada</string>
+    <string name="dato_idioma">Hizkuntza: %1$s</string>
+    <string name="premios_flecha">Sariak →</string>
+    <!-- Días de la semana (1 = lunes) -->
+    <string-array name="dias">
+        <item>Astelehena</item>
+        <item>Asteartea</item>
+        <item>Asteazkena</item>
+        <item>Osteguna</item>
+        <item>Ostirala</item>
+        <item>Larunbata</item>
+        <item>Igandea</item>
+    </string-array>
+    <!-- Niveles de las actividades, en el mismo orden que en la base de datos -->
+    <string-array name="niveles">
+        <item>Hasiberria</item>
+        <item>Ertaina</item>
+        <item>Aurreratua</item>
+    </string-array>
+    <!-- Fotos que se pueden elegir para una actividad -->
+    <string-array name="imagenes">
+        <item>Spinning</item>
+        <item>Yoga</item>
+        <item>Pilates</item>
+        <item>CrossFit</item>
+        <item>Zumba</item>
+        <item>Funtzionala</item>
+        <item>GAP</item>
+        <item>BodyPump</item>
+        <item>Boxeoa</item>
+        <item>Aquagym</item>
+    </string-array>
+</resources>

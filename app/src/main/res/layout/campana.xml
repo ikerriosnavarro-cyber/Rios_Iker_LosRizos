@@ -23,7 +23,7 @@
         android:background="@drawable/bg_insignia"
         android:gravity="center"
         android:textColor="@color/white"
-        android:textSize="10sp"
+        android:textSize="11sp"
         android:textStyle="bold"
         android:visibility="gone" />
 </FrameLayout>

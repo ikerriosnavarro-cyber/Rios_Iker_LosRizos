@@ -2,10 +2,10 @@
 <!-- Pantalla de lista de los paneles: cabecera, menú lateral, título, filtros y ListView.
      Cada Activity enseña solo los filtros que necesita (los demás están ocultos). -->
 <androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/fondo">
+    android:layout_height="match_parent">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -63,12 +63,13 @@
 
             <EditText
                 android:id="@+id/etBuscar"
+                android:hint="@string/buscar_actividad"
                 style="@style/Campo"
                 android:layout_marginTop="12dp"
                 android:autofillHints=""
-                android:drawableStart="@android:drawable/ic_menu_search"
+                app:drawableStartCompat="@android:drawable/ic_menu_search"
                 android:drawablePadding="8dp"
-                android:drawableTint="@color/texto_suave"
+                app:drawableTint="@color/texto_suave"
                 android:inputType="text"
                 android:visibility="gone" />
 

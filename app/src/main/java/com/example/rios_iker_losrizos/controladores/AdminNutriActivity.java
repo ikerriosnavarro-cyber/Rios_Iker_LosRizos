@@ -35,14 +35,14 @@ public class AdminNutriActivity extends ListaActivity {
     @Override
     protected void cargar() {
         nutris = bd.listaNutricionistas(false);
-        tvDescripcion.setText(getString(R.string.n_profesionales, nutris.size()));
+        tvDescripcion.setText(Utilidades.plural(this, R.plurals.n_profesionales, 1, nutris.size()));
         ArrayList<Tarjeta> lista = new ArrayList<>();
         for (Usuario n : nutris) {
             Tarjeta t = new Tarjeta(n.idPerfil, n.nombreCompleto());
             t.avatar = Utilidades.iniciales(n.nombre, n.apellidos);
             t.subtitulo = n.especialidad + " · " + n.colegiado;
             t.detalle = n.email + " · " + n.telefono;
-            t.fecha = getString(R.string.n_clientes_activos, bd.clientesActivosNutri(n.idPerfil));
+            t.fecha = Utilidades.plural(this, R.plurals.n_clientes_activos, 1, bd.clientesActivosNutri(n.idPerfil));
             t.etiqueta = getString(n.activo() ? R.string.activo : R.string.inactivo);
             t.tono = n.activo() ? "ok" : "neutro";
             t.accion = getString(R.string.gestionar);

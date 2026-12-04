@@ -1,0 +1,790 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos de la app (es). Los mismos que el diccionario de idiomas de la web. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="es">
+    <string name="abrir_enlace">Abrir enlace</string>
+    <string name="abrir_menu">Abrir menú</string>
+    <string name="aceptar">Aceptar</string>
+    <string name="aceptar_cliente">Aceptar cliente</string>
+    <string name="aceptar_cliente_desc">%1$s quiere que hagas su seguimiento nutricional. ¿Aceptas la solicitud?</string>
+    <string name="activa">Activa</string>
+    <string name="activar">Activar</string>
+    <string name="actividad">Actividad</string>
+    <string name="actividad_desc">Define la actividad: nombre, foto, duración, plazas y nivel.</string>
+    <string name="actividad_favorita">Actividad favorita</string>
+    <string name="actividad_reciente">Actividad reciente</string>
+    <string name="actividades">Actividades</string>
+    <string name="actividades_deportivas">Actividades deportivas</string>
+    <string name="actividades_mas_reservadas">Actividades más reservadas</string>
+    <string name="actividades_populares">Actividades populares</string>
+    <string name="activo">Activo</string>
+    <string name="activos">Activos</string>
+    <string name="ahora_mismo">Ahora mismo</string>
+    <string name="alimentos">Alimentos</string>
+    <string name="alta_fecha">Alta: %1$s</string>
+    <string name="altas_acumuladas">Altas acumuladas en %1$s</string>
+    <string name="altas_registradas">Altas registradas</string>
+    <string name="alumnos_de_hoy">Alumnos de hoy</string>
+    <string name="anadir">Añadir</string>
+    <string name="anadir_comida">Añadir comida</string>
+    <string name="anadir_comida_mas">+ Añadir comida</string>
+    <string name="anadir_diario">Añadir al diario</string>
+    <string name="anotaciones_hoy">Anotaciones de hoy</string>
+    <string name="apellidos">Apellidos</string>
+    <string name="app_name" translatable="false">Los Rizos Fit Hub</string>
+    <plurals name="apuntado_en_n">
+        <item quantity="one">Estás apuntado en %1$d lista de espera</item>
+        <item quantity="many">Estás apuntado en %1$d listas de espera</item>
+        <item quantity="other">Estás apuntado en %1$d listas de espera</item>
+    </plurals>
+    <string name="apuntarme_espera">Apuntarme a la lista de espera</string>
+    <string name="archivada">Archivada</string>
+    <string name="archivar">Archivar</string>
+    <string name="asignar_cliente">Asignar cliente</string>
+    <string name="asignar_dieta">Asignar dieta</string>
+    <string name="asignar_dieta_a">Asignar dieta a %1$s</string>
+    <string name="asignar_plan">Asignar plan</string>
+    <string name="asignar_plan_desc">Elige un cliente y un nutricionista para vincularlos.</string>
+    <string name="asistencia">Asistencia</string>
+    <string name="aun_sin_datos">Aún sin datos</string>
+    <string name="ausente">Ausente</string>
+    <string name="avisos_admin">Avisos del centro</string>
+    <string name="ayuda_capacidad_clase">No puede superar la capacidad de la sala.</string>
+    <string name="ayuda_capacidad_sala">Entre 1 y 200 personas.</string>
+    <string name="ayuda_nombre_sala">Letras y, como mucho, un número al final (Sala 1).</string>
+    <string name="ayuda_password">Mínimo 6 caracteres, una mayúscula y un número.</string>
+    <string name="ayuda_password_larga">Mínimo 6 caracteres, con al menos una mayúscula y un número.</string>
+    <string name="ayuda_telefono">9 cifras, empezando por 6, 7, 8 o 9.</string>
+    <string name="buscar_actividad">Buscar actividad…</string>
+    <string name="buscar_alumno">Buscar alumno…</string>
+    <string name="buscar_cliente_correo">Buscar cliente o correo…</string>
+    <string name="buscar_cliente_largo">Buscar por nombre, apellidos o correo…</string>
+    <string name="buscar_codigo">Buscar por código…</string>
+    <string name="buscar_monitor_largo">Buscar por nombre, especialidad o correo…</string>
+    <string name="cambiar_contrasena">Cambiar contraseña</string>
+    <string name="cambiar_dieta">Cambiar dieta</string>
+    <string name="cambiar_estado">Cambiar estado</string>
+    <string name="cancelaciones">Cancelaciones</string>
+    <string name="canceladas">Canceladas</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="cancelar_reserva">Cancelar reserva</string>
+    <string name="cancelar_reserva_desc">Se liberará tu plaza para otra persona.</string>
+    <string name="cancelar_reserva_pregunta">¿Cancelar la reserva?</string>
+    <string name="canjear">Canjear</string>
+    <plurals name="canjear_desc">
+        <item quantity="one">Vas a canjear «%1$s» por %2$d punto.</item>
+        <item quantity="many">Vas a canjear «%1$s» por %2$d puntos.</item>
+        <item quantity="other">Vas a canjear «%1$s» por %2$d puntos.</item>
+    </plurals>
+    <string name="canjear_pregunta">¿Canjear el premio?</string>
+    <string name="canjes">Canjes</string>
+    <string name="cantidad">Cantidad</string>
+    <string name="capacidad">Capacidad</string>
+    <string name="capacidad_maxima">Capacidad máxima</string>
+    <string name="carga">Carga</string>
+    <string name="cena">Cena</string>
+    <string name="centro_gestion">Centro deportivo · Gestión</string>
+    <string name="cerrada">Cerrada</string>
+    <string name="cerrar">Cerrar</string>
+    <string name="cerrar_sesion">Cerrar sesión</string>
+    <string name="clase_completada">Clase completada</string>
+    <string name="clase_desc">Elige la actividad, el monitor, la sala, el día y la hora.</string>
+    <string name="clase_pasada">Clase ya empezada</string>
+    <string name="clases">Clases</string>
+    <string name="clases_de_hoy">Clases de hoy</string>
+    <string name="clases_disponibles">Clases disponibles</string>
+    <string name="clases_hoy">Clases hoy</string>
+    <string name="clases_semanales">Clases semanales</string>
+    <string name="cliente_desde">Cliente desde %1$s</string>
+    <plurals name="cliente_saludo">
+        <item quantity="one">%1$s, tienes %2$d reserva activa.</item>
+        <item quantity="many">%1$s, tienes %2$d reservas activas.</item>
+        <item quantity="other">%1$s, tienes %2$d reservas activas.</item>
+    </plurals>
+    <string name="clientes">Clientes</string>
+    <string name="clientes_activos">Clientes activos</string>
+    <string name="clientes_con_dieta">Clientes con dieta</string>
+    <string name="clientes_nuevos_mes">Clientes nuevos por mes</string>
+    <string name="codigo_recuperacion">Código de recuperación</string>
+    <string name="comentario">Comentario</string>
+    <string name="comentario_seguimiento">Escribe un comentario para el cliente…</string>
+    <string name="comentarios_nutri">Comentarios del nutricionista</string>
+    <string name="comida">Comida</string>
+    <string name="comida_linea" translatable="false">%1$s: %2$s (%3$s)</string>
+    <string name="completa">Completa</string>
+    <string name="completa_mayus">COMPLETA</string>
+    <string name="configuracion">Configuración</string>
+    <string name="confirmadas">Confirmadas</string>
+    <string name="confirmar_contrasena">Confirmar contraseña</string>
+    <string name="confirmar_contrasena_nueva">Confirmar contraseña nueva</string>
+    <string name="confirmar_nueva_contrasena">Confirmar nueva contraseña</string>
+    <string name="confirmar_reserva">Confirmar reserva</string>
+    <string name="contrasena">Contraseña</string>
+    <string name="contrasena_actual">Contraseña actual</string>
+    <string name="contrasena_nueva">Contraseña nueva</string>
+    <string name="correo">Correo</string>
+    <string name="correo_contacto">Correo de contacto</string>
+    <string name="correo_electronico">Correo electrónico</string>
+    <string name="correo_simulado">Correo enviado (simulado)</string>
+    <string name="correo_simulado_texto">Como la app no envía correos de verdad, aquí tienes el mensaje que llegaría a %1$s:\n\nTu código para restablecer la contraseña es %2$s. Caduca en 1 hora.</string>
+    <string name="crea_dieta_antes">Primero crea una dieta en la sección Dietas.</string>
+    <string name="crear_cuenta">Crear cuenta</string>
+    <string name="crear_dieta">Crear dieta</string>
+    <string name="cualquier_fecha">Cualquier fecha</string>
+    <string name="cuenta_de" translatable="false">%1$s · %2$s</string>
+    <string name="cuentas_demo">Cuentas de prueba (toca una para usarla)</string>
+    <string name="cumplimiento_medio">Cumplimiento medio</string>
+    <string name="cumplimiento_plan">Cumplimiento del plan</string>
+    <string name="dashboard">Dashboard</string>
+    <string name="dato_actividad">Actividad: %1$s</string>
+    <string name="dato_alta">Alta: %1$s</string>
+    <string name="dato_correo">Correo: %1$s</string>
+    <string name="dato_estado">Estado: %1$s</string>
+    <string name="dato_fecha">Fecha: %1$s</string>
+    <string name="dato_hora">Hora: %1$s</string>
+    <string name="dato_monitor">Monitor: %1$s</string>
+    <string name="dato_nacimiento">Nacimiento: %1$s</string>
+    <string name="dato_puntos">Puntos: %1$d</string>
+    <string name="dato_reservas_activas">Reservas activas: %1$d</string>
+    <string name="dato_sala">Sala: %1$s</string>
+    <string name="dato_telefono">Teléfono: %1$s</string>
+    <string name="datos_centro">Datos del centro</string>
+    <string name="datos_centro_desc">Información general del gimnasio.</string>
+    <string name="datos_demo">Datos de demostración</string>
+    <string name="datos_demo_desc">Vuelve a dejar la base de datos como al instalar la app, con los datos de ejemplo.</string>
+    <string name="datos_usuario_desc">Rellena los datos. Los campos con error se marcan en rojo.</string>
+    <string name="desactivar">Desactivar</string>
+    <string name="desayuno">Desayuno</string>
+    <string name="descripcion">Descripción</string>
+    <string name="desde_fecha">Desde el %1$s</string>
+    <string name="desde_hora">Desde las %1$s</string>
+    <string name="dia">Día</string>
+    <string name="diario_comidas">Diario de comidas</string>
+    <string name="diario_desc">Apunta lo que comes cada día</string>
+    <string name="dias_sin_anotar" tools:ignore="PluralsCandidate">%1$d días sin anotar</string>
+    <string name="dieta_vigente">Dieta vigente</string>
+    <string name="dietas">Dietas</string>
+    <string name="dietas_activas">Dietas activas</string>
+    <string name="dietas_desc">Crea planes y asígnalos a tus clientes.</string>
+    <string name="disponibilidad">Disponibilidad</string>
+    <string name="disponibilidad_desc">Tus horas libres y ocupadas de la semana</string>
+    <string name="disponible">Disponible</string>
+    <string name="distribucion_global">Distribución global</string>
+    <string name="duracion_minutos">Duración (minutos)</string>
+    <string name="editar">Editar</string>
+    <string name="editar_actividad">Editar actividad</string>
+    <string name="editar_cliente">Editar cliente</string>
+    <string name="editar_comida">Editar comida</string>
+    <string name="editar_dieta">Editar dieta</string>
+    <string name="editar_horario">Editar horario</string>
+    <string name="editar_monitor">Editar monitor</string>
+    <string name="editar_perfil">Editar perfil</string>
+    <string name="editar_recompensa">Editar recompensa</string>
+    <string name="editar_sala">Editar sala</string>
+    <string name="ejemplo_correo">nombre@correo.com</string>
+    <string name="ejemplo_correo_centro">tu@losrizos.com</string>
+    <string name="ejemplo_password">Ej. Rizos2025</string>
+    <string name="el_colegiado">El número de colegiado</string>
+    <string name="el_equipamiento">El equipamiento</string>
+    <string name="el_nombre">El nombre</string>
+    <string name="el_objetivo">El objetivo</string>
+    <string name="elige_cliente_plan">Elige un cliente y un plan.</string>
+    <string name="elige_nutricionista">Elige un nutricionista y solicita que te haga el seguimiento.</string>
+    <string name="eliminar">Eliminar</string>
+    <string name="eliminar_actividad_desc">Se borrarán también sus clases y reservas.</string>
+    <string name="eliminar_actividad_pregunta">¿Eliminar la actividad?</string>
+    <string name="eliminar_anotacion">¿Eliminar la anotación?</string>
+    <string name="eliminar_clase_desc">Se borrarán también sus reservas.</string>
+    <string name="eliminar_clase_pregunta">¿Eliminar el horario?</string>
+    <string name="eliminar_cliente_desc">Se borrarán sus reservas, puntos y datos de nutrición.</string>
+    <string name="eliminar_cliente_pregunta">¿Eliminar el cliente?</string>
+    <string name="eliminar_comida">¿Eliminar la comida?</string>
+    <string name="eliminar_monitor_desc">Se borrarán también sus clases y su disponibilidad.</string>
+    <string name="eliminar_monitor_pregunta">¿Eliminar el monitor?</string>
+    <string name="eliminar_nutri_desc">Se borrarán también sus dietas y sus clientes vinculados.</string>
+    <string name="eliminar_nutri_pregunta">¿Eliminar el nutricionista?</string>
+    <string name="eliminar_sala_desc">Se borrarán también las clases de esta sala.</string>
+    <string name="eliminar_sala_pregunta">¿Eliminar la sala?</string>
+    <string name="en_lista_espera">En lista de espera</string>
+    <string name="ensena_codigo">Enseña el código en recepción</string>
+    <string name="entregado">Entregado</string>
+    <string name="entregar_desc">El canje %1$s de %2$s se marcará como entregado.</string>
+    <string name="enviar_enlace">Enviar enlace</string>
+    <string name="equipamiento">Equipamiento</string>
+    <string name="err_actividad_repetida">Ya existe una actividad con ese nombre.</string>
+    <string name="err_clase_completa">La clase está completa.</string>
+    <string name="err_clase_no_existe">La clase no existe.</string>
+    <string name="err_clase_pasada">Esa clase ya ha empezado: no se puede reservar.</string>
+    <string name="err_colegiado_duplicado">Ese número de colegiado ya está registrado.</string>
+    <string name="err_correo_no_existe">No hay ninguna cuenta con ese correo.</string>
+    <string name="err_email_duplicado">Ya existe una cuenta con ese correo.</string>
+    <string name="err_enlace_caducado">El código ha caducado. Pide uno nuevo.</string>
+    <string name="err_enlace_invalido">El código no es válido.</string>
+    <string name="err_enlace_usado">Ese código ya se ha usado.</string>
+    <string name="err_faltan_datos_horario">Faltan actividades, monitores o salas activas para crear horarios.</string>
+    <string name="err_login">Correo o contraseña incorrectos, o la cuenta está desactivada.</string>
+    <string name="err_login_vacio">Escribe tu correo y tu contraseña.</string>
+    <string name="err_monitor_ocupado">El monitor ya tiene otra clase a esa hora.</string>
+    <string name="err_password_actual">La contraseña actual no es correcta.</string>
+    <string name="err_reserva_no_existe">La reserva no existe.</string>
+    <string name="err_sala_ocupada">La sala ya está ocupada a esa hora.</string>
+    <string name="err_sala_repetida">Ya existe una sala con ese nombre.</string>
+    <string name="err_sin_puntos">No tienes puntos suficientes.</string>
+    <string name="err_ya_en_espera">Ya estás en la lista de espera de esta clase.</string>
+    <string name="err_ya_reservada">Ya tienes reservada esta clase.</string>
+    <string name="especialidad">Especialidad</string>
+    <string name="estadisticas">Estadísticas</string>
+    <string name="estado">Estado</string>
+    <string name="estado_asistio">Asistió</string>
+    <string name="estado_cancelada">Cancelada</string>
+    <string name="estado_confirmada">Confirmada</string>
+    <string name="estado_no_asistio">No asistió</string>
+    <string name="estado_reservas">Estado de las reservas</string>
+    <string name="evolucion_clientes">Evolución de clientes</string>
+    <string name="explicacion_puntos">Suma 10 puntos por cada clase a la que asistas.</string>
+    <string name="fecha">Fecha</string>
+    <string name="fecha_alta">Fecha de alta</string>
+    <string name="fecha_nacimiento">Fecha de nacimiento</string>
+    <string name="foto_actividad">Foto de la actividad</string>
+    <string name="foto_centro">Foto del centro deportivo</string>
+    <string name="gestion_deportiva">Gestión deportiva</string>
+    <string name="gestionar">Gestionar</string>
+    <string name="gestionar_horarios">Gestionar horarios</string>
+    <string name="guardar">Guardar</string>
+    <string name="guardar_actividad">Guardar actividad</string>
+    <string name="guardar_cambios">Guardar cambios</string>
+    <string name="guardar_cliente">Guardar cliente</string>
+    <string name="guardar_contrasena">Guardar contraseña</string>
+    <string name="guardar_horario">Guardar horario</string>
+    <string name="guardar_monitor">Guardar monitor</string>
+    <string name="guardar_sala">Guardar sala</string>
+    <string name="hace_d">Hace %1$d d</string>
+    <string name="hace_h">Hace %1$d h</string>
+    <string name="hace_min">Hace %1$d min</string>
+    <string name="historial">Historial</string>
+    <string name="hola_nombre">¡Hola, %1$s!</string>
+    <string name="hora_inicio">Hora de inicio</string>
+    <string name="hora_libre">Libre</string>
+    <string name="hora_ocupada">Ocupada</string>
+    <string name="horario">Horario</string>
+    <string name="horario_apertura">Horario de apertura</string>
+    <string name="horarios">Horarios</string>
+    <string name="horarios_centro">Horarios del centro</string>
+    <string name="horarios_centro_desc">Todas las clases de la semana</string>
+    <string name="horarios_demanda">Horarios con más demanda</string>
+    <string name="horarios_desc">Programa las clases de la semana.</string>
+    <string name="horas_libres">Horas libres</string>
+    <string name="horas_ocupadas">Horas ocupadas</string>
+    <string name="horas_semanales">Horas semanales</string>
+    <string name="hoy">Hoy</string>
+    <string name="hoy_sin_clases">Hoy no tienes clases reservadas.</string>
+    <string name="hoy_sin_clases_monitor">Hoy no tienes clases.</string>
+    <string name="idioma">Idioma</string>
+    <string name="imagen">Imagen</string>
+    <string name="inactiva">Inactiva</string>
+    <string name="inactivo">Inactivo</string>
+    <string name="inactivos">Inactivos</string>
+    <string name="indicaciones">Indicaciones</string>
+    <string name="indicadores_centro">Indicadores del centro</string>
+    <string name="iniciar_sesion">Iniciar sesión</string>
+    <string name="inicio">Inicio</string>
+    <string name="introduce_credenciales">Introduce tus credenciales de acceso</string>
+    <string name="ir_iniciar_sesion">Ir a iniciar sesión</string>
+    <string name="la_descripcion">La descripción</string>
+    <string name="la_especialidad">La especialidad</string>
+    <string name="la_presentacion">La presentación</string>
+    <string name="la_ubicacion">La ubicación</string>
+    <string name="libres_de" tools:ignore="PluralsCandidate">%1$d libres de %2$d</string>
+    <string name="limpiar_filtros">Limpiar filtros</string>
+    <string name="lista_espera">Lista de espera</string>
+    <string name="login_retos">Retos y premios para clientes: suma puntos con cada clase.</string>
+    <string name="login_texto">Clases dirigidas, monitores titulados y salas equipadas. Gestiona tus reservas, horarios y retos desde un único panel.</string>
+    <string name="login_titular">Entrena, reserva y progresa con nosotros</string>
+    <string name="los_alimentos">Los alimentos</string>
+    <string name="marca" translatable="false">LOS RIZOS</string>
+    <string name="marca_cumplidas">Marca las comidas que has cumplido</string>
+    <string name="marcar_entregado">Marcar entregado</string>
+    <string name="marcar_leidas">Marcar todas como leídas</string>
+    <string name="media_manana">Media mañana</string>
+    <string name="media_semanal">Media de la semana</string>
+    <string name="merienda">Merienda</string>
+    <string name="mi_cuenta">Mi cuenta</string>
+    <string name="mi_dieta">Mi dieta</string>
+    <string name="mi_horario">Mi horario</string>
+    <string name="mi_nutricionista">Mi nutricionista</string>
+    <string name="mi_perfil">Mi perfil</string>
+    <string name="min_plazas_nivel" tools:ignore="PluralsCandidate">%1$d min · %2$d plazas · %3$s</string>
+    <string name="minimo_15">Mínimo 15 caracteres.</string>
+    <string name="minimo_20">Mínimo 20 caracteres.</string>
+    <string name="mis_alumnos">Mis alumnos</string>
+    <string name="mis_canjes">Mis canjes</string>
+    <string name="mis_clases">Mis clases</string>
+    <string name="mis_clases_de_hoy">Mis clases de hoy</string>
+    <string name="mis_clientes">Mis clientes</string>
+    <string name="mis_proximas_clases">Mis próximas clases</string>
+    <string name="mis_reservas">Mis reservas</string>
+    <string name="momento">Momento</string>
+    <string name="monitor">Monitor</string>
+    <string name="monitor_de">Monitor de %1$s</string>
+    <string name="monitor_dos_puntos">Monitor: %1$s</string>
+    <plurals name="monitor_saludo">
+        <item quantity="one">Monitor de %1$s · %2$s · %3$d clase hoy</item>
+        <item quantity="many">Monitor de %1$s · %2$s · %3$d clases hoy</item>
+        <item quantity="other">Monitor de %1$s · %2$s · %3$d clases hoy</item>
+    </plurals>
+    <string name="monitores">Monitores</string>
+    <plurals name="n_actividades_catalogo">
+        <item quantity="one">%1$d actividad en el catálogo</item>
+        <item quantity="many">%1$d actividades en el catálogo</item>
+        <item quantity="other">%1$d actividades en el catálogo</item>
+    </plurals>
+    <plurals name="n_activos">
+        <item quantity="one">%1$d activo</item>
+        <item quantity="many">%1$d activos</item>
+        <item quantity="other">%1$d activos</item>
+    </plurals>
+    <string name="n_alumnos" tools:ignore="PluralsCandidate">%1$d/%2$d alumnos</string>
+    <string name="n_alumnos_de" tools:ignore="PluralsCandidate">%1$d/%2$d alumnos</string>
+    <plurals name="n_alumnos_inscritos">
+        <item quantity="one">%1$d alumno inscrito en tus clases</item>
+        <item quantity="many">%1$d alumnos inscritos en tus clases</item>
+        <item quantity="other">%1$d alumnos inscritos en tus clases</item>
+    </plurals>
+    <plurals name="n_asistencias">
+        <item quantity="one">%1$d asistencia</item>
+        <item quantity="many">%1$d asistencias</item>
+        <item quantity="other">%1$d asistencias</item>
+    </plurals>
+    <plurals name="n_canjes_pendientes">
+        <item quantity="one">%1$d canje · %2$d pendientes</item>
+        <item quantity="many">%1$d canjes · %2$d pendientes</item>
+        <item quantity="other">%1$d canjes · %2$d pendientes</item>
+    </plurals>
+    <plurals name="n_clases">
+        <item quantity="one">%1$d clase</item>
+        <item quantity="many">%1$d clases</item>
+        <item quantity="other">%1$d clases</item>
+    </plurals>
+    <plurals name="n_clases_asignadas">
+        <item quantity="one">%1$d clase asignada esta semana</item>
+        <item quantity="many">%1$d clases asignadas esta semana</item>
+        <item quantity="other">%1$d clases asignadas esta semana</item>
+    </plurals>
+    <string name="n_clases_horas" tools:ignore="PluralsCandidate">%1$d clases · %2$s horas</string>
+    <plurals name="n_clases_programadas">
+        <item quantity="one">%1$d clase programada</item>
+        <item quantity="many">%1$d clases programadas</item>
+        <item quantity="other">%1$d clases programadas</item>
+    </plurals>
+    <plurals name="n_clases_semana">
+        <item quantity="one">%1$d clase esta semana</item>
+        <item quantity="many">%1$d clases esta semana</item>
+        <item quantity="other">%1$d clases esta semana</item>
+    </plurals>
+    <plurals name="n_clientes_activos">
+        <item quantity="one">%1$d cliente activo</item>
+        <item quantity="many">%1$d clientes activos</item>
+        <item quantity="other">%1$d clientes activos</item>
+    </plurals>
+    <plurals name="n_clientes_registrados">
+        <item quantity="one">%1$d cliente registrado</item>
+        <item quantity="many">%1$d clientes registrados</item>
+        <item quantity="other">%1$d clientes registrados</item>
+    </plurals>
+    <plurals name="n_comidas">
+        <item quantity="one">%1$d comida</item>
+        <item quantity="many">%1$d comidas</item>
+        <item quantity="other">%1$d comidas</item>
+    </plurals>
+    <plurals name="n_comidas_clientes">
+        <item quantity="one">%1$d comidas · %2$d cliente</item>
+        <item quantity="many">%1$d comidas · %2$d clientes</item>
+        <item quantity="other">%1$d comidas · %2$d clientes</item>
+    </plurals>
+    <plurals name="n_completas">
+        <item quantity="one">%1$d completa</item>
+        <item quantity="many">%1$d completas</item>
+        <item quantity="other">%1$d completas</item>
+    </plurals>
+    <string name="n_en_semana">%1$d en la semana</string>
+    <plurals name="n_espacios">
+        <item quantity="one">%1$d espacio</item>
+        <item quantity="many">%1$d espacios</item>
+        <item quantity="other">%1$d espacios</item>
+    </plurals>
+    <plurals name="n_monitores_plantilla">
+        <item quantity="one">%1$d monitor en plantilla</item>
+        <item quantity="many">%1$d monitores en plantilla</item>
+        <item quantity="other">%1$d monitores en plantilla</item>
+    </plurals>
+    <plurals name="n_plazas">
+        <item quantity="one">%1$d plaza</item>
+        <item quantity="many">%1$d plazas</item>
+        <item quantity="other">%1$d plazas</item>
+    </plurals>
+    <plurals name="n_profesionales">
+        <item quantity="one">%1$d profesional</item>
+        <item quantity="many">%1$d profesionales</item>
+        <item quantity="other">%1$d profesionales</item>
+    </plurals>
+    <plurals name="n_puntos">
+        <item quantity="one">%1$d punto</item>
+        <item quantity="many">%1$d puntos</item>
+        <item quantity="other">%1$d puntos</item>
+    </plurals>
+    <plurals name="n_recompensas">
+        <item quantity="one">%1$d recompensa</item>
+        <item quantity="many">%1$d recompensas</item>
+        <item quantity="other">%1$d recompensas</item>
+    </plurals>
+    <plurals name="n_reservas">
+        <item quantity="one">%1$d reserva</item>
+        <item quantity="many">%1$d reservas</item>
+        <item quantity="other">%1$d reservas</item>
+    </plurals>
+    <plurals name="n_reservas_encontradas">
+        <item quantity="one">%1$d de %2$d reserva</item>
+        <item quantity="many">%1$d de %2$d reservas</item>
+        <item quantity="other">%1$d de %2$d reservas</item>
+    </plurals>
+    <plurals name="n_salas_disponibles">
+        <item quantity="one">%1$d sala disponible</item>
+        <item quantity="many">%1$d salas disponibles</item>
+        <item quantity="other">%1$d salas disponibles</item>
+    </plurals>
+    <string name="n_sin_leer" tools:ignore="PluralsCandidate">%1$d sin leer</string>
+    <plurals name="n_solicitudes">
+        <item quantity="one">%1$d solicitud</item>
+        <item quantity="many">%1$d solicitudes</item>
+        <item quantity="other">%1$d solicitudes</item>
+    </plurals>
+    <plurals name="n_vinculaciones">
+        <item quantity="one">%1$d cliente vinculado</item>
+        <item quantity="many">%1$d clientes vinculados</item>
+        <item quantity="other">%1$d clientes vinculados</item>
+    </plurals>
+    <string name="nac_fecha">Nac. %1$s</string>
+    <string name="necesitan_revision">Necesitan revisión</string>
+    <string name="nivel">Nivel</string>
+    <string name="no_deshacer">Esta acción no se puede deshacer.</string>
+    <string name="no_dos_clases">Un monitor no puede dar dos clases a la vez.</string>
+    <string name="nombre">Nombre</string>
+    <string name="nombre_centro">Nombre del centro</string>
+    <string name="notificaciones">Notificaciones</string>
+    <string name="nueva">Nueva</string>
+    <string name="nueva_actividad">Nueva actividad</string>
+    <string name="nueva_actividad_mas">+ Nueva actividad</string>
+    <string name="nueva_contrasena">Nueva contraseña</string>
+    <string name="nueva_contrasena_opcional">Nueva contraseña (déjala vacía para no cambiarla)</string>
+    <string name="nueva_dieta">Nueva dieta</string>
+    <string name="nueva_dieta_mas">+ Nueva dieta</string>
+    <string name="nueva_mas">+ Nueva</string>
+    <string name="nueva_recompensa">Nueva recompensa</string>
+    <string name="nueva_sala">Nueva sala</string>
+    <string name="nueva_sala_mas">+ Nueva sala</string>
+    <string name="nuevo_cliente">Nuevo cliente</string>
+    <string name="nuevo_cliente_mas">+ Nuevo cliente</string>
+    <string name="nuevo_horario">Nuevo horario</string>
+    <string name="nuevo_horario_mas">+ Nuevo horario</string>
+    <string name="nuevo_monitor">Nuevo monitor</string>
+    <string name="nuevo_monitor_mas">+ Nuevo monitor</string>
+    <string name="numero_colegiado">Número de colegiado</string>
+    <string name="nutri_colegiado">%1$s · Colegiado %2$s</string>
+    <string name="nutricion">Nutrición</string>
+    <string name="nutricion_deportiva">Nutrición deportiva</string>
+    <string name="nutricion_desc">Tu nutricionista, tu dieta y tu diario</string>
+    <string name="nutricionistas">Nutricionistas</string>
+    <string name="objetivo">Objetivo</string>
+    <string name="observaciones">Observaciones</string>
+    <string name="ocupacion">Ocupación</string>
+    <string name="ocupacion_actividades">Ocupación por actividad</string>
+    <string name="ocupacion_media">Ocupación media</string>
+    <string name="ocupado_con">Ocupado con %1$s</string>
+    <string name="ok_actividad_creada">Actividad creada</string>
+    <string name="ok_actividad_eliminada">Actividad eliminada</string>
+    <string name="ok_actividad_guardada">Actividad guardada</string>
+    <string name="ok_anotacion_eliminada">Anotación eliminada</string>
+    <string name="ok_ausente">%1$s marcado como ausente</string>
+    <string name="ok_cancelada">Reserva cancelada</string>
+    <string name="ok_cancelada_espera">Reserva cancelada. La plaza pasa a la primera persona de la lista de espera.</string>
+    <string name="ok_canje">Tu código de canje es %1$s. Enséñalo en recepción para recoger el premio.</string>
+    <string name="ok_cliente_aceptado">Cliente aceptado</string>
+    <string name="ok_cliente_activado">Cuenta activada</string>
+    <string name="ok_cliente_asignado">%1$s asignado a %2$s</string>
+    <string name="ok_cliente_creado">Cliente creado</string>
+    <string name="ok_cliente_desactivado">Cuenta desactivada</string>
+    <string name="ok_cliente_eliminado">Cliente eliminado</string>
+    <string name="ok_cliente_guardado">Cliente guardado</string>
+    <string name="ok_comentario">Comentario enviado</string>
+    <string name="ok_comida_anadida">Comida añadida</string>
+    <string name="ok_comida_cumplida">Comida marcada como cumplida</string>
+    <string name="ok_comida_desmarcada">Comida desmarcada</string>
+    <string name="ok_comida_eliminada">Comida eliminada</string>
+    <string name="ok_comida_guardada">Comida guardada</string>
+    <string name="ok_comida_registrada">Comida registrada en el diario</string>
+    <string name="ok_cuenta_creada">Cuenta creada. Ya puedes iniciar sesión.</string>
+    <string name="ok_dieta_asignada">Dieta asignada</string>
+    <string name="ok_dieta_creada">Dieta creada</string>
+    <string name="ok_dieta_guardada">Dieta guardada</string>
+    <string name="ok_en_espera">Clase completa: te hemos apuntado a la lista de espera (posición %1$d).</string>
+    <string name="ok_entregado">Premio marcado como entregado</string>
+    <string name="ok_estado">Estado actualizado</string>
+    <string name="ok_horario_creado">Horario creado</string>
+    <string name="ok_horario_eliminado">Horario eliminado</string>
+    <string name="ok_horario_guardado">Horario guardado</string>
+    <string name="ok_leidas">Notificaciones marcadas como leídas</string>
+    <string name="ok_monitor_creado">Monitor creado</string>
+    <string name="ok_monitor_eliminado">Monitor eliminado</string>
+    <string name="ok_monitor_guardado">Monitor guardado</string>
+    <string name="ok_nutri_eliminado">Nutricionista eliminado</string>
+    <string name="ok_password_actualizada">Contraseña actualizada</string>
+    <string name="ok_password_cambiada">Contraseña cambiada. Ya puedes iniciar sesión.</string>
+    <string name="ok_password_cambiada_larga">Tu contraseña se ha cambiado correctamente. Ya puedes iniciar sesión con la nueva.</string>
+    <string name="ok_perfil">Perfil actualizado</string>
+    <string name="ok_plan_asignado">Plan asignado</string>
+    <string name="ok_presente">%1$s marcado como presente</string>
+    <string name="ok_recompensa">Recompensa guardada</string>
+    <string name="ok_reserva">Reserva confirmada: %1$s</string>
+    <string name="ok_reserva_marcada">Reserva marcada como «%1$s»</string>
+    <string name="ok_restablecido">Datos restablecidos</string>
+    <string name="ok_sala_creada">Sala creada</string>
+    <string name="ok_sala_eliminada">Sala eliminada</string>
+    <string name="ok_sala_guardada">Sala guardada</string>
+    <string name="ok_salir_espera">Has salido de la lista de espera</string>
+    <string name="ok_solicitud">Solicitud enviada</string>
+    <string name="olvido_password">¿Has olvidado tu contraseña?</string>
+    <string name="operativa">Operativa</string>
+    <string name="otro">Otro</string>
+    <string name="panel_de">Panel de %1$s</string>
+    <string name="pendiente">Pendiente</string>
+    <string name="planta_baja">Planta baja</string>
+    <plurals name="plazas_libres">
+        <item quantity="one">%1$d plaza libre</item>
+        <item quantity="many">%1$d plazas libres</item>
+        <item quantity="other">%1$d plazas libres</item>
+    </plurals>
+    <string name="plazas_ubicacion" tools:ignore="PluralsCandidate">%1$d plazas · %2$s</string>
+    <string name="porcentaje_ocupadas" formatted="false">% de plazas ocupadas</string>
+    <string name="porcentaje_semanal">%1$d %% esta semana</string>
+    <string name="posicion_de">Posición %1$d de %2$d</string>
+    <string name="posicion_n">Posición %1$d</string>
+    <string name="premio_canjeado">Premio canjeado</string>
+    <string name="premios">Premios</string>
+    <string name="presentacion">Presentación</string>
+    <string name="presente">Presente</string>
+    <string name="proxima_clase">Próxima clase</string>
+    <string name="proxima_hora_libre">Próxima hora libre</string>
+    <string name="proxima_reserva">Próxima reserva</string>
+    <string name="proximas">Próximas</string>
+    <string name="proximas_historial" tools:ignore="PluralsCandidate">%1$d próximas · %2$d en el historial</string>
+    <string name="puntos">Puntos</string>
+    <string name="puntos_password" translatable="false">••••••••</string>
+    <string name="quieres_reservar">¿Quieres reservar esta clase?</string>
+    <string name="recompensas">Recompensas</string>
+    <string name="recuperar_explicacion">Escribe tu correo y te enviaremos un código para crear una contraseña nueva.</string>
+    <string name="recuperar_password">Recuperar contraseña</string>
+    <string name="recuperar_texto">Escribe el código que te hemos enviado y elige una contraseña nueva.</string>
+    <string name="registrar_comida">Registrar comida</string>
+    <string name="registrar_comida_titulo">Registrar una comida</string>
+    <string name="registro_nutri">Registro de nutricionista</string>
+    <string name="registro_nutri_texto">Crea tu cuenta de nutricionista para hacer el seguimiento de los clientes del centro.</string>
+    <string name="reserva_ya_cancelada">Esta reserva ya está cancelada.</string>
+    <string name="reservada">Reservada</string>
+    <string name="reservar_clase">Reservar clase</string>
+    <string name="reservar_mayus">RESERVAR</string>
+    <string name="reservas">Reservas</string>
+    <string name="reservas_acumuladas">Reservas acumuladas</string>
+    <string name="reservas_confirmadas">Reservas confirmadas</string>
+    <string name="reservas_dia">Reservas por día</string>
+    <string name="reservas_este_mes">Reservas este mes</string>
+    <string name="reservas_hoy">Reservas hoy</string>
+    <string name="reservas_por_dia">Reservas por día</string>
+    <string name="reservas_por_franja">Reservas por franja horaria</string>
+    <string name="reservas_semana">Reservas de esta semana</string>
+    <string name="reservas_semana_stat">Reservas en la semana</string>
+    <string name="reservas_totales">Reservas totales</string>
+    <string name="restablecer">Restablecer</string>
+    <string name="restablecer_datos">Restablecer datos de ejemplo</string>
+    <string name="restablecer_desc">Se borrará todo lo que hayas cambiado y se volverán a cargar los datos de ejemplo.</string>
+    <string name="restablecer_password">Restablecer contraseña</string>
+    <string name="restablecer_pregunta">¿Restablecer los datos?</string>
+    <string name="resumen_centro">Usuarios: %1$d\nClases: %2$d\nSalas: %3$d</string>
+    <string name="revisa_campos">Revisa los campos marcados en rojo.</string>
+    <string name="revisa_datos">Revisa los datos.</string>
+    <string name="rol_admin">Administrador</string>
+    <string name="rol_cliente">Cliente</string>
+    <string name="rol_monitor">Monitor</string>
+    <string name="rol_nutri">Nutricionista</string>
+    <string name="sala">Sala</string>
+    <string name="sala_desc">Define el espacio: nombre, capacidad, ubicación y equipamiento.</string>
+    <string name="sala_dos_puntos">Sala: %1$s</string>
+    <string name="salas">Salas</string>
+    <string name="salir">Salir</string>
+    <string name="salir_espera_desc">Perderás tu posición en la lista.</string>
+    <string name="salir_espera_pregunta">¿Salir de la lista de espera?</string>
+    <string name="salir_lista">Salir de la lista</string>
+    <string name="salir_texto">¿Seguro que quieres cerrar sesión?</string>
+    <string name="seguimiento">Seguimiento</string>
+    <string name="seguimiento_desc">Cómo cumplen tus clientes su dieta</string>
+    <string name="seguro_cancelar">¿Seguro que quieres cancelar?</string>
+    <string name="seguro_cancelar_desc">La reserva quedará cancelada y la plaza se liberará.</string>
+    <string name="selecciona_cliente">Selecciona un cliente</string>
+    <string name="selecciona_especialidad">Selecciona una especialidad</string>
+    <string name="selecciona_especialidad_punto">Selecciona una especialidad.</string>
+    <string name="selecciona_horario">Selecciona un horario</string>
+    <string name="selecciona_horario_punto">Selecciona un horario.</string>
+    <string name="selecciona_plan">Selecciona un plan</string>
+    <string name="semana_en_curso">Semana en curso</string>
+    <string name="si_cancelar">Sí, cancelar</string>
+    <string name="siguiente_premio_dos_puntos">Siguiente premio: %1$s</string>
+    <plurals name="siguiente_premio_faltan">
+        <item quantity="one">Siguiente premio: %1$s (te falta %2$d punto)</item>
+        <item quantity="many">Siguiente premio: %1$s (te faltan %2$d puntos)</item>
+        <item quantity="other">Siguiente premio: %1$s (te faltan %2$d puntos)</item>
+    </plurals>
+    <string name="sin_actividades">No hay actividades.</string>
+    <string name="sin_alumnos_busqueda">No hay alumnos con esa búsqueda.</string>
+    <string name="sin_alumnos_clase">Nadie ha reservado esta clase todavía.</string>
+    <string name="sin_anotaciones">Sin anotaciones.</string>
+    <string name="sin_canjes">Todavía no has canjeado ningún premio.</string>
+    <string name="sin_canjes_admin">No hay canjes.</string>
+    <string name="sin_clases">No hay clases.</string>
+    <string name="sin_clases_filtros">No hay clases con esos filtros.</string>
+    <string name="sin_clases_monitor">No tienes clases asignadas.</string>
+    <string name="sin_clases_pendientes">Sin clases pendientes</string>
+    <string name="sin_clientes_busqueda">No hay clientes con esa búsqueda.</string>
+    <string name="sin_clientes_seguir">Todavía no tienes clientes a los que seguir.</string>
+    <string name="sin_clientes_vinculados">Todavía no tienes clientes vinculados.</string>
+    <string name="sin_comentarios">Todavía no hay comentarios.</string>
+    <string name="sin_comidas">Esta dieta aún no tiene comidas.</string>
+    <string name="sin_diario">Todavía no has anotado ninguna comida.</string>
+    <string name="sin_diario_etiqueta">Sin diario</string>
+    <string name="sin_dieta">Tu nutricionista todavía no te ha asignado una dieta.</string>
+    <string name="sin_dieta_asignada">Sin dieta asignada</string>
+    <string name="sin_dieta_vigente">Sin dieta vigente</string>
+    <string name="sin_dietas">Todavía no has creado ninguna dieta.</string>
+    <string name="sin_espera">No estás en ninguna lista de espera.</string>
+    <string name="sin_historial">Todavía no hay reservas pasadas.</string>
+    <string name="sin_monitores_busqueda">No hay monitores con esa búsqueda.</string>
+    <string name="sin_notificaciones">No tienes notificaciones.</string>
+    <string name="sin_nutris">No hay nutricionistas.</string>
+    <string name="sin_puntos">Todavía no has sumado puntos.</string>
+    <string name="sin_recompensas">No hay recompensas.</string>
+    <string name="sin_reservas_filtros">No hay reservas.</string>
+    <string name="sin_reservas_primera">Aún no tienes reservas. ¡Reserva tu primera clase!</string>
+    <string name="sin_reservas_proximas">Sin reservas próximas</string>
+    <string name="sin_reservas_proximas_largo">No tienes reservas próximas.</string>
+    <string name="sin_salas">No hay salas.</string>
+    <plurals name="sobre_n_plazas">
+        <item quantity="one">de %1$d plaza</item>
+        <item quantity="many">de %1$d plazas</item>
+        <item quantity="other">de %1$d plazas</item>
+    </plurals>
+    <string name="solicitar">Solicitar</string>
+    <string name="solicitar_pregunta">¿Solicitar seguimiento a %1$s?</string>
+    <string name="solicitar_seguimiento">Solicitar seguimiento</string>
+    <string name="solicitud_pendiente">Solicitud pendiente</string>
+    <string name="soy_nutricionista">Soy nutricionista: crear cuenta</string>
+    <plurals name="te_faltan_n">
+        <item quantity="one">Te falta %1$d punto</item>
+        <item quantity="many">Te faltan %1$d puntos</item>
+        <item quantity="other">Te faltan %1$d puntos</item>
+    </plurals>
+    <string name="telefono">Teléfono</string>
+    <string name="tipo_aviso">Aviso</string>
+    <string name="tipo_error">Error</string>
+    <string name="tipo_exito">Éxito</string>
+    <string name="tipo_info">Info</string>
+    <string name="todas_actividades">Todas las actividades</string>
+    <string name="todo_el_dia">Todo el día</string>
+    <string name="todos_estados">Todos los estados</string>
+    <string name="todos_los_dias">Todos los días</string>
+    <string name="todos_monitores">Todos los monitores</string>
+    <string name="todos_premios">¡Ya puedes canjear todos los premios!</string>
+    <string name="tu_proxima_reserva">Tu próxima reserva</string>
+    <string name="tus_puntos">Tus puntos</string>
+    <string name="ubicacion">Ubicación</string>
+    <string name="ultimas_anotaciones">Últimas anotaciones</string>
+    <string name="ultimas_plazas">Últimas plazas</string>
+    <string name="ultimas_reservas">Últimas reservas</string>
+    <string name="usar">Usar</string>
+    <string name="v_alta_obligatoria">La fecha de alta es obligatoria.</string>
+    <string name="v_alta_pasada">La fecha de alta no puede ser anterior a hoy.</string>
+    <string name="v_apellidos_cortos">Los apellidos deben tener al menos 2 letras.</string>
+    <string name="v_apellidos_letras">Los apellidos solo pueden tener letras.</string>
+    <string name="v_apellidos_obligatorios">Los apellidos son obligatorios.</string>
+    <string name="v_codigo">El código tiene 6 caracteres.</string>
+    <string name="v_comentario">Escribe un comentario.</string>
+    <string name="v_email_arroba">El correo debe llevar @.</string>
+    <string name="v_email_obligatorio">El correo es obligatorio.</string>
+    <string name="v_email_valido">Escribe un correo válido.</string>
+    <string name="v_entre" tools:ignore="PluralsCandidate">Debe estar entre %1$d y %2$d.</string>
+    <string name="v_fecha_futura">La fecha no puede ser futura.</string>
+    <string name="v_hora">Escribe la hora como HH:MM.</string>
+    <string name="v_hora_centro">El centro abre de 06:00 a 22:00.</string>
+    <string name="v_nacimiento_futura">La fecha de nacimiento no puede ser futura.</string>
+    <string name="v_nacimiento_obligatoria">La fecha de nacimiento es obligatoria.</string>
+    <string name="v_nacimiento_revisa">Revisa la fecha de nacimiento.</string>
+    <string name="v_no_coinciden">Las contraseñas no coinciden.</string>
+    <string name="v_nombre_corto">El nombre debe tener al menos 2 letras.</string>
+    <string name="v_nombre_letras">El nombre solo puede tener letras.</string>
+    <string name="v_nombre_obligatorio">El nombre es obligatorio.</string>
+    <string name="v_numero">Escribe un número.</string>
+    <string name="v_password_actual">Escribe tu contraseña actual.</string>
+    <string name="v_password_corta">La contraseña debe tener al menos 6 caracteres.</string>
+    <string name="v_password_mayuscula">La contraseña debe tener al menos una mayúscula.</string>
+    <string name="v_password_numero">La contraseña debe tener al menos un número.</string>
+    <string name="v_password_obligatoria">La contraseña es obligatoria.</string>
+    <string name="v_repite_password">Repite la contraseña.</string>
+    <string name="v_sala_formato">Solo letras y, como mucho, un número al final.</string>
+    <string name="v_sala_longitud">El nombre debe tener entre 3 y 30 caracteres.</string>
+    <string name="v_sala_obligatoria">El nombre de la sala es obligatorio.</string>
+    <string name="v_telefono_formato">Debe tener 9 cifras y empezar por 6, 7, 8 o 9.</string>
+    <string name="v_telefono_numeros">El teléfono solo puede tener números.</string>
+    <string name="v_telefono_obligatorio">El teléfono es obligatorio.</string>
+    <string name="v_texto_minimo" tools:ignore="PluralsCandidate">%1$s debe tener al menos %2$d caracteres.</string>
+    <string name="vale">Vale</string>
+    <string name="ver_alumnos">Ver alumnos</string>
+    <string name="ver_comidas">Ver comidas</string>
+    <string name="ver_ficha">Ver ficha</string>
+    <string name="ver_mis_reservas">Ver mis reservas</string>
+    <string name="ver_todas">Ver todas</string>
+    <string name="ver_todas_mis_clases">Ver todas mis clases</string>
+    <string name="volver">Volver</string>
+    <string name="ya_reservada">Ya reservada</string>
+    <string name="dato_idioma">Idioma: %1$s</string>
+    <string name="valor_sufijo" translatable="false">%1$d%2$s</string>
+    <string name="dos_datos" translatable="false">%1$s · %2$s</string>
+    <string name="premios_flecha">Premios →</string>
+    <string name="fraccion" translatable="false">%1$d/%2$d</string>
+    <string name="hora_por_defecto" translatable="false">10:00</string>
+    <string name="nacimiento_por_defecto" translatable="false" tools:ignore="TypographyDashes">1995-01-01</string>
+    <!-- Días de la semana (1 = lunes) -->
+    <string-array name="dias">
+        <item>Lunes</item>
+        <item>Martes</item>
+        <item>Miércoles</item>
+        <item>Jueves</item>
+        <item>Viernes</item>
+        <item>Sábado</item>
+        <item>Domingo</item>
+    </string-array>
+    <!-- Niveles de las actividades, en el mismo orden que en la base de datos -->
+    <string-array name="niveles">
+        <item>Principiante</item>
+        <item>Intermedio</item>
+        <item>Avanzado</item>
+    </string-array>
+    <!-- Fotos que se pueden elegir para una actividad -->
+    <string-array name="imagenes">
+        <item>Spinning</item>
+        <item>Yoga</item>
+        <item>Pilates</item>
+        <item>CrossFit</item>
+        <item>Zumba</item>
+        <item>Funcional</item>
+        <item>GAP</item>
+        <item>BodyPump</item>
+        <item>Boxeo</item>
+        <item>Aquagym</item>
+    </string-array>
+</resources>

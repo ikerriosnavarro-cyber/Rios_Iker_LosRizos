@@ -25,7 +25,7 @@ public class NutriClientesActivity extends ListaActivity {
     @Override
     protected void cargar() {
         vinculos = bd.vinculosDeNutri(yo.idPerfil, false);
-        tvDescripcion.setText(getString(R.string.n_vinculaciones, vinculos.size()));
+        tvDescripcion.setText(Utilidades.plural(this, R.plurals.n_vinculaciones, 1, vinculos.size()));
         ArrayList<Tarjeta> lista = new ArrayList<>();
         for (String[] v : vinculos) {
             int clienteId = Integer.parseInt(v[1]);

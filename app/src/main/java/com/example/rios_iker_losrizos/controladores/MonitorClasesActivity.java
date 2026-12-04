@@ -41,7 +41,7 @@ public class MonitorClasesActivity extends ListaActivity {
     @Override
     protected void cargar() {
         int total = bd.numero("SELECT COUNT(*) FROM clases WHERE monitor_id = ?", String.valueOf(yo.idPerfil));
-        tvDescripcion.setText(getString(R.string.n_clases_asignadas, total));
+        tvDescripcion.setText(Utilidades.plural(this, R.plurals.n_clases_asignadas, 1, total));
         clases = bd.listaClases(Math.max(0, spFiltro1.getSelectedItemPosition()), 0, yo.idPerfil, "");
         ArrayList<Tarjeta> lista = new ArrayList<>();
         for (Clase k : clases) {

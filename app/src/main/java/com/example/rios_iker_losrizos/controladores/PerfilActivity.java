@@ -1,5 +1,6 @@
 package com.example.rios_iker_losrizos.controladores;
 
+import java.util.Locale;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
@@ -99,7 +100,7 @@ public class PerfilActivity extends PanelActivity {
             etEspecialidadNutri = g.findViewById(R.id.etEspecialidad);
             etPresentacion = g.findViewById(R.id.etPresentacion);
             form.campo(etColegiado, g.findViewById(R.id.tvErrColegiado), v -> Validacion.texto(this, v, 4, R.string.el_colegiado))
-                    .campo(etEspecialidadNutri, g.findViewById(R.id.tvErrEspecialidad), v -> Validacion.texto(this, v, 3, R.string.la_especialidad))
+                    .campo(etEspecialidadNutri, g.findViewById(R.id.tvErrEspecialidadNutri), v -> Validacion.texto(this, v, 3, R.string.la_especialidad))
                     .campo(etPresentacion, g.findViewById(R.id.tvErrPresentacion), v -> Validacion.texto(this, v, 20, R.string.la_presentacion));
         }
 
@@ -187,7 +188,7 @@ public class PerfilActivity extends PanelActivity {
         }
         yo.nombre = etNombre.getText().toString().trim();
         yo.apellidos = etApellidos.getText().toString().trim();
-        yo.email = etEmail.getText().toString().trim().toLowerCase();
+        yo.email = etEmail.getText().toString().trim().toLowerCase(Locale.ROOT);
         yo.telefono = etTelefono.getText().toString().trim();
         String error = bd.actualizarDatosUsuario(yo);
         if (error == null && yo.esMonitor()) {

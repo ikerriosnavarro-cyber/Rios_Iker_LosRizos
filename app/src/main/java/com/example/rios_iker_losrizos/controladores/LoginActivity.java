@@ -80,7 +80,7 @@ public class LoginActivity extends AppCompatActivity {
         for (String[] d : DEMOS) {
             View fila = LayoutInflater.from(this).inflate(R.layout.fila_demo, llDemos, false);
             ((TextView) fila.findViewById(R.id.tvRolDemo)).setText(Utilidades.nombreRol(this, d[0]));
-            ((TextView) fila.findViewById(R.id.tvDatosDemo)).setText(d[1] + " · " + d[2]);
+            ((TextView) fila.findViewById(R.id.tvDatosDemo)).setText(getString(R.string.dos_datos, d[1], d[2]));
             fila.setOnClickListener(v -> {
                 etEmail.setText(d[1]);
                 etPassword.setText(d[2]);

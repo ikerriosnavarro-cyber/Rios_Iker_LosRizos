@@ -59,7 +59,7 @@ public class MonitorInicioActivity extends PanelActivity {
 
         LinearLayout saludo = Utilidades.panel(this, c);
         Utilidades.texto(this, saludo, getString(R.string.hola_nombre, yo.nombre), 1);
-        Utilidades.texto(this, saludo, getString(R.string.monitor_saludo, yo.especialidad,
+        Utilidades.texto(this, saludo, Utilidades.plural(this, R.plurals.monitor_saludo, 3, yo.especialidad,
                 Utilidades.nombreDia(this, hoy), deHoy.size()), 2);
 
         LinearLayout stats = new LinearLayout(this);

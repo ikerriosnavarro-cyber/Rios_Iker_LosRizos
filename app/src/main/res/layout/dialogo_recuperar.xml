@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Contenido de la ventana "Recuperar contraseña" (VentanaRecuperar en la web) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
@@ -22,6 +23,7 @@
 
     <EditText
         android:id="@+id/etCorreoRecuperar"
+                tools:ignore="LabelFor"
         style="@style/Campo"
         android:autofillHints="emailAddress"
         android:hint="@string/ejemplo_correo"
