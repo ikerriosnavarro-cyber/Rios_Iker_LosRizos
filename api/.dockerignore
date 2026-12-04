@@ -1,0 +1,9 @@
+# Nada de esto entra en la imagen (sobre todo .env, que tiene las claves)
+.env
+.env.*
+!.env.ejemplo
+target/
+.mvn/wrapper/maven-wrapper.jar
+.idea/
+.vscode/
+*.iml
