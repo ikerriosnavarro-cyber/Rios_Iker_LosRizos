@@ -135,10 +135,10 @@ public class Utilidades {
         Toolbar toolbar = a.findViewById(R.id.toolbar);
         a.setSupportActionBar(toolbar);
         a.getSupportActionBar().setTitle(titulo);
-        a.getSupportActionBar().setSubtitle(fechaLarga(a, hoy()) + " · " + a.getString(R.string.semana_en_curso));
+        a.getSupportActionBar().setSubtitle(a.getString(R.string.dos_datos, fechaLarga(a, hoy()), a.getString(R.string.semana_en_curso)));
 
-        // Barra lateral
-        DrawerLayout drawer = a.findViewById(R.id.main);
+        // Barra lateral (es la misma vista raíz de antes)
+        DrawerLayout drawer = raiz;
         toolbar.setNavigationOnClickListener(v -> drawer.openDrawer(GravityCompat.START));
         toolbar.setNavigationContentDescription(R.string.abrir_menu);
         pintarLateral(a, seccion);
