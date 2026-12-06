@@ -138,6 +138,8 @@ public class ReservaServicio {
         bd.ejecutar("UPDATE reservas SET estado = 'cancelada' WHERE id = ?", reservaId);
         avisos.notificar(avisos.usuarioDeCliente(clienteId), "Reserva cancelada",
                 "Tu reserva de " + k.get("actividad") + " ha sido cancelada.", "info");
+        // Correo al cliente: distinto si la ha cancelado él o el centro
+        correos.avisar(yo.esAdmin() ? CorreoServicio.Tipo.CANCELADA_CENTRO : CorreoServicio.Tipo.CANCELADA, clienteId, claseId, 0);
         Map<String, Object> res = new LinkedHashMap<>();
         res.put("mensaje", "Reserva cancelada.");
 
@@ -219,6 +221,7 @@ public class ReservaServicio {
         if (bd.ejecutar("DELETE FROM espera WHERE cliente_id = ? AND clase_id = ?", clienteId, claseId) == 0) {
             throw ErrorApi.noExiste("No estabas en la lista de espera de esa clase.");
         }
+        correos.avisar(CorreoServicio.Tipo.SALIDA_ESPERA, clienteId, claseId, 0);
     }
 
     /** Posición en la cola (1 = el primero), ordenando por fecha y luego por id. */

@@ -189,4 +189,42 @@ class ApiApplicationTests {
         assertTrue(correo.contains("\"to\":\"cliente@losrizos.com\""));
         assertTrue(correo.contains("Booking confirmed"), correo);
     }
+
+    /** Espera hasta 15 segundos a que llegue al relé un correo que contenga el texto. */
+    private String correoCon(String texto) throws Exception {
+        long fin = System.currentTimeMillis() + 15000;
+        while (System.currentTimeMillis() < fin) {
+            String c = CORREOS.poll(1, TimeUnit.SECONDS);
+            if (c != null && c.contains(texto)) return c;
+        }
+        return null;
+    }
+
+    @Test
+    void alCancelarOBorrarLaClaseLeLlegaOtroCorreo() throws Exception {
+        String token = login("cliente@losrizos.com", "cliente123");
+        String admin = login("admin@losrizos.com", "admin123");
+        CORREOS.clear();
+        // Una clase con plaza, empezando por el final para no coincidir con la otra prueba
+        int clase = 80;
+        HttpResponse<String> r = null;
+        for (; clase >= 2; clase--) {
+            r = pedirEnIdioma("/api/reservas", "{\"claseId\":" + clase + "}", token, "en");
+            if (r.statusCode() == 201) break;
+        }
+        assertEquals(201, r.statusCode());
+        assertTrue(correoCon("Booking confirmed") != null, "No ha llegado el correo de la reserva");
+        Matcher m = Pattern.compile("\"id\":(\\d+)").matcher(r.body());
+        assertTrue(m.find());
+
+        // 1) El cliente cancela
+        assertEquals(200, pedirEnIdioma("/api/reservas/" + m.group(1) + "/cancelar", "", token, "en").statusCode());
+        assertTrue(correoCon("Booking cancelled") != null, "No ha llegado el correo de reserva cancelada");
+
+        // 2) Vuelve a reservar y el administrador borra la clase
+        assertEquals(201, pedirEnIdioma("/api/reservas", "{\"claseId\":" + clase + "}", token, "en").statusCode());
+        assertTrue(correoCon("Booking confirmed") != null);
+        assertEquals(204, pedir("DELETE", "/api/clases/" + clase, null, admin).statusCode());
+        assertTrue(correoCon("Class cancelled") != null, "No ha llegado el correo de clase cancelada");
+    }
 }

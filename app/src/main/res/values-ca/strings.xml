@@ -819,4 +819,12 @@
     <string name="correo_espera_linea">La classe està completa, però t\'hem apuntat a la llista d\'espera. Ets el número %1$d. Si algú cancel·la, la plaça passa a ser teva i t\'arribarà un altre correu.</string>
     <string name="correo_nota_cancelar">Si no pots venir, cancel·la la reserva des de l\'app (Les meves reserves) perquè una altra persona pugui ocupar la teva plaça.</string>
     <string name="correo_nota_espera">Si ja no t\'interessa, pots sortir de la llista d\'espera des de l\'app (Llista d\'espera).</string>
+    <string name="correo_cancelada_asunto">Reserva cancel·lada</string>
+    <string name="correo_clase_cancelada_asunto">Classe cancel·lada</string>
+    <string name="correo_salida_asunto">Has sortit de la llista d\'espera</string>
+    <string name="correo_cancelada_linea">Hem cancel·lat la teva reserva, com vas demanar. Aquestes eren les dades de la classe:</string>
+    <string name="correo_cancelada_centro_linea">El centre ha cancel·lat la teva reserva. Aquestes eren les dades de la classe:</string>
+    <string name="correo_clase_cancelada_linea">El centre ha cancel·lat aquesta classe, així que la teva reserva queda anul·lada. Disculpa les molèsties.</string>
+    <string name="correo_salida_linea">Ja no ets a la llista d\'espera d\'aquesta classe i no t\'arribaran més avisos sobre ella.</string>
+    <string name="correo_nota_volver">Si vols, pots tornar a reservar aquesta o una altra classe des de l\'app (Classes).</string>
 </resources>

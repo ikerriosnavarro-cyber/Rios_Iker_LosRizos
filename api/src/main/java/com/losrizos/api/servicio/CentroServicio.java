@@ -36,14 +36,30 @@ public class CentroServicio {
 
     private final Bd bd;
     private final SemanaServicio semana;
+    private final CorreoServicio correos;
 
     /**
      * @param bd base de datos
      * @param semana para pasar a la semana nueva antes de enseñar el horario
+     * @param correos para avisar a los clientes cuando se borra su clase
      */
-    public CentroServicio(Bd bd, SemanaServicio semana) {
+    public CentroServicio(Bd bd, SemanaServicio semana, CorreoServicio correos) {
         this.bd = bd;
         this.semana = semana;
+        this.correos = correos;
+    }
+
+    /**
+     * Antes de borrar clases, prepara el correo de "clase cancelada" para los clientes que tenían plaza.
+     * Los datos se leen ahora (después ya no estarán) y el correo sale cuando se guarda el borrado.
+     * @param where condición sobre la tabla clases (c), por ejemplo "c.id = ?"
+     * @param id el valor de la condición
+     */
+    private void avisarClasesCanceladas(String where, long id) {
+        for (Map<String, Object> r : bd.lista("SELECT r.cliente_id, r.clase_id FROM reservas r JOIN clases c ON c.id = r.clase_id "
+                + "WHERE r.estado = 'confirmada' AND " + where, id)) {
+            correos.avisar(CorreoServicio.Tipo.CLASE_CANCELADA, ReservaServicio.num(r, "clienteId"), ReservaServicio.num(r, "claseId"), 0);
+        }
     }
 
     // ---------------------------------------------------------------- actividades
@@ -93,7 +109,9 @@ public class CentroServicio {
     }
 
     /** @param id actividad que se borra (con sus clases y reservas, por CASCADE) */
+    @Transactional
     public void borrarActividad(long id) {
+        avisarClasesCanceladas("c.actividad_id = ?", id);
         if (bd.ejecutar("DELETE FROM actividades WHERE id = ?", id) == 0) throw ErrorApi.noExiste("Esa actividad no existe.");
     }
 
@@ -134,7 +152,9 @@ public class CentroServicio {
     }
 
     /** @param id sala que se borra (y sus clases) */
+    @Transactional
     public void borrarSala(long id) {
+        avisarClasesCanceladas("c.sala_id = ?", id);
         if (bd.ejecutar("DELETE FROM salas WHERE id = ?", id) == 0) throw ErrorApi.noExiste("Esa sala no existe.");
     }
 
@@ -204,8 +224,10 @@ public class CentroServicio {
         return clase(id);
     }
 
-    /** @param id clase que se borra (con sus reservas) */
+    /** @param id clase que se borra (con sus reservas): a los que tenían plaza les llega un correo */
+    @Transactional
     public void borrarClase(long id) {
+        avisarClasesCanceladas("c.id = ?", id);
         if (bd.ejecutar("DELETE FROM clases WHERE id = ?", id) == 0) throw ErrorApi.noExiste("Esa clase no existe.");
     }
 

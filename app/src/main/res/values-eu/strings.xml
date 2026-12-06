@@ -784,4 +784,12 @@
     <string name="correo_espera_linea">Klasea beteta dago, baina itxaron-zerrendan sartu zaitugu. %1$d. postuan zaude. Norbaitek ezeztatzen badu, lekua zurea izango da eta beste mezu bat jasoko duzu.</string>
     <string name="correo_nota_cancelar">Ezin baduzu etorri, ezeztatu erreserba aplikaziotik (Nire erreserbak), beste norbaitek zure lekua har dezan.</string>
     <string name="correo_nota_espera">Jada interesatzen ez bazaizu, itxaron-zerrendatik irten zaitezke aplikaziotik (Itxaron-zerrenda).</string>
+    <string name="correo_cancelada_asunto">Erreserba ezeztatua</string>
+    <string name="correo_clase_cancelada_asunto">Klasea bertan behera</string>
+    <string name="correo_salida_asunto">Itxaron-zerrendatik irten zara</string>
+    <string name="correo_cancelada_linea">Zure erreserba ezeztatu dugu, eskatu bezala. Hauek ziren klasearen datuak:</string>
+    <string name="correo_cancelada_centro_linea">Kiroldegiak zure erreserba ezeztatu du. Hauek ziren klasearen datuak:</string>
+    <string name="correo_clase_cancelada_linea">Kiroldegiak klase hau bertan behera utzi du, beraz zure erreserbak ez du balio. Barkatu eragozpenak.</string>
+    <string name="correo_salida_linea">Jada ez zaude klase honen itxaron-zerrendan eta ez duzu horri buruzko abisu gehiago jasoko.</string>
+    <string name="correo_nota_volver">Nahi baduzu, klase hau edo beste bat berriro erreserba dezakezu aplikaziotik (Klaseak).</string>
 </resources>

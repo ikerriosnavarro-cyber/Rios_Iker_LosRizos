@@ -116,7 +116,7 @@ public class AdminReservasActivity extends ListaActivity {
                         // Cancelar libera la plaza para la lista de espera
                         Utilidades.confirmar(this, getString(R.string.cancelar_reserva_pregunta),
                                 getString(R.string.cancelar_reserva_desc), getString(R.string.cancelar_reserva), () -> {
-                                    Utilidades.toast(this, bd.cancelarReserva(res.id));
+                                    Utilidades.toast(this, bd.cancelarReserva(res.id, true));
                                     refrescar();
                                 });
                     } else {

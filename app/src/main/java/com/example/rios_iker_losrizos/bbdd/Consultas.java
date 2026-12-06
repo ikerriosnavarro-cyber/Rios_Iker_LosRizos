@@ -796,7 +796,9 @@ public class Consultas {
             apiAviso("DELETE", "/api/actividades/" + id, null);
             return;
         }
+        ArrayList<Object[]> avisos = clasesCanceladas("c.actividad_id = ?", id);
         escribir().delete("actividades", "id = ?", new String[]{s(id)});
+        mandarClasesCanceladas(avisos);
     }
 
     // ==================================================================
@@ -868,7 +870,9 @@ public class Consultas {
             apiAviso("DELETE", "/api/salas/" + id, null);
             return;
         }
+        ArrayList<Object[]> avisos = clasesCanceladas("c.sala_id = ?", id);
         escribir().delete("salas", "id = ?", new String[]{s(id)});
+        mandarClasesCanceladas(avisos);
     }
 
     /**
@@ -985,7 +989,36 @@ public class Consultas {
             apiAviso("DELETE", "/api/clases/" + id, null);
             return;
         }
+        ArrayList<Object[]> avisos = clasesCanceladas("c.id = ?", id);
         escribir().delete("clases", "id = ?", new String[]{s(id)});
+        mandarClasesCanceladas(avisos);
+    }
+
+    /**
+     * Antes de borrar clases, apunta quién tenía plaza en ellas (después ya no estarán los datos).
+     * @param where condición sobre clases (c), por ejemplo "c.id = ?"
+     * @param id valor de la condición
+     * @return pares {cliente, clase} para mandarles el correo
+     */
+    private ArrayList<Object[]> clasesCanceladas(String where, int id) {
+        ArrayList<Object[]> lista = new ArrayList<>();
+        Cursor c = leer().rawQuery("SELECT r.cliente_id, r.clase_id FROM reservas r JOIN clases c ON c.id = r.clase_id "
+                + "WHERE r.estado = 'confirmada' AND " + where, new String[]{s(id)});
+        while (c.moveToNext()) {
+            Usuario u = buscarCliente(c.getInt(0));
+            Clase k = buscarClase(c.getInt(1));
+            if (u != null && k != null) lista.add(new Object[]{u, k});
+        }
+        c.close();
+        return lista;
+    }
+
+    /** Manda el correo de "clase cancelada" a los que tenían plaza (si la app tiene el correo configurado). */
+    private void mandarClasesCanceladas(ArrayList<Object[]> avisos) {
+        for (Object[] a : avisos) {
+            Usuario u = (Usuario) a[0];
+            Correo.enviarReserva(ctx, u.email, u.nombre, (Clase) a[1], Correo.CLASE_CANCELADA, 0);
+        }
     }
 
     /**
@@ -1156,6 +1189,16 @@ public class Consultas {
      * Devuelve el mensaje que se enseña.
      */
     public String cancelarReserva(int reservaId) {
+        return cancelarReserva(reservaId, false);
+    }
+
+    /**
+     * Cancela una reserva (el cliente o el centro) y avisa por correo.
+     * @param reservaId id de la reserva
+     * @param porElCentro true si la cancela el administrador (cambia el texto del correo)
+     * @return el mensaje que se enseña
+     */
+    public String cancelarReserva(int reservaId, boolean porElCentro) {
         if (remoto()) {
             ApiClient.Respuesta r = ApiClient.pedir(ctx, "POST", "/api/reservas/" + reservaId + "/cancelar", null);
             if (!r.ok()) return r.mensaje(ctx);
@@ -1203,7 +1246,12 @@ public class Consultas {
         } finally {
             db.endTransaction();
         }
-        // El correo se manda cuando ya está guardado (fuera de la transacción)
+        // Los correos se mandan cuando ya está guardado (fuera de la transacción)
+        Usuario quienCancela = buscarCliente(clienteId);
+        if (quienCancela != null) {
+            Correo.enviarReserva(ctx, quienCancela.email, quienCancela.nombre, k,
+                    porElCentro ? Correo.RESERVA_CANCELADA_CENTRO : Correo.RESERVA_CANCELADA, 0);
+        }
         if (clienteConPlaza != 0) {
             Usuario u = buscarCliente(clienteConPlaza);
             if (u != null) Correo.enviarReserva(ctx, u.email, u.nombre, buscarClase(claseId), Correo.RESERVA_PLAZA_LIBERADA, 0);
@@ -1291,7 +1339,10 @@ public class Consultas {
             apiAviso("DELETE", "/api/espera/" + claseId, null);
             return;
         }
-        escribir().delete("espera", "cliente_id = ? AND clase_id = ?", new String[]{s(clienteId), s(claseId)});
+        if (escribir().delete("espera", "cliente_id = ? AND clase_id = ?", new String[]{s(clienteId), s(claseId)}) > 0) {
+            Usuario u = buscarCliente(clienteId);
+            if (u != null) Correo.enviarReserva(ctx, u.email, u.nombre, buscarClase(claseId), Correo.SALIDA_LISTA_ESPERA, 0);
+        }
     }
 
     // ==================================================================

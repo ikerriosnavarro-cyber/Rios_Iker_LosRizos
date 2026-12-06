@@ -131,6 +131,14 @@ public class Correo {
     public static final int RESERVA_PLAZA_LIBERADA = 1;
     /** la clase estaba llena y se ha apuntado a la lista de espera */
     public static final int RESERVA_LISTA_ESPERA = 2;
+    /** el propio cliente ha cancelado la reserva */
+    public static final int RESERVA_CANCELADA = 3;
+    /** la ha cancelado el centro (el administrador) */
+    public static final int RESERVA_CANCELADA_CENTRO = 4;
+    /** el centro ha borrado la clase */
+    public static final int CLASE_CANCELADA = 5;
+    /** ha salido de la lista de espera */
+    public static final int SALIDA_LISTA_ESPERA = 6;
 
     /**
      * Correo al cliente cuando consigue plaza en una clase (o se queda en la lista de espera).
@@ -140,13 +148,26 @@ public class Correo {
      * @param para correo del cliente
      * @param nombre nombre del cliente
      * @param k la clase
-     * @param tipo RESERVA_CONFIRMADA, RESERVA_PLAZA_LIBERADA o RESERVA_LISTA_ESPERA
+     * @param tipo RESERVA_CONFIRMADA, RESERVA_PLAZA_LIBERADA, RESERVA_LISTA_ESPERA, RESERVA_CANCELADA,
+     *             RESERVA_CANCELADA_CENTRO, CLASE_CANCELADA o SALIDA_LISTA_ESPERA
      * @param posicion posición en la lista de espera (solo para RESERVA_LISTA_ESPERA)
      */
     public static void enviarReserva(Context c, String para, String nombre, Clase k, int tipo, int posicion) {
         if (!configurado() || para == null || para.trim().isEmpty() || k == null || !hayInternet(c)) return;
         String titulo, linea, nota;
-        if (tipo == RESERVA_PLAZA_LIBERADA) {
+        String color = "#22974F"; // verde si tiene plaza
+        if (tipo == RESERVA_CANCELADA || tipo == RESERVA_CANCELADA_CENTRO || tipo == CLASE_CANCELADA) {
+            titulo = c.getString(tipo == CLASE_CANCELADA ? R.string.correo_clase_cancelada_asunto : R.string.correo_cancelada_asunto);
+            linea = c.getString(tipo == RESERVA_CANCELADA ? R.string.correo_cancelada_linea
+                    : tipo == RESERVA_CANCELADA_CENTRO ? R.string.correo_cancelada_centro_linea : R.string.correo_clase_cancelada_linea);
+            nota = c.getString(R.string.correo_nota_volver);
+            color = "#E7000B"; // rojo
+        } else if (tipo == SALIDA_LISTA_ESPERA) {
+            titulo = c.getString(R.string.correo_salida_asunto);
+            linea = c.getString(R.string.correo_salida_linea);
+            nota = c.getString(R.string.correo_nota_volver);
+            color = "#5E6878"; // gris
+        } else if (tipo == RESERVA_PLAZA_LIBERADA) {
             titulo = c.getString(R.string.correo_plaza_asunto);
             linea = c.getString(R.string.correo_plaza_linea);
             nota = c.getString(R.string.correo_nota_cancelar);
@@ -154,6 +175,7 @@ public class Correo {
             titulo = c.getString(R.string.correo_espera_asunto);
             linea = c.getString(R.string.correo_espera_linea, posicion);
             nota = c.getString(R.string.correo_nota_espera);
+            color = "#C27A0E"; // ámbar
         } else {
             titulo = c.getString(R.string.correo_reserva_asunto);
             linea = c.getString(R.string.correo_reserva_linea);
@@ -171,7 +193,7 @@ public class Correo {
         StringBuilder texto = new StringBuilder(c.getString(R.string.correo_hola, nombre)).append("\n\n").append(linea).append("\n\n");
         for (String[] d : datos) texto.append(d[0]).append(": ").append(d[1]).append("\n");
         texto.append("\n").append(nota).append("\n\nLos Rizos");
-        String html = htmlReserva(c, titulo, nombre, linea, datos, nota, tipo == RESERVA_LISTA_ESPERA);
+        String html = htmlReserva(c, titulo, nombre, linea, datos, nota, color);
         byte[] logo = leerLogo(c);
         HILO.execute(() -> {
             try {
@@ -293,7 +315,7 @@ public class Correo {
     /**
      * Mismo diseño que el correo de recuperar la contraseña, con una tabla con los datos de la clase.
      */
-    private static String htmlReserva(Context c, String titulo, String nombre, String linea, String[][] datos, String nota, boolean espera) {
+    private static String htmlReserva(Context c, String titulo, String nombre, String linea, String[][] datos, String nota, String color) {
         StringBuilder filas = new StringBuilder();
         for (int i = 0; i < datos.length; i++) {
             filas.append("<tr><td style=\"padding:8px 14px;font-size:12px;color:#5E6878;width:90px;\">").append(esc(datos[i][0])).append("</td>")
@@ -312,9 +334,9 @@ public class Correo {
                 + "</tr></table></td></tr>"
                 // franja naranja
                 + "<tr><td style=\"background:#EB5708;height:4px;line-height:4px;font-size:0;\">&nbsp;</td></tr>"
-                // saludo (verde si tiene plaza, ámbar si está esperando)
+                // título en verde (plaza), ámbar (esperando), rojo (cancelada) o gris (sale de la lista)
                 + "<tr><td style=\"padding:28px 24px 8px;\">"
-                + "<h1 style=\"margin:0 0 14px;font-size:20px;color:" + (espera ? "#C27A0E" : "#22974F") + ";\">" + esc(titulo) + "</h1>"
+                + "<h1 style=\"margin:0 0 14px;font-size:20px;color:" + color + ";\">" + esc(titulo) + "</h1>"
                 + "<p style=\"margin:0 0 10px;font-size:15px;font-weight:bold;\">" + esc(c.getString(R.string.correo_hola, nombre)) + "</p>"
                 + "<p style=\"margin:0 0 16px;font-size:14px;line-height:21px;color:#5E6878;\">" + esc(linea) + "</p>"
                 + "</td></tr>"

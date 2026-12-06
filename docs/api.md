@@ -152,12 +152,16 @@ mvnw spring-boot:run
    (con el botón Generate). Opcionales: `CORREO_SIMULADO`, `MAIL_USER` y `MAIL_PASSWORD`.
 5. Para los correos de las reservas: `MAIL_RELAY_URL` y `MAIL_RELAY_SECRET` (ver el apartado siguiente).
 
-### Correo al cliente cuando consigue plaza
+### Correos al cliente sobre sus reservas
 
 Cuando un cliente reserva una clase le llega un correo con la actividad, el día, la hora, la sala y el monitor.
 También cuando estaba en la lista de espera y alguien cancela (ahora la plaza es suya), y cuando se apunta a la
 lista de espera (le dice en qué posición está). El correo va en el idioma que usa en la app: la app lo manda en
 la cabecera `Accept-Language` y la API lo guarda en la columna `usuarios.idioma`.
+
+También le llega un correo cuando se cancela su reserva: si la cancela él, si la cancela el centro (administrador)
+o si el centro borra la clase (o la actividad o la sala de esa clase). Y uno corto cuando sale de la lista de espera.
+En el caso de borrar la clase, los datos se leen antes de borrarla y el correo sale cuando el borrado ya está guardado.
 
 **El problema:** Render, en el plan gratis, tiene cerrados los puertos de SMTP (25, 465 y 587), así que la API no
 puede conectarse a Gmail como hace la app para recuperar la contraseña.

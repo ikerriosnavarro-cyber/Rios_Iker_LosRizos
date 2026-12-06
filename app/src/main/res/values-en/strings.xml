@@ -784,4 +784,12 @@
     <string name="correo_espera_linea">The class is full, but we have added you to the waiting list. You are number %1$d. If someone cancels, the place will be yours and you will get another email.</string>
     <string name="correo_nota_cancelar">If you can\'t come, cancel the booking in the app (My bookings) so someone else can take your place.</string>
     <string name="correo_nota_espera">If you are no longer interested, you can leave the waiting list in the app (Waiting list).</string>
+    <string name="correo_cancelada_asunto">Booking cancelled</string>
+    <string name="correo_clase_cancelada_asunto">Class cancelled</string>
+    <string name="correo_salida_asunto">You\'ve left the waiting list</string>
+    <string name="correo_cancelada_linea">Your booking has been cancelled, as you asked. These were the class details:</string>
+    <string name="correo_cancelada_centro_linea">The centre has cancelled your booking. These were the class details:</string>
+    <string name="correo_clase_cancelada_linea">The centre has cancelled this class, so your booking no longer applies. Sorry for the inconvenience.</string>
+    <string name="correo_salida_linea">You are no longer on the waiting list for this class and you won\'t get any more notices about it.</string>
+    <string name="correo_nota_volver">If you like, you can book this or another class again in the app (Classes).</string>
 </resources>

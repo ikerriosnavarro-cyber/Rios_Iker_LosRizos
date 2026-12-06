@@ -11,6 +11,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -24,15 +25,16 @@ import com.losrizos.api.bd.Bd;
 import jakarta.annotation.PreDestroy;
 
 /**
- * Correos al cliente cuando consigue plaza en una clase (o se queda en la lista de espera).
+ * Correos al cliente sobre sus reservas: cuando consigue plaza, cuando se queda en la lista de espera,
+ * cuando se cancela su reserva (la cancele él, el centro o porque se borra la clase) y cuando sale de la lista de espera.
  * <p>Render, en el plan gratis, no deja conectarse a Gmail por SMTP (tiene cerrados los puertos 25, 465 y 587).
  * Por eso el correo no se manda directamente: se manda por HTTPS a un "relé", un Google Apps Script
  * publicado con mi cuenta de Gmail (api/apps-script/Codigo.gs), y es él quien envía el correo.
  * La dirección del relé y su clave salen de las variables de entorno MAIL_RELAY_URL y MAIL_RELAY_SECRET.</p>
  * <ul>
  *   <li>Si faltan, no se manda nada: solo se apunta en el log (la reserva se hace igual).</li>
- *   <li>Se manda en un hilo aparte y después de guardar la reserva, para que reservar no tarde
- *   y para no mandar un correo de una reserva que al final no se ha guardado.</li>
+ *   <li>Los datos se leen en el momento (así sirven aunque luego se borre la clase), pero el correo solo sale
+ *   en otro hilo y cuando la transacción se ha guardado: reservar no tarda más y no llega un correo de algo que ha fallado.</li>
  *   <li>El correo va en el idioma que usaba el cliente en la app (es, en, fr, ca o eu).</li>
  * </ul>
  *
@@ -51,7 +53,15 @@ public class CorreoServicio {
         /** Estaba en la lista de espera y alguien ha cancelado: ahora tiene plaza. */
         PLAZA_LIBERADA,
         /** La clase estaba llena y se ha apuntado a la lista de espera. */
-        LISTA_ESPERA
+        LISTA_ESPERA,
+        /** El propio cliente ha cancelado su reserva. */
+        CANCELADA,
+        /** La ha cancelado el centro (el administrador). */
+        CANCELADA_CENTRO,
+        /** El centro ha borrado la clase: su reserva ya no vale. */
+        CLASE_CANCELADA,
+        /** Ha salido de la lista de espera. */
+        SALIDA_ESPERA
     }
 
     /** Logo del centro (el mismo que la app), en el repositorio público de GitHub. */
@@ -107,7 +117,7 @@ public class CorreoServicio {
     }
 
     /**
-     * Prepara el correo para cuando se guarde la reserva (si no hay transacción, se manda ya).
+     * Prepara el correo y lo manda cuando se guarde la transacción (si no hay transacción, se manda ya).
      * @param tipo qué ha pasado
      * @param clienteId cliente
      * @param claseId clase
@@ -118,7 +128,19 @@ public class CorreoServicio {
             LOG.info("[Correo no enviado, relé sin configurar] {} cliente={} clase={}", tipo, clienteId, claseId);
             return;
         }
-        Runnable enviar = () -> hilo.execute(() -> enviar(tipo, clienteId, claseId, posicion));
+        // Los datos se leen ahora, dentro de la transacción: si luego se borra la clase, el correo ya los tiene
+        Map<String, Object> d = bd.una(SELECT_DATOS, clienteId, claseId);
+        if (d == null) return;
+        String para = texto(d.get("email"));
+        if (para.isBlank()) {
+            LOG.info("El cliente {} no tiene correo: no se manda nada", clienteId);
+            return;
+        }
+        Textos t = Textos.de(texto(d.get("idioma")));
+        String asunto = asunto(t, tipo) + ": " + texto(d.get("actividad"));
+        String json = "{\"secret\":" + js(secreto) + ",\"to\":" + js(para) + ",\"subject\":" + js(asunto)
+                + ",\"html\":" + js(html(t, tipo, d, posicion)) + "}";
+        Runnable enviar = () -> hilo.execute(() -> enviar(json, tipo, clienteId));
         if (TransactionSynchronizationManager.isSynchronizationActive()) {
             TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
                 @Override
@@ -131,25 +153,9 @@ public class CorreoServicio {
         }
     }
 
-    /** Lee los datos, monta el correo y lo manda al relé. Nunca lanza excepciones (va en otro hilo). */
-    private void enviar(Tipo tipo, long clienteId, long claseId, long posicion) {
+    /** Manda el correo ya montado al relé. Nunca lanza excepciones (va en otro hilo). */
+    private void enviar(String json, Tipo tipo, long clienteId) {
         try {
-            Map<String, Object> d = bd.una(SELECT_DATOS, clienteId, claseId);
-            if (d == null) return;
-            String para = texto(d.get("email"));
-            if (para.isBlank()) {
-                LOG.info("El cliente {} no tiene correo: no se manda nada", clienteId);
-                return;
-            }
-            Textos t = Textos.de(texto(d.get("idioma")));
-            String actividad = texto(d.get("actividad"));
-            String asunto = switch (tipo) {
-                case CONFIRMADA -> t.asuntoConfirmada;
-                case PLAZA_LIBERADA -> t.asuntoPlaza;
-                case LISTA_ESPERA -> t.asuntoEspera;
-            } + ": " + actividad;
-            String json = "{\"secret\":" + js(secreto) + ",\"to\":" + js(para) + ",\"subject\":" + js(asunto)
-                    + ",\"html\":" + js(html(t, tipo, d, posicion)) + "}";
             HttpRequest peticion = HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofSeconds(30))
                     .header("Content-Type", "application/json; charset=utf-8")
                     .POST(HttpRequest.BodyPublishers.ofString(json)).build();
@@ -170,10 +176,21 @@ public class CorreoServicio {
     @PreDestroy
     void cerrar() throws InterruptedException {
         hilo.shutdown();
-        hilo.awaitTermination(10, java.util.concurrent.TimeUnit.SECONDS);
+        hilo.awaitTermination(10, TimeUnit.SECONDS);
     }
 
     // ---------------------------------------------------------------- diseño del correo
+
+    static String asunto(Textos t, Tipo tipo) {
+        return switch (tipo) {
+            case CONFIRMADA -> t.asuntoConfirmada;
+            case PLAZA_LIBERADA -> t.asuntoPlaza;
+            case LISTA_ESPERA -> t.asuntoEspera;
+            case CANCELADA, CANCELADA_CENTRO -> t.asuntoCancelada;
+            case CLASE_CANCELADA -> t.asuntoClaseCancelada;
+            case SALIDA_ESPERA -> t.asuntoSalida;
+        };
+    }
 
     /**
      * Mismo diseño que el correo de recuperar contraseña de la app: azul marino #151D2D y naranja #EB5708,
@@ -184,13 +201,17 @@ public class CorreoServicio {
         String cuando = t.dias[Math.max(1, Math.min(7, dia)) - 1];
         String fecha = texto(d.get("fecha"));
         if (!fecha.isEmpty()) cuando += " " + LocalDate.parse(fecha).format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-        String titulo, linea, nota;
+        String titulo = asunto(t, tipo);
+        String linea, nota, acento;
         switch (tipo) {
-            case PLAZA_LIBERADA -> { titulo = t.asuntoPlaza; linea = t.lineaPlaza; nota = t.notaCancelar; }
-            case LISTA_ESPERA -> { titulo = t.asuntoEspera; linea = t.lineaEspera.formatted(posicion); nota = t.notaEspera; }
-            default -> { titulo = t.asuntoConfirmada; linea = t.lineaConfirmada; nota = t.notaCancelar; }
+            case PLAZA_LIBERADA -> { linea = t.lineaPlaza; nota = t.notaCancelar; acento = "#22974F"; }
+            case LISTA_ESPERA -> { linea = t.lineaEspera.formatted(posicion); nota = t.notaEspera; acento = "#C27A0E"; }
+            case CANCELADA -> { linea = t.lineaCancelada; nota = t.notaVolver; acento = "#E7000B"; }
+            case CANCELADA_CENTRO -> { linea = t.lineaCanceladaCentro; nota = t.notaVolver; acento = "#E7000B"; }
+            case CLASE_CANCELADA -> { linea = t.lineaClaseCancelada; nota = t.notaVolver; acento = "#E7000B"; }
+            case SALIDA_ESPERA -> { linea = t.lineaSalida; nota = t.notaVolver; acento = "#5E6878"; }
+            default -> { linea = t.lineaConfirmada; nota = t.notaCancelar; acento = "#22974F"; }
         }
-        String acento = tipo == Tipo.LISTA_ESPERA ? "#C27A0E" : "#22974F";
         return "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#EEF1F5;\">"
                 + "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#EEF1F5;padding:24px 12px;\"><tr><td align=\"center\">"
                 + "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:520px;background:#FFFFFF;border-radius:14px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#151D2D;\">"
@@ -284,12 +305,16 @@ public class CorreoServicio {
     static final class Textos {
         final String marca, pie, hola, actividad, dia, hora, sala, monitor;
         final String asuntoConfirmada, asuntoPlaza, asuntoEspera, lineaConfirmada, lineaPlaza, lineaEspera, notaCancelar, notaEspera;
+        final String asuntoCancelada, asuntoClaseCancelada, asuntoSalida, lineaCancelada, lineaCanceladaCentro, lineaClaseCancelada,
+                lineaSalida, notaVolver;
         final String[] dias;
 
         private Textos(String[] t, String[] dias) {
             marca = t[0]; pie = t[1]; hola = t[2]; actividad = t[3]; dia = t[4]; hora = t[5]; sala = t[6]; monitor = t[7];
             asuntoConfirmada = t[8]; asuntoPlaza = t[9]; asuntoEspera = t[10];
             lineaConfirmada = t[11]; lineaPlaza = t[12]; lineaEspera = t[13]; notaCancelar = t[14]; notaEspera = t[15];
+            asuntoCancelada = t[16]; asuntoClaseCancelada = t[17]; asuntoSalida = t[18];
+            lineaCancelada = t[19]; lineaCanceladaCentro = t[20]; lineaClaseCancelada = t[21]; lineaSalida = t[22]; notaVolver = t[23];
             this.dias = dias;
         }
 
@@ -311,7 +336,13 @@ public class CorreoServicio {
             "Se ha liberado una plaza y era para ti: tu reserva ya está confirmada. Estos son los datos de la clase:",
             "La clase está completa, pero te hemos apuntado a la lista de espera. Eres el número %d. Si alguien cancela, la plaza pasa a ser tuya y te llegará otro correo.",
             "Si no puedes venir, cancela la reserva desde la app (Mis reservas) para que otra persona pueda ocupar tu plaza.",
-            "Si ya no te interesa, puedes salir de la lista de espera desde la app (Lista de espera)."},
+            "Si ya no te interesa, puedes salir de la lista de espera desde la app (Lista de espera).",
+            "Reserva cancelada", "Clase cancelada", "Has salido de la lista de espera",
+            "Hemos cancelado tu reserva, como pediste. Estos eran los datos de la clase:",
+            "El centro ha cancelado tu reserva. Estos eran los datos de la clase:",
+            "El centro ha cancelado esta clase, así que tu reserva queda anulada. Sentimos las molestias.",
+            "Ya no estás en la lista de espera de esta clase y no te llegarán más avisos de ella.",
+            "Si quieres, puedes volver a reservar esta u otra clase desde la app (Clases)."},
             new String[]{"Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"});
 
         static final Textos EN = new Textos(new String[]{
@@ -322,7 +353,13 @@ public class CorreoServicio {
             "A place has become free and it's yours: your booking is now confirmed. These are the class details:",
             "The class is full, but we have added you to the waiting list. You are number %d. If someone cancels, the place will be yours and you will get another email.",
             "If you can't come, cancel the booking in the app (My bookings) so someone else can take your place.",
-            "If you are no longer interested, you can leave the waiting list in the app (Waiting list)."},
+            "If you are no longer interested, you can leave the waiting list in the app (Waiting list).",
+            "Booking cancelled", "Class cancelled", "You've left the waiting list",
+            "Your booking has been cancelled, as you asked. These were the class details:",
+            "The centre has cancelled your booking. These were the class details:",
+            "The centre has cancelled this class, so your booking no longer applies. Sorry for the inconvenience.",
+            "You are no longer on the waiting list for this class and you won't get any more notices about it.",
+            "If you like, you can book this or another class again in the app (Classes)."},
             new String[]{"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"});
 
         static final Textos FR = new Textos(new String[]{
@@ -333,7 +370,13 @@ public class CorreoServicio {
             "Une place s'est libérée et elle est pour vous : votre réservation est confirmée. Voici les détails du cours :",
             "Le cours est complet, mais nous vous avons inscrit sur la liste d'attente. Vous êtes le numéro %d. Si quelqu'un annule, la place sera à vous et vous recevrez un autre e-mail.",
             "Si vous ne pouvez pas venir, annulez la réservation dans l'application (Mes réservations) pour laisser votre place à quelqu'un d'autre.",
-            "Si cela ne vous intéresse plus, vous pouvez quitter la liste d'attente dans l'application (Liste d'attente)."},
+            "Si cela ne vous intéresse plus, vous pouvez quitter la liste d'attente dans l'application (Liste d'attente).",
+            "Réservation annulée", "Cours annulé", "Vous avez quitté la liste d'attente",
+            "Votre réservation a été annulée, comme vous l'avez demandé. Voici les détails du cours :",
+            "Le centre a annulé votre réservation. Voici les détails du cours :",
+            "Le centre a annulé ce cours, votre réservation n'est donc plus valable. Désolés pour le dérangement.",
+            "Vous n'êtes plus sur la liste d'attente de ce cours et vous ne recevrez plus d'avis à son sujet.",
+            "Si vous le souhaitez, vous pouvez réserver à nouveau ce cours ou un autre dans l'application (Cours)."},
             new String[]{"Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"});
 
         static final Textos CA = new Textos(new String[]{
@@ -344,7 +387,13 @@ public class CorreoServicio {
             "S'ha alliberat una plaça i era per a tu: la teva reserva ja està confirmada. Aquestes són les dades de la classe:",
             "La classe està completa, però t'hem apuntat a la llista d'espera. Ets el número %d. Si algú cancel·la, la plaça passa a ser teva i t'arribarà un altre correu.",
             "Si no pots venir, cancel·la la reserva des de l'app (Les meves reserves) perquè una altra persona pugui ocupar la teva plaça.",
-            "Si ja no t'interessa, pots sortir de la llista d'espera des de l'app (Llista d'espera)."},
+            "Si ja no t'interessa, pots sortir de la llista d'espera des de l'app (Llista d'espera).",
+            "Reserva cancel·lada", "Classe cancel·lada", "Has sortit de la llista d'espera",
+            "Hem cancel·lat la teva reserva, com vas demanar. Aquestes eren les dades de la classe:",
+            "El centre ha cancel·lat la teva reserva. Aquestes eren les dades de la classe:",
+            "El centre ha cancel·lat aquesta classe, així que la teva reserva queda anul·lada. Disculpa les molèsties.",
+            "Ja no ets a la llista d'espera d'aquesta classe i no t'arribaran més avisos sobre ella.",
+            "Si vols, pots tornar a reservar aquesta o una altra classe des de l'app (Classes)."},
             new String[]{"Dilluns", "Dimarts", "Dimecres", "Dijous", "Divendres", "Dissabte", "Diumenge"});
 
         static final Textos EU = new Textos(new String[]{
@@ -355,7 +404,13 @@ public class CorreoServicio {
             "Leku bat libre geratu da eta zuretzat zen: zure erreserba baieztatuta dago. Hauek dira klasearen datuak:",
             "Klasea beteta dago, baina itxaron-zerrendan sartu zaitugu. %d. postuan zaude. Norbaitek ezeztatzen badu, lekua zurea izango da eta beste mezu bat jasoko duzu.",
             "Ezin baduzu etorri, ezeztatu erreserba aplikaziotik (Nire erreserbak), beste norbaitek zure lekua har dezan.",
-            "Jada interesatzen ez bazaizu, itxaron-zerrendatik irten zaitezke aplikaziotik (Itxaron-zerrenda)."},
+            "Jada interesatzen ez bazaizu, itxaron-zerrendatik irten zaitezke aplikaziotik (Itxaron-zerrenda).",
+            "Erreserba ezeztatua", "Klasea bertan behera", "Itxaron-zerrendatik irten zara",
+            "Zure erreserba ezeztatu dugu, eskatu bezala. Hauek ziren klasearen datuak:",
+            "Kiroldegiak zure erreserba ezeztatu du. Hauek ziren klasearen datuak:",
+            "Kiroldegiak klase hau bertan behera utzi du, beraz zure erreserbak ez du balio. Barkatu eragozpenak.",
+            "Jada ez zaude klase honen itxaron-zerrendan eta ez duzu horri buruzko abisu gehiago jasoko.",
+            "Nahi baduzu, klase hau edo beste bat berriro erreserba dezakezu aplikaziotik (Klaseak)."},
             new String[]{"Astelehena", "Asteartea", "Asteazkena", "Osteguna", "Ostirala", "Larunbata", "Igandea"});
     }
 }

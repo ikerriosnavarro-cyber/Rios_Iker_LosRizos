@@ -829,4 +829,12 @@
     <string name="correo_espera_linea">La clase está completa, pero te hemos apuntado a la lista de espera. Eres el número %1$d. Si alguien cancela, la plaza pasa a ser tuya y te llegará otro correo.</string>
     <string name="correo_nota_cancelar">Si no puedes venir, cancela la reserva desde la app (Mis reservas) para que otra persona pueda ocupar tu plaza.</string>
     <string name="correo_nota_espera">Si ya no te interesa, puedes salir de la lista de espera desde la app (Lista de espera).</string>
+    <string name="correo_cancelada_asunto">Reserva cancelada</string>
+    <string name="correo_clase_cancelada_asunto">Clase cancelada</string>
+    <string name="correo_salida_asunto">Has salido de la lista de espera</string>
+    <string name="correo_cancelada_linea">Hemos cancelado tu reserva, como pediste. Estos eran los datos de la clase:</string>
+    <string name="correo_cancelada_centro_linea">El centro ha cancelado tu reserva. Estos eran los datos de la clase:</string>
+    <string name="correo_clase_cancelada_linea">El centro ha cancelado esta clase, así que tu reserva queda anulada. Sentimos las molestias.</string>
+    <string name="correo_salida_linea">Ya no estás en la lista de espera de esta clase y no te llegarán más avisos de ella.</string>
+    <string name="correo_nota_volver">Si quieres, puedes volver a reservar esta u otra clase desde la app (Clases).</string>
 </resources>

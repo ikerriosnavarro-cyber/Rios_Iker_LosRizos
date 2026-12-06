@@ -819,4 +819,12 @@
     <string name="correo_espera_linea">Le cours est complet, mais nous vous avons inscrit sur la liste d\'attente. Vous êtes le numéro %1$d. Si quelqu\'un annule, la place sera à vous et vous recevrez un autre e-mail.</string>
     <string name="correo_nota_cancelar">Si vous ne pouvez pas venir, annulez la réservation dans l\'application (Mes réservations) pour laisser votre place à quelqu\'un d\'autre.</string>
     <string name="correo_nota_espera">Si cela ne vous intéresse plus, vous pouvez quitter la liste d\'attente dans l\'application (Liste d\'attente).</string>
+    <string name="correo_cancelada_asunto">Réservation annulée</string>
+    <string name="correo_clase_cancelada_asunto">Cours annulé</string>
+    <string name="correo_salida_asunto">Vous avez quitté la liste d\'attente</string>
+    <string name="correo_cancelada_linea">Votre réservation a été annulée, comme vous l\'avez demandé. Voici les détails du cours :</string>
+    <string name="correo_cancelada_centro_linea">Le centre a annulé votre réservation. Voici les détails du cours :</string>
+    <string name="correo_clase_cancelada_linea">Le centre a annulé ce cours, votre réservation n\'est donc plus valable. Désolés pour le dérangement.</string>
+    <string name="correo_salida_linea">Vous n\'êtes plus sur la liste d\'attente de ce cours et vous ne recevrez plus d\'avis à son sujet.</string>
+    <string name="correo_nota_volver">Si vous le souhaitez, vous pouvez réserver à nouveau ce cours ou un autre dans l\'application (Cours).</string>
 </resources>

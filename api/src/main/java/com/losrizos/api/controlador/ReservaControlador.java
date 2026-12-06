@@ -101,12 +101,15 @@ public class ReservaControlador {
     /**
      * @param yo el cliente de la reserva o el admin
      * @param id reserva
+     * @param idioma idioma de la app (para el correo)
      * @return mensaje (y quién ha entrado desde la lista de espera)
      */
     @Operation(summary = "Cancelar reserva", description = "Si hay lista de espera, el primero se queda con la plaza")
     @Roles({"cliente", "admin"})
     @PostMapping("/api/reservas/{id}/cancelar")
-    public Map<String, Object> cancelar(Yo yo, @PathVariable long id) {
+    public Map<String, Object> cancelar(Yo yo, @PathVariable long id,
+            @RequestHeader(value = "Accept-Language", required = false) String idioma) {
+        if (yo.esCliente()) correos.guardarIdioma(yo.usuarioId(), idioma);
         return reservas.cancelar(yo, id);
     }
 
@@ -155,12 +158,15 @@ public class ReservaControlador {
     /**
      * @param yo cliente
      * @param claseId clase
+     * @param idioma idioma de la app (para el correo)
      */
     @Operation(summary = "Salir de la lista de espera (cliente)")
     @Roles("cliente")
     @DeleteMapping("/api/espera/{claseId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void salir(Yo yo, @PathVariable long claseId) {
+    public void salir(Yo yo, @PathVariable long claseId,
+            @RequestHeader(value = "Accept-Language", required = false) String idioma) {
+        correos.guardarIdioma(yo.usuarioId(), idioma);
         reservas.salirEspera(yo.clienteId(), claseId);
     }
 
