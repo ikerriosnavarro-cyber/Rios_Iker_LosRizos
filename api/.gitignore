@@ -35,3 +35,6 @@ build/
 ### Secretos (nunca a GitHub) ###
 .env
 application-local.properties
+
+### Clave del relé de correo (Apps Script) ###
+apps-script/SECRETO_LEEME.txt

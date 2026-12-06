@@ -819,4 +819,14 @@
     </string-array>
     <string name="err_sin_conexion">No se puede conectar con el servidor. Revisa la conexión e inténtalo de nuevo.</string>
     <string name="sesion_caducada">Tu sesión ha caducado. Vuelve a entrar.</string>
+    <!-- Correo al cliente cuando consigue plaza en una clase -->
+    <string name="correo_hora">Hora</string>
+    <string name="correo_reserva_asunto">Reserva confirmada</string>
+    <string name="correo_plaza_asunto">¡Tienes plaza!</string>
+    <string name="correo_espera_asunto">Estás en la lista de espera</string>
+    <string name="correo_reserva_linea">Tu plaza está reservada. Estos son los datos de la clase:</string>
+    <string name="correo_plaza_linea">Se ha liberado una plaza y era para ti: tu reserva ya está confirmada. Estos son los datos de la clase:</string>
+    <string name="correo_espera_linea">La clase está completa, pero te hemos apuntado a la lista de espera. Eres el número %1$d. Si alguien cancela, la plaza pasa a ser tuya y te llegará otro correo.</string>
+    <string name="correo_nota_cancelar">Si no puedes venir, cancela la reserva desde la app (Mis reservas) para que otra persona pueda ocupar tu plaza.</string>
+    <string name="correo_nota_espera">Si ya no te interesa, puedes salir de la lista de espera desde la app (Lista de espera).</string>
 </resources>

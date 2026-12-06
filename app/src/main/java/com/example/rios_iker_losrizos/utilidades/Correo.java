@@ -8,9 +8,11 @@ import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 
 import com.example.rios_iker_losrizos.BuildConfig;
 import com.example.rios_iker_losrizos.R;
+import com.example.rios_iker_losrizos.modelo.Clase;
 
 import java.io.ByteArrayOutputStream;
 import java.util.Properties;
@@ -123,6 +125,64 @@ public class Correo {
         });
     }
 
+    /** Tipos de correo de reservas */
+    public static final int RESERVA_CONFIRMADA = 0;
+    /** estaba en la lista de espera y alguien ha cancelado: ahora tiene plaza */
+    public static final int RESERVA_PLAZA_LIBERADA = 1;
+    /** la clase estaba llena y se ha apuntado a la lista de espera */
+    public static final int RESERVA_LISTA_ESPERA = 2;
+
+    /**
+     * Correo al cliente cuando consigue plaza en una clase (o se queda en la lista de espera).
+     * Solo se usa cuando la app funciona sin la API (si hay API, el correo lo manda la API).
+     * Si no hay correo configurado, el cliente no tiene email o no hay internet, no se manda nada.
+     * @param c contexto
+     * @param para correo del cliente
+     * @param nombre nombre del cliente
+     * @param k la clase
+     * @param tipo RESERVA_CONFIRMADA, RESERVA_PLAZA_LIBERADA o RESERVA_LISTA_ESPERA
+     * @param posicion posición en la lista de espera (solo para RESERVA_LISTA_ESPERA)
+     */
+    public static void enviarReserva(Context c, String para, String nombre, Clase k, int tipo, int posicion) {
+        if (!configurado() || para == null || para.trim().isEmpty() || k == null || !hayInternet(c)) return;
+        String titulo, linea, nota;
+        if (tipo == RESERVA_PLAZA_LIBERADA) {
+            titulo = c.getString(R.string.correo_plaza_asunto);
+            linea = c.getString(R.string.correo_plaza_linea);
+            nota = c.getString(R.string.correo_nota_cancelar);
+        } else if (tipo == RESERVA_LISTA_ESPERA) {
+            titulo = c.getString(R.string.correo_espera_asunto);
+            linea = c.getString(R.string.correo_espera_linea, posicion);
+            nota = c.getString(R.string.correo_nota_espera);
+        } else {
+            titulo = c.getString(R.string.correo_reserva_asunto);
+            linea = c.getString(R.string.correo_reserva_linea);
+            nota = c.getString(R.string.correo_nota_cancelar);
+        }
+        String cuando = Utilidades.fechaLarga(c, k.fecha);
+        String hora = k.horaInicio + " - " + k.horaFin;
+        String[][] datos = {
+                {c.getString(R.string.actividad), k.actividad},
+                {c.getString(R.string.dia), cuando},
+                {c.getString(R.string.correo_hora), hora},
+                {c.getString(R.string.sala), k.sala},
+                {c.getString(R.string.monitor), k.monitor}};
+        String asunto = titulo + ": " + k.actividad;
+        StringBuilder texto = new StringBuilder(c.getString(R.string.correo_hola, nombre)).append("\n\n").append(linea).append("\n\n");
+        for (String[] d : datos) texto.append(d[0]).append(": ").append(d[1]).append("\n");
+        texto.append("\n").append(nota).append("\n\nLos Rizos");
+        String html = htmlReserva(c, titulo, nombre, linea, datos, nota, tipo == RESERVA_LISTA_ESPERA);
+        byte[] logo = leerLogo(c);
+        HILO.execute(() -> {
+            try {
+                enviar(para.trim(), asunto, texto.toString(), html, logo);
+            } catch (MessagingException e) {
+                // la reserva ya está hecha: si el correo falla solo se apunta en el log
+                Log.w("Correo", "No se ha podido mandar el correo de la reserva: " + e.getMessage());
+            }
+        });
+    }
+
     /**
      * El mensaje lleva dos versiones (texto y HTML, el programa de correo elige) y el logo dentro
      */
@@ -225,6 +285,47 @@ public class Correo {
                 // aviso y pie
                 + "<tr><td style=\"padding:22px 24px 26px;\">"
                 + "<p style=\"margin:0;font-size:12px;line-height:18px;color:#5E6878;border-top:1px solid #DFE3EA;padding-top:14px;\">" + esc(c.getString(R.string.correo_ignorar)) + "</p>"
+                + "</td></tr>"
+                + "<tr><td style=\"background:#F6F7F9;padding:14px 24px;font-size:11px;color:#5E6878;text-align:center;\">" + esc(c.getString(R.string.correo_pie)) + "</td></tr>"
+                + "</table></td></tr></table></body></html>";
+    }
+
+    /**
+     * Mismo diseño que el correo de recuperar la contraseña, con una tabla con los datos de la clase.
+     */
+    private static String htmlReserva(Context c, String titulo, String nombre, String linea, String[][] datos, String nota, boolean espera) {
+        StringBuilder filas = new StringBuilder();
+        for (int i = 0; i < datos.length; i++) {
+            filas.append("<tr><td style=\"padding:8px 14px;font-size:12px;color:#5E6878;width:90px;\">").append(esc(datos[i][0])).append("</td>")
+                    .append("<td style=\"padding:8px 14px;font-size:14px;color:#151D2D;").append(i == 0 ? "font-weight:bold;" : "").append("\">")
+                    .append(esc(datos[i][1] == null ? "" : datos[i][1])).append("</td></tr>");
+        }
+        return "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#EEF1F5;\">"
+                + "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#EEF1F5;padding:24px 12px;\"><tr><td align=\"center\">"
+                + "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:520px;background:#FFFFFF;border-radius:14px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#151D2D;\">"
+                // cabecera azul marino con el logo
+                + "<tr><td style=\"background:#151D2D;padding:20px 24px;\">"
+                + "<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\"><tr>"
+                + "<td style=\"padding-right:12px;\"><img src=\"cid:logo\" width=\"44\" height=\"44\" alt=\"Los Rizos\" style=\"display:block;border:0;background:#FFFFFF;border-radius:10px;\"></td>"
+                + "<td><div style=\"font-size:20px;font-weight:bold;color:#FFFFFF;letter-spacing:1px;\">LOS RIZOS</div>"
+                + "<div style=\"font-size:11px;color:#B8C0CC;letter-spacing:2px;\">" + esc(c.getString(R.string.correo_marca)) + "</div></td>"
+                + "</tr></table></td></tr>"
+                // franja naranja
+                + "<tr><td style=\"background:#EB5708;height:4px;line-height:4px;font-size:0;\">&nbsp;</td></tr>"
+                // saludo (verde si tiene plaza, ámbar si está esperando)
+                + "<tr><td style=\"padding:28px 24px 8px;\">"
+                + "<h1 style=\"margin:0 0 14px;font-size:20px;color:" + (espera ? "#C27A0E" : "#22974F") + ";\">" + esc(titulo) + "</h1>"
+                + "<p style=\"margin:0 0 10px;font-size:15px;font-weight:bold;\">" + esc(c.getString(R.string.correo_hola, nombre)) + "</p>"
+                + "<p style=\"margin:0 0 16px;font-size:14px;line-height:21px;color:#5E6878;\">" + esc(linea) + "</p>"
+                + "</td></tr>"
+                // datos de la clase
+                + "<tr><td style=\"padding:0 24px;\">"
+                + "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F6F7F9;border-left:4px solid #EB5708;border-radius:8px;\">"
+                + filas
+                + "</table></td></tr>"
+                // nota y pie
+                + "<tr><td style=\"padding:20px 24px 26px;\">"
+                + "<p style=\"margin:0;font-size:12px;line-height:18px;color:#5E6878;border-top:1px solid #DFE3EA;padding-top:14px;\">" + esc(nota) + "</p>"
                 + "</td></tr>"
                 + "<tr><td style=\"background:#F6F7F9;padding:14px 24px;font-size:11px;color:#5E6878;text-align:center;\">" + esc(c.getString(R.string.correo_pie)) + "</td></tr>"
                 + "</table></td></tr></table></body></html>";

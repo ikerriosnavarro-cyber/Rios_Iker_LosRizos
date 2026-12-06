@@ -19,6 +19,10 @@ CREATE TABLE IF NOT EXISTS usuarios (
     estado     TEXT NOT NULL DEFAULT 'activo' CHECK (estado IN ('activo','inactivo'))
 );
 
+-- Idioma de la app de cada usuario (es, en, fr, ca, eu): los correos de reservas van en su idioma.
+-- Con ALTER ... IF NOT EXISTS se añade también en la base de datos de Supabase, que ya existía.
+ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS idioma TEXT NOT NULL DEFAULT 'es';
+
 CREATE TABLE IF NOT EXISTS user_roles (
     id       BIGSERIAL PRIMARY KEY,
     user_id  BIGINT NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,

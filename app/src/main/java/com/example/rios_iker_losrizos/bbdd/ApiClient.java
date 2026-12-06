@@ -8,6 +8,9 @@ import android.os.Looper;
 import com.example.rios_iker_losrizos.BuildConfig;
 import com.example.rios_iker_losrizos.R;
 
+import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.os.LocaleListCompat;
+
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -18,6 +21,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.Iterator;
+import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -170,6 +174,13 @@ public final class ApiClient {
         }
     }
 
+    /** @return el código del idioma elegido en la app (es, en, fr, ca o eu) */
+    private static String idiomaApp() {
+        LocaleListCompat l = AppCompatDelegate.getApplicationLocales();
+        Locale idioma = l.isEmpty() ? Locale.getDefault() : l.get(0);
+        return idioma == null ? "es" : idioma.getLanguage();
+    }
+
     /** La petición de verdad (siempre fuera del hilo principal). */
     private static Respuesta hacer(String metodo, String ruta, JSONObject cuerpo, String token) {
         Respuesta r = new Respuesta();
@@ -181,6 +192,8 @@ public final class ApiClient {
             con.setRequestMethod(metodo);
             con.setRequestProperty("Accept", "application/json");
             if (!token.isEmpty()) con.setRequestProperty("Authorization", "Bearer " + token);
+            // El idioma de la app: la API lo usa para mandar los correos de las reservas en ese idioma
+            con.setRequestProperty("Accept-Language", idiomaApp());
             if (cuerpo != null) {
                 con.setDoOutput(true);
                 con.setRequestProperty("Content-Type", "application/json; charset=utf-8");

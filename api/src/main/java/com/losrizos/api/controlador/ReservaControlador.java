@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
@@ -19,6 +20,7 @@ import com.losrizos.api.dto.Peticiones;
 import com.losrizos.api.seguridad.Roles;
 import com.losrizos.api.seguridad.Yo;
 import com.losrizos.api.servicio.Avisos;
+import com.losrizos.api.servicio.CorreoServicio;
 import com.losrizos.api.servicio.ReservaServicio;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -37,14 +39,17 @@ public class ReservaControlador {
 
     private final ReservaServicio reservas;
     private final Avisos avisos;
+    private final CorreoServicio correos;
 
     /**
      * @param reservas servicio de reservas
      * @param avisos notificaciones
+     * @param correos para guardar el idioma del cliente (el correo va en su idioma)
      */
-    public ReservaControlador(ReservaServicio reservas, Avisos avisos) {
+    public ReservaControlador(ReservaServicio reservas, Avisos avisos, CorreoServicio correos) {
         this.reservas = reservas;
         this.avisos = avisos;
+        this.correos = correos;
     }
 
     /**
@@ -79,13 +84,17 @@ public class ReservaControlador {
     /**
      * @param yo cliente
      * @param p clase
+     * @param idioma idioma de la app (es, en, fr, ca o eu)
      * @return la reserva
      */
-    @Operation(summary = "Reservar plaza (cliente)", description = "409 si ya la tiene o si la clase está llena")
+    @Operation(summary = "Reservar plaza (cliente)", description = "409 si ya la tiene o si la clase está llena. "
+            + "Le llega un correo de confirmación en el idioma de la cabecera Accept-Language.")
     @Roles("cliente")
     @PostMapping("/api/reservas")
     @ResponseStatus(HttpStatus.CREATED)
-    public Map<String, Object> reservar(Yo yo, @Valid @RequestBody Peticiones.ClaseId p) {
+    public Map<String, Object> reservar(Yo yo, @Valid @RequestBody Peticiones.ClaseId p,
+            @RequestHeader(value = "Accept-Language", required = false) String idioma) {
+        correos.guardarIdioma(yo.usuarioId(), idioma);
         return reservas.reservar(yo.clienteId(), p.claseId());
     }
 
@@ -130,13 +139,16 @@ public class ReservaControlador {
     /**
      * @param yo cliente
      * @param p clase llena
+     * @param idioma idioma de la app (es, en, fr, ca o eu)
      * @return posición en la cola
      */
-    @Operation(summary = "Apuntarme a la lista de espera (cliente)")
+    @Operation(summary = "Apuntarme a la lista de espera (cliente)", description = "Le llega un correo con su posición")
     @Roles("cliente")
     @PostMapping("/api/espera")
     @ResponseStatus(HttpStatus.CREATED)
-    public Map<String, Object> apuntar(Yo yo, @Valid @RequestBody Peticiones.ClaseId p) {
+    public Map<String, Object> apuntar(Yo yo, @Valid @RequestBody Peticiones.ClaseId p,
+            @RequestHeader(value = "Accept-Language", required = false) String idioma) {
+        correos.guardarIdioma(yo.usuarioId(), idioma);
         return reservas.apuntarEspera(yo.clienteId(), p.claseId());
     }
 

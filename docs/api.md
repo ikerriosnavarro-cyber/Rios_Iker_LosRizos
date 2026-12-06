@@ -123,6 +123,8 @@ Si no se pone, la app funciona igual que antes, solo con SQLite.
 - `HttpURLConnection` de Android no sabe hacer PATCH, así que los cambios de estado aceptan también PUT.
 - Al sincronizar en otro hilo podía salir "database is locked", porque cada `Consultas` abría su propio `DBHelper`.
   Ahora toda la app comparte uno (`DBHelper.de(context)`).
+- Render gratis no deja usar SMTP, así que los correos de las reservas no podían salir desde la API.
+  Lo resolví con un relé de Google Apps Script que los envía por HTTPS (apartado 7).
 
 ## 6. Arrancarla en mi PC
 
@@ -148,6 +150,44 @@ mvnw spring-boot:run
 3. Health Check Path: `/actuator/health`.
 4. Variables de entorno: `DB_URL` (la de Supabase con `?sslmode=require`), `DB_USER`, `DB_PASSWORD` y `JWT_SECRET`
    (con el botón Generate). Opcionales: `CORREO_SIMULADO`, `MAIL_USER` y `MAIL_PASSWORD`.
+5. Para los correos de las reservas: `MAIL_RELAY_URL` y `MAIL_RELAY_SECRET` (ver el apartado siguiente).
+
+### Correo al cliente cuando consigue plaza
+
+Cuando un cliente reserva una clase le llega un correo con la actividad, el día, la hora, la sala y el monitor.
+También cuando estaba en la lista de espera y alguien cancela (ahora la plaza es suya), y cuando se apunta a la
+lista de espera (le dice en qué posición está). El correo va en el idioma que usa en la app: la app lo manda en
+la cabecera `Accept-Language` y la API lo guarda en la columna `usuarios.idioma`.
+
+**El problema:** Render, en el plan gratis, tiene cerrados los puertos de SMTP (25, 465 y 587), así que la API no
+puede conectarse a Gmail como hace la app para recuperar la contraseña.
+
+**La solución:** un "relé" con Google Apps Script. Es un pequeño programa que se guarda en mi cuenta de Google
+(`api/apps-script/Codigo.gs`). La API le manda el correo por HTTPS (eso sí está permitido) y él lo envía con mi
+Gmail. Tiene un límite de unos 100 correos al día con una cuenta normal, que para el centro sobra.
+
+- `CorreoServicio` lo manda en un hilo aparte y solo cuando la reserva ya está guardada, para que reservar no tarde.
+- Si faltan `MAIL_RELAY_URL` o `MAIL_RELAY_SECRET`, o el cliente no tiene correo, no se manda nada y se apunta en el log.
+- La clave (`MAIL_RELAY_SECRET`) es para que nadie más pueda usar el relé para mandar correos con mi cuenta.
+  Está en `api/apps-script/SECRETO_LEEME.txt`, que no se sube a GitHub.
+- Sin API (modo local) la app manda el mismo correo con JavaMail si tiene configurado el correo en `local.properties`.
+
+Cómo se publica el relé:
+
+1. Entro en https://script.google.com con mi Gmail > **Nuevo proyecto**. Le pongo de nombre `Relé Los Rizos`.
+2. Borro lo que trae y pego el contenido de `api/apps-script/Codigo.gs`. Guardo.
+3. Arriba elijo la función `probar` y pulso **Ejecutar**. Google pide permiso para enviar correos en mi nombre:
+   lo acepto (sale el aviso de "aplicación no verificada" porque es mía: Configuración avanzada > Ir a...).
+   Me llega un correo de prueba.
+4. **Configuración del proyecto** (rueda dentada) > **Propiedades del script** > Añadir: nombre `SECRET`,
+   valor la clave de `SECRETO_LEEME.txt`.
+5. **Implementar > Nueva implementación** > tipo **Aplicación web**. Ejecutar como: **yo**.
+   Quién tiene acceso: **cualquier usuario**. Implementar y copio la URL (acaba en `/exec`).
+6. En Render > `losrizos-api` > **Environment** añado `MAIL_RELAY_URL` (la URL) y `MAIL_RELAY_SECRET` (la clave).
+   Render vuelve a arrancar la API solo.
+
+Si cambio el código del script, tengo que hacer **Implementar > Gestionar implementaciones > Editar > Nueva versión**
+para que la URL use el código nuevo.
 
 ## 8. Rutas de la API
 

@@ -3,21 +3,31 @@ package com.losrizos.api;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.net.InetSocketAddress;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
+
+import com.sun.net.httpserver.HttpServer;
 
 /**
  * Pruebas de la API contra un PostgreSQL de verdad que Testcontainers levanta en Docker
@@ -36,6 +46,48 @@ class ApiApplicationTests {
     @ServiceConnection
     static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:17");
 
+    /** Correos que le llegan al relé falso (el JSON que manda la API). */
+    static final BlockingQueue<String> CORREOS = new LinkedBlockingQueue<>();
+
+    /**
+     * Relé de correo falso, en lugar del Apps Script de Google. Igual que Google, contesta al POST
+     * con una redirección 302 y la respuesta está en la otra dirección.
+     */
+    static final HttpServer RELE = crearRele();
+
+    static HttpServer crearRele() {
+        try {
+            HttpServer s = HttpServer.create(new InetSocketAddress("localhost", 0), 0);
+            s.createContext("/exec", h -> {
+                CORREOS.add(new String(h.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
+                h.getResponseHeaders().add("Location", "/respuesta");
+                h.sendResponseHeaders(302, -1);
+                h.close();
+            });
+            s.createContext("/respuesta", h -> {
+                byte[] ok = "{\"ok\":true}".getBytes(StandardCharsets.UTF_8);
+                h.sendResponseHeaders(200, ok.length);
+                h.getResponseBody().write(ok);
+                h.close();
+            });
+            s.start();
+            return s;
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    @DynamicPropertySource
+    static void rele(DynamicPropertyRegistry r) {
+        r.add("losrizos.correo.relay-url", () -> "http://localhost:" + RELE.getAddress().getPort() + "/exec");
+        r.add("losrizos.correo.relay-secret", () -> "clave-de-prueba");
+    }
+
+    @AfterAll
+    static void pararRele() {
+        RELE.stop(0);
+    }
+
     @Value("${local.server.port}")
     int puerto;
 
@@ -53,6 +105,13 @@ class ApiApplicationTests {
                 .method(metodo, json == null ? HttpRequest.BodyPublishers.noBody() : HttpRequest.BodyPublishers.ofString(json));
         if (token != null) b.header("Authorization", "Bearer " + token);
         return http.send(b.build(), HttpResponse.BodyHandlers.ofString());
+    }
+
+    private HttpResponse<String> pedirEnIdioma(String ruta, String json, String token, String idioma) throws Exception {
+        HttpRequest r = HttpRequest.newBuilder(URI.create(base + ruta)).header("Content-Type", "application/json")
+                .header("Authorization", "Bearer " + token).header("Accept-Language", idioma)
+                .POST(HttpRequest.BodyPublishers.ofString(json)).build();
+        return http.send(r, HttpResponse.BodyHandlers.ofString());
     }
 
     private String login(String email, String password) throws Exception {
@@ -112,5 +171,22 @@ class ApiApplicationTests {
         assertEquals(200, pedir("GET", "/api/auth/yo", null, token).statusCode());
         assertEquals(204, pedir("POST", "/api/auth/logout", null, token).statusCode());
         assertEquals(401, pedir("GET", "/api/auth/yo", null, token).statusCode());
+    }
+
+    @Test
+    void alReservarLeLlegaUnCorreoEnSuIdioma() throws Exception {
+        String token = login("cliente@losrizos.com", "cliente123");
+        CORREOS.clear();
+        // Busca una clase con plaza que todavía no tenga reservada
+        int creada = 0;
+        for (int clase = 2; clase <= 60 && creada != 201; clase++) {
+            creada = pedirEnIdioma("/api/reservas", "{\"claseId\":" + clase + "}", token, "en").statusCode();
+        }
+        assertEquals(201, creada);
+        String correo = CORREOS.poll(15, TimeUnit.SECONDS);
+        assertTrue(correo != null, "No ha llegado ningún correo al relé");
+        assertTrue(correo.contains("\"secret\":\"clave-de-prueba\""));
+        assertTrue(correo.contains("\"to\":\"cliente@losrizos.com\""));
+        assertTrue(correo.contains("Booking confirmed"), correo);
     }
 }

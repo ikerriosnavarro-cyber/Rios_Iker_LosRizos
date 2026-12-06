@@ -16,6 +16,7 @@ import com.example.rios_iker_losrizos.modelo.Reserva;
 import com.example.rios_iker_losrizos.modelo.Sala;
 import com.example.rios_iker_losrizos.modelo.Usuario;
 import com.example.rios_iker_losrizos.utilidades.Cifrado;
+import com.example.rios_iker_losrizos.utilidades.Correo;
 import com.example.rios_iker_losrizos.utilidades.Utilidades;
 
 import static com.example.rios_iker_losrizos.bbdd.ApiClient.json;
@@ -1144,6 +1145,8 @@ public class Consultas {
         if (cliente != null) {
             notificar(usuarioMonitor, "Nuevo alumno inscrito",
                     cliente.nombreCompleto() + " se ha inscrito en tu clase de " + k.actividad + ".", "info");
+            // Correo de confirmación al cliente (solo si la app tiene el correo configurado)
+            Correo.enviarReserva(ctx, cliente.email, cliente.nombre, k, Correo.RESERVA_CONFIRMADA, 0);
         }
         return null;
     }
@@ -1170,6 +1173,7 @@ public class Consultas {
         // Todo en una transacción: o se cancela y se pasa al siguiente de la cola, o no se hace nada
         SQLiteDatabase db = escribir();
         String mensaje;
+        int clienteConPlaza = 0; // el de la lista de espera que se queda con la plaza
         db.beginTransaction();
         try {
             db.execSQL("UPDATE reservas SET estado = 'cancelada' WHERE id = ?", new Object[]{reservaId});
@@ -1192,11 +1196,17 @@ public class Consultas {
                 notificar(usuarioDeCliente(siguiente), "Plaza disponible",
                         "Se ha liberado una plaza de " + k.actividad + " y tu reserva está confirmada.", "exito");
                 mensaje = ctx.getString(R.string.ok_cancelada_espera);
+                clienteConPlaza = siguiente;
             }
             e.close();
             db.setTransactionSuccessful();
         } finally {
             db.endTransaction();
+        }
+        // El correo se manda cuando ya está guardado (fuera de la transacción)
+        if (clienteConPlaza != 0) {
+            Usuario u = buscarCliente(clienteConPlaza);
+            if (u != null) Correo.enviarReserva(ctx, u.email, u.nombre, buscarClase(claseId), Correo.RESERVA_PLAZA_LIBERADA, 0);
         }
         return mensaje;
     }
@@ -1229,6 +1239,11 @@ public class Consultas {
         v.put("clase_id", claseId);
         v.put("creada_en", Utilidades.ahora());
         escribir().insert("espera", null, v);
+        Usuario u = buscarCliente(clienteId);
+        if (u != null) {
+            Correo.enviarReserva(ctx, u.email, u.nombre, buscarClase(claseId), Correo.RESERVA_LISTA_ESPERA,
+                    posicionEspera(clienteId, claseId));
+        }
         return null;
     }
 

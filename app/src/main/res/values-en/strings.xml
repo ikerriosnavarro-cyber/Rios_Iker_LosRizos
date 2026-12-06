@@ -774,4 +774,14 @@
     </string-array>
     <string name="err_sin_conexion">Cannot reach the server. Check your connection and try again.</string>
     <string name="sesion_caducada">Your session has expired. Please log in again.</string>
+    <!-- Correo al cliente cuando consigue plaza en una clase -->
+    <string name="correo_hora">Time</string>
+    <string name="correo_reserva_asunto">Booking confirmed</string>
+    <string name="correo_plaza_asunto">You\'ve got a place!</string>
+    <string name="correo_espera_asunto">You\'re on the waiting list</string>
+    <string name="correo_reserva_linea">Your place is booked. These are the class details:</string>
+    <string name="correo_plaza_linea">A place has become free and it\'s yours: your booking is now confirmed. These are the class details:</string>
+    <string name="correo_espera_linea">The class is full, but we have added you to the waiting list. You are number %1$d. If someone cancels, the place will be yours and you will get another email.</string>
+    <string name="correo_nota_cancelar">If you can\'t come, cancel the booking in the app (My bookings) so someone else can take your place.</string>
+    <string name="correo_nota_espera">If you are no longer interested, you can leave the waiting list in the app (Waiting list).</string>
 </resources>
