@@ -774,4 +774,14 @@
     </string-array>
     <string name="err_sin_conexion">Ezin da zerbitzariarekin konektatu. Begiratu konexioa eta saiatu berriro.</string>
     <string name="sesion_caducada">Saioa iraungi da. Sartu berriro.</string>
+    <!-- Correo al cliente cuando consigue plaza en una clase -->
+    <string name="correo_hora">Ordua</string>
+    <string name="correo_reserva_asunto">Erreserba baieztatua</string>
+    <string name="correo_plaza_asunto">Lekua duzu!</string>
+    <string name="correo_espera_asunto">Itxaron-zerrendan zaude</string>
+    <string name="correo_reserva_linea">Zure lekua erreserbatuta dago. Hauek dira klasearen datuak:</string>
+    <string name="correo_plaza_linea">Leku bat libre geratu da eta zuretzat zen: zure erreserba baieztatuta dago. Hauek dira klasearen datuak:</string>
+    <string name="correo_espera_linea">Klasea beteta dago, baina itxaron-zerrendan sartu zaitugu. %1$d. postuan zaude. Norbaitek ezeztatzen badu, lekua zurea izango da eta beste mezu bat jasoko duzu.</string>
+    <string name="correo_nota_cancelar">Ezin baduzu etorri, ezeztatu erreserba aplikaziotik (Nire erreserbak), beste norbaitek zure lekua har dezan.</string>
+    <string name="correo_nota_espera">Jada interesatzen ez bazaizu, itxaron-zerrendatik irten zaitezke aplikaziotik (Itxaron-zerrenda).</string>
 </resources>

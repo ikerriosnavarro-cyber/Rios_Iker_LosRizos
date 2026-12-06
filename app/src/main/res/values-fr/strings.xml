@@ -809,4 +809,14 @@
     </string-array>
     <string name="err_sin_conexion">Impossible de joindre le serveur. Vérifiez la connexion et réessayez.</string>
     <string name="sesion_caducada">Votre session a expiré. Reconnectez-vous.</string>
+    <!-- Correo al cliente cuando consigue plaza en una clase -->
+    <string name="correo_hora">Heure</string>
+    <string name="correo_reserva_asunto">Réservation confirmée</string>
+    <string name="correo_plaza_asunto">Vous avez une place !</string>
+    <string name="correo_espera_asunto">Vous êtes sur la liste d\'attente</string>
+    <string name="correo_reserva_linea">Votre place est réservée. Voici les détails du cours :</string>
+    <string name="correo_plaza_linea">Une place s\'est libérée et elle est pour vous : votre réservation est confirmée. Voici les détails du cours :</string>
+    <string name="correo_espera_linea">Le cours est complet, mais nous vous avons inscrit sur la liste d\'attente. Vous êtes le numéro %1$d. Si quelqu\'un annule, la place sera à vous et vous recevrez un autre e-mail.</string>
+    <string name="correo_nota_cancelar">Si vous ne pouvez pas venir, annulez la réservation dans l\'application (Mes réservations) pour laisser votre place à quelqu\'un d\'autre.</string>
+    <string name="correo_nota_espera">Si cela ne vous intéresse plus, vous pouvez quitter la liste d\'attente dans l\'application (Liste d\'attente).</string>
 </resources>

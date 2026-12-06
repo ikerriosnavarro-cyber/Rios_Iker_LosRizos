@@ -809,4 +809,14 @@
     </string-array>
     <string name="err_sin_conexion">No es pot connectar amb el servidor. Revisa la connexió i torna-ho a provar.</string>
     <string name="sesion_caducada">La teva sessió ha caducat. Torna a entrar.</string>
+    <!-- Correo al cliente cuando consigue plaza en una clase -->
+    <string name="correo_hora">Hora</string>
+    <string name="correo_reserva_asunto">Reserva confirmada</string>
+    <string name="correo_plaza_asunto">Tens plaça!</string>
+    <string name="correo_espera_asunto">Ets a la llista d\'espera</string>
+    <string name="correo_reserva_linea">La teva plaça està reservada. Aquestes són les dades de la classe:</string>
+    <string name="correo_plaza_linea">S\'ha alliberat una plaça i era per a tu: la teva reserva ja està confirmada. Aquestes són les dades de la classe:</string>
+    <string name="correo_espera_linea">La classe està completa, però t\'hem apuntat a la llista d\'espera. Ets el número %1$d. Si algú cancel·la, la plaça passa a ser teva i t\'arribarà un altre correu.</string>
+    <string name="correo_nota_cancelar">Si no pots venir, cancel·la la reserva des de l\'app (Les meves reserves) perquè una altra persona pugui ocupar la teva plaça.</string>
+    <string name="correo_nota_espera">Si ja no t\'interessa, pots sortir de la llista d\'espera des de l\'app (Llista d\'espera).</string>
 </resources>

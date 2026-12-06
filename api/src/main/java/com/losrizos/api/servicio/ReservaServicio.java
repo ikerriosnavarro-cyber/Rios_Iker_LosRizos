@@ -39,18 +39,21 @@ public class ReservaServicio {
     private final Avisos avisos;
     private final CentroServicio centro;
     private final SemanaServicio semana;
+    private final CorreoServicio correos;
 
     /**
      * @param bd base de datos
      * @param avisos notificaciones
      * @param centro para leer las clases
      * @param semana para pasar de semana
+     * @param correos correo al cliente cuando consigue plaza
      */
-    public ReservaServicio(Bd bd, Avisos avisos, CentroServicio centro, SemanaServicio semana) {
+    public ReservaServicio(Bd bd, Avisos avisos, CentroServicio centro, SemanaServicio semana, CorreoServicio correos) {
         this.bd = bd;
         this.avisos = avisos;
         this.centro = centro;
         this.semana = semana;
+        this.correos = correos;
     }
 
     /**
@@ -111,6 +114,7 @@ public class ReservaServicio {
         long usuarioMonitor = bd.numero("SELECT usuario_id FROM monitores WHERE id = ?", k.get("monitorId"));
         avisos.notificar(usuarioMonitor, "Nuevo alumno inscrito",
                 avisos.nombreCliente(clienteId) + " se ha inscrito en tu clase de " + k.get("actividad") + ".", "info");
+        correos.avisar(CorreoServicio.Tipo.CONFIRMADA, clienteId, claseId, 0);
         return bd.una(SELECT_RESERVA + "WHERE r.id = ?", id);
     }
 
@@ -146,6 +150,7 @@ public class ReservaServicio {
                     siguiente, claseId, Fechas.ahora());
             avisos.notificar(avisos.usuarioDeCliente(siguiente), "Plaza disponible",
                     "Se ha liberado una plaza de " + k.get("actividad") + " y tu reserva está confirmada.", "exito");
+            correos.avisar(CorreoServicio.Tipo.PLAZA_LIBERADA, siguiente, claseId, 0);
             res.put("mensaje", "Reserva cancelada. La plaza ha pasado al primero de la lista de espera.");
             res.put("clienteDeEspera", siguiente);
         }
@@ -190,7 +195,9 @@ public class ReservaServicio {
         if (tieneReserva(clienteId, claseId)) throw ErrorApi.conflicto("Ya tienes una reserva en esta clase.");
         if (num(k, "ocupadas") < num(k, "capacidad")) throw ErrorApi.conflicto("Todavía quedan plazas: puedes reservar directamente.");
         bd.ejecutar("INSERT INTO espera (cliente_id, clase_id, creada_en) VALUES (?,?,?)", clienteId, claseId, Fechas.ahora());
-        return Map.of("posicion", posicion(clienteId, claseId), "total", bd.numero("SELECT COUNT(*) FROM espera WHERE clase_id = ?", claseId));
+        long posicion = posicion(clienteId, claseId);
+        correos.avisar(CorreoServicio.Tipo.LISTA_ESPERA, clienteId, claseId, posicion);
+        return Map.of("posicion", posicion, "total", bd.numero("SELECT COUNT(*) FROM espera WHERE clase_id = ?", claseId));
     }
 
     /**
