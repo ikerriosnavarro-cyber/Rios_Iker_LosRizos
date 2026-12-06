@@ -14,7 +14,7 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 import java.util.ArrayList;
 
 /**
- * Nutricionistas del centro (routes/admin.nutricionistas.tsx): activar/desactivar, eliminar,
+ * Nutricionistas del centro: activar/desactivar, eliminar,
  * asignar un cliente y "Asignar plan a un cliente"
  *
  * @author Iker Ríos Navarro

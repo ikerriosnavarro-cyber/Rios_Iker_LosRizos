@@ -85,7 +85,7 @@ public class TarjetaAdapter extends ArrayAdapter<Tarjeta> {
     }
 
     /**
-     * Etiqueta con el color de su tono (como el componente Etiqueta de la web)
+     * Etiqueta con el color de su tono
      */
     public static void ponerEtiqueta(TextView tv, String texto, String tono) {
         if (texto == null || texto.isEmpty()) {

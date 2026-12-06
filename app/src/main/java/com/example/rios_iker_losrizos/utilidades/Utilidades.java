@@ -46,7 +46,7 @@ import java.util.function.IntConsumer;
 
 /**
  * Cosas que usan muchas pantallas: la sesión, el "esqueleto" de los paneles
- * (barra lateral + cabecera, como AppShell.tsx en la web), avisos, idiomas y fechas.
+ * (barra lateral + cabecera), avisos, idiomas y fechas.
  *
  * @author Iker Ríos Navarro
  * @version 1.0
@@ -54,7 +54,7 @@ import java.util.function.IntConsumer;
 public class Utilidades {
 
     /**
-     * Usuario que ha iniciado sesión (en la web se guardaba en el navegador)
+     * Usuario que ha iniciado sesión
      */
     public static Usuario usuarioLogado;
 
@@ -82,7 +82,7 @@ public class Utilidades {
     }
 
     /**
-     * Pantalla de inicio de cada rol (INICIO_ROL en la web)
+     * Pantalla de inicio de cada rol
      */
     public static Class<?> inicioDe(Usuario u) {
         if (u.esAdmin()) return AdminInicioActivity.class;
@@ -205,7 +205,7 @@ public class Utilidades {
     }
 
     /**
-     * Secciones de cada rol con sus contadores (NAV en AppShell.tsx)
+     * Secciones de cada rol con sus contadores
      */
     public static ArrayList<Seccion> secciones(Context c) {
         Consultas bd = new Consultas(c);
@@ -364,7 +364,7 @@ public class Utilidades {
     }
 
     /**
-     * Ventanita con los últimos avisos. Al abrirla se marcan como leídos (como en la web).
+     * Ventanita con los últimos avisos. Al abrirla se marcan como leídos.
      */
     private static void abrirCampana(AppCompatActivity a) {
         Consultas bd = new Consultas(a);
@@ -413,7 +413,7 @@ public class Utilidades {
     }
 
     // ==================================================================
-    // IDIOMA (los 5 de la web)
+    // IDIOMA
     // ==================================================================
 
     public static final String[] CODIGOS_IDIOMA = {"es", "en", "fr", "ca", "eu"};
@@ -471,7 +471,7 @@ public class Utilidades {
     }
 
     /**
-     * Mensaje corto abajo (los toast de la web)
+     * Mensaje corto abajo
      */
     public static void toast(Context c, String texto) {
         Toast.makeText(c, texto, Toast.LENGTH_LONG).show();
@@ -492,7 +492,7 @@ public class Utilidades {
     }
 
     /**
-     * Confirmación (componente Confirmacion de la web)
+     * Confirmación
      */
     public static void confirmar(Activity a, String titulo, String texto, String boton, Runnable accion) {
         new AlertDialog.Builder(a)
@@ -541,7 +541,7 @@ public class Utilidades {
     }
 
     /**
-     * Gráfica de barras horizontales (sustituye a las de recharts)
+     * Gráfica de barras horizontales hechas con vistas
      */
     public static void grafica(Activity a, LinearLayout contenedor, String[] etiquetas, int[] valores, int color, String sufijo) {
         contenedor.removeAllViews();
@@ -599,7 +599,7 @@ public class Utilidades {
     }
 
     /**
-     * Título de sección con descripción (TituloSeccion en la web). Devuelve el contenedor para seguir añadiendo.
+     * Título de sección con descripción. Devuelve el contenedor para seguir añadiendo.
      */
     public static void tituloSeccion(Activity a, LinearLayout contenedor, String titulo, String descripcion) {
         View v = LayoutInflater.from(a).inflate(R.layout.titulo_seccion, contenedor, false);
@@ -648,7 +648,7 @@ public class Utilidades {
     }
 
     /**
-     * Mensaje de lista vacía (componente Vacio de la web)
+     * Mensaje de lista vacía
      */
     public static void vacio(Activity a, LinearLayout contenedor, String mensaje) {
         TextView tv = new TextView(a);
@@ -742,7 +742,7 @@ public class Utilidades {
     }
 
     /**
-     * Crea un botón con uno de los estilos de la web (R.layout.boton, boton_suave o boton_peligro)
+     * Crea un botón con uno de los estilos de la app (R.layout.boton, boton_suave o boton_peligro)
      */
     public static android.widget.Button boton(Activity a, LinearLayout contenedor, String texto, int estilo, View.OnClickListener accion) {
         android.widget.Button b = (android.widget.Button) LayoutInflater.from(a).inflate(estilo, contenedor, false);
@@ -869,8 +869,8 @@ public class Utilidades {
     }
 
     /**
-     * Nombre corto del mes (1 = enero) para las gráficas. En castellano, las 3 primeras letras como
-     * la web (ene, feb… sep); en los otros idiomas, la abreviatura propia sin el punto (juin / juil.)
+     * Nombre corto del mes (1 = enero) para las gráficas. En castellano, las 3 primeras letras
+     * (ene, feb… sep); en los otros idiomas, la abreviatura propia sin el punto (juin / juil.)
      */
     public static String mesCorto(Context c, int mes) {
         Locale idioma = c.getResources().getConfiguration().getLocales().get(0);
@@ -880,7 +880,7 @@ public class Utilidades {
     }
 
     /**
-     * "jueves, 3 de diciembre" en el idioma de la app (fechaLarga en la web)
+     * "jueves, 3 de diciembre" en el idioma de la app
      */
     public static String fechaLarga(Context c, String fecha) {
         try {
@@ -901,7 +901,7 @@ public class Utilidades {
     }
 
     /**
-     * "hace 5 min", "hace 2 h"... (haceCuanto en la web)
+     * "hace 5 min", "hace 2 h"...
      */
     public static String haceCuanto(Context c, String fechaHora) {
         try {

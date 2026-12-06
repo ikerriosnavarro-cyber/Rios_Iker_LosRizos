@@ -25,14 +25,14 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 import com.example.rios_iker_losrizos.utilidades.Validacion;
 
 /**
- * Pantalla de acceso (routes/index.tsx de la web)
+ * Pantalla de acceso
  *
  * @author Iker Ríos Navarro
  * @version 1.0
  */
 public class LoginActivity extends AppCompatActivity {
 
-    // Cuentas de demostración: rol, correo y contraseña (las mismas que la web)
+    // Cuentas de demostración: rol, correo y contraseña
     private static final String[][] DEMOS = {
             {"admin", "admin@losrizos.com", "admin123"},
             {"monitor", "monitor@losrizos.com", "monitor123"},
@@ -132,7 +132,6 @@ public class LoginActivity extends AppCompatActivity {
 
     /**
      * Antes de entrar se pone al día la semana y se dan los puntos de las clases ya terminadas
-     * (en la web lo hacía una tarea programada del servidor)
      */
     private void entrar() {
         bd.actualizarSemana();

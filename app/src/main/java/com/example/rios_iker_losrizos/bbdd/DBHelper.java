@@ -13,8 +13,8 @@ import java.util.ArrayList;
 import java.util.Random;
 
 /**
- * Crea la base de datos losrizos.db con las tablas de las migraciones de Supabase y del diagrama E-R
- * y la rellena con datos de ejemplo (los mismos que la web).
+ * Crea la base de datos losrizos.db con las tablas del diagrama E-R
+ * y la rellena con datos de ejemplo.
  *
  * @author Iker Ríos Navarro
  * @version 1.0
@@ -98,7 +98,7 @@ public class DBHelper extends SQLiteOpenHelper {
     }
 
     /**
-     * Las 24 tablas, igual que las migraciones de Supabase y el diagrama E-R
+     * Las 24 tablas, igual que en el diagrama E-R
      */
     private void crearTablas(SQLiteDatabase db) {
         // ---------- Usuarios y roles ----------
@@ -111,7 +111,7 @@ public class DBHelper extends SQLiteOpenHelper {
                 + "apellidos TEXT NOT NULL, "
                 + "telefono TEXT NOT NULL DEFAULT '', "
                 + "estado TEXT NOT NULL DEFAULT 'activo' CHECK (estado IN ('activo','inactivo')))");
-        // En la web el rol "de verdad" está en user_roles (usuarios.rol quedó como antiguo)
+        // El rol "de verdad" está en user_roles (usuarios.rol se guarda también, pero manda user_roles)
         db.execSQL("CREATE TABLE user_roles ("
                 + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
                 + "user_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE, "
@@ -290,7 +290,7 @@ public class DBHelper extends SQLiteOpenHelper {
         // Datos del centro que se ven en Configuración
         db.execSQL("CREATE TABLE configuracion (clave TEXT PRIMARY KEY, valor TEXT NOT NULL)");
 
-        // Índices (los mismos que la web) para que las búsquedas vayan rápidas
+        // Índices para que las búsquedas vayan rápidas
         db.execSQL("CREATE INDEX idx_clases_monitor ON clases(monitor_id)");
         db.execSQL("CREATE INDEX idx_clases_sala ON clases(sala_id)");
         db.execSQL("CREATE INDEX idx_reservas_cliente ON reservas(cliente_id)");
@@ -489,7 +489,7 @@ public class DBHelper extends SQLiteOpenHelper {
                     new Object[]{a[0], a[1], a[2], a[3], a[4], ahora});
         }
 
-        // ---- Premios (catálogo de la web)
+        // ---- Premios (catálogo)
         Object[][] recompensas = {
                 {"Batido de proteínas", "Un batido a elegir en la barra del centro.", 500},
                 {"Un día gratis con un amigo", "Trae a quien quieras a entrenar contigo un día.", 1000},

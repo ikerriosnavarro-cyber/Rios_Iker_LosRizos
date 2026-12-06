@@ -12,8 +12,7 @@ import com.losrizos.api.seguridad.FiltroToken;
 import com.losrizos.api.seguridad.YoResolver;
 
 /**
- * Engancha el filtro del token a las rutas /api y deja llamar a la API desde un navegador (CORS),
- * por si algún día se hace la web otra vez.
+ * Engancha el filtro del token a las rutas /api y deja llamar a la API desde un navegador (CORS).
  *
  * @author Iker Ríos Navarro
  * @version 1.0

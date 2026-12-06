@@ -14,7 +14,7 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 import java.util.ArrayList;
 
 /**
- * Dashboard del administrador (routes/admin.index.tsx). Las gráficas de recharts
+ * Dashboard del administrador. Las gráficas
  * se dibujan con barras hechas con vistas (Utilidades.grafica).
  *
  * @author Iker Ríos Navarro

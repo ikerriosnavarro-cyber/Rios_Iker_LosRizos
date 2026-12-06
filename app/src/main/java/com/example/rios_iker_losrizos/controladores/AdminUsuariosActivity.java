@@ -20,7 +20,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 /**
- * Gestión de clientes y de monitores del administrador (admin.clientes.tsx y admin.monitores.tsx).
+ * Gestión de clientes y de monitores del administrador.
  * Las dos pantallas son casi iguales, así que comparten esta clase; cada una dice su rol.
  *
  * @author Iker Ríos Navarro
@@ -174,7 +174,7 @@ public abstract class AdminUsuariosActivity extends ListaActivity {
         if (nuevo) {
             etNacimiento.setText(R.string.nacimiento_por_defecto);
             etAlta.setText(Utilidades.hoy());
-            spHorario.setSelection(2); // "Lunes a viernes, 09:00 - 17:00", como en la web
+            spHorario.setSelection(2); // "Lunes a viernes, 09:00 - 17:00"
         } else {
             etNombre.setText(u.nombre);
             etApellidos.setText(u.apellidos);

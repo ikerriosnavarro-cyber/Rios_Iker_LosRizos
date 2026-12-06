@@ -14,7 +14,7 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 import java.util.ArrayList;
 
 /**
- * Puntos y premios del cliente (routes/cliente.premios.tsx)
+ * Puntos y premios del cliente
  *
  * @author Iker Ríos Navarro
  * @version 1.0

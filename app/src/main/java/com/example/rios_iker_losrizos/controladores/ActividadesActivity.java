@@ -18,14 +18,14 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 /**
- * Catálogo de actividades (routes/admin.actividades.tsx)
+ * Catálogo de actividades
  *
  * @author Iker Ríos Navarro
  * @version 1.0
  */
 public class ActividadesActivity extends ListaActivity {
 
-    // Imágenes que se pueden elegir (fotos de la web)
+    // Imágenes que se pueden elegir (fotos de las actividades)
     private static final String[] IMAGENES = {"spinning", "yoga", "pilates", "crossfit", "zumba", "funcional", "gap", "bodypump", "boxeo", "aquagym"};
     private static final String[] NIVELES = {"Principiante", "Intermedio", "Avanzado"};
 
@@ -95,7 +95,7 @@ public class ActividadesActivity extends ListaActivity {
         Utilidades.rellenarLista(this, spImagen, Arrays.asList(getResources().getStringArray(R.array.imagenes)));
         Utilidades.rellenarLista(this, spNivel, Arrays.asList(getResources().getStringArray(R.array.niveles)));
         Utilidades.rellenarLista(this, spEstado, Arrays.asList(getString(R.string.activa), getString(R.string.inactiva)));
-        if (nueva) { // valores iniciales de la web
+        if (nueva) { // valores iniciales
             etDuracion.setText(String.valueOf(55));
             etCapacidad.setText(String.valueOf(15));
             spNivel.setSelection(1);

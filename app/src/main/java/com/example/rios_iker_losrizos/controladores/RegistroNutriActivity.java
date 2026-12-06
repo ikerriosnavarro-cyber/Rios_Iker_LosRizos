@@ -16,7 +16,7 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 import com.example.rios_iker_losrizos.utilidades.Validacion;
 
 /**
- * Registro público de nutricionistas (routes/registro-nutricionista.tsx)
+ * Registro público de nutricionistas
  *
  * @author Iker Ríos Navarro
  * @version 1.0
@@ -41,7 +41,7 @@ public class RegistroNutriActivity extends AppCompatActivity {
         etPresentacion = findViewById(R.id.etPresentacion);
         etPassword = findViewById(R.id.etPassword);
         etConfirmar = findViewById(R.id.etConfirmar);
-        etEspecialidad.setText(R.string.nutricion_deportiva); // valor inicial de la web
+        etEspecialidad.setText(R.string.nutricion_deportiva); // valor inicial
 
         form = new Formulario()
                 .campo(etNombre, findViewById(R.id.tvErrNombre), v -> Validacion.nombre(this, v, false))

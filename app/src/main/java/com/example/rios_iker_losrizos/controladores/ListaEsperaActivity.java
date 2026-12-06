@@ -9,7 +9,7 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 import java.util.ArrayList;
 
 /**
- * Clases completas en las que el cliente espera plaza (routes/cliente.lista-espera.tsx)
+ * Clases completas en las que el cliente espera plaza
  *
  * @author Iker Ríos Navarro
  * @version 1.0

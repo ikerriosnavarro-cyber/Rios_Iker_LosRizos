@@ -18,7 +18,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 /**
- * Salas del centro (routes/admin.salas.tsx)
+ * Salas del centro
  *
  * @author Iker Ríos Navarro
  * @version 1.0

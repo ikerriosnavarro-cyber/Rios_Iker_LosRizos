@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Textos de la app (eu). Los mismos que el diccionario de idiomas de la web. -->
+<!-- Textos de la app (eu). -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="eu">
     <string name="abrir_enlace">Esteka ireki</string>
     <string name="abrir_menu">Menua ireki</string>

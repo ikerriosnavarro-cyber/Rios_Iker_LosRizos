@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.TreeMap;
 
 /**
- * Indicadores del centro (routes/admin.estadisticas.tsx)
+ * Indicadores del centro
  *
  * @author Iker Ríos Navarro
  * @version 1.0
@@ -92,7 +92,7 @@ public class EstadisticasActivity extends PanelActivity {
         int[][] top = AdminInicioActivity.ordenar(nombres, reservas, 6);
         Utilidades.grafica(this, grafica(p), AdminInicioActivity.nombresDe(nombres, top[0]), top[1], R.color.naranja, "");
 
-        // Estado de las reservas (en la web era una gráfica de quesitos)
+        // Estado de las reservas
         p = Utilidades.panel(this, c);
         Utilidades.tituloSeccion(this, p, getString(R.string.estado_reservas), getString(R.string.distribucion_global));
         LinearLayout g = grafica(p);

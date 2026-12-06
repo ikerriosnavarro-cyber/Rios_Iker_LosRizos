@@ -18,7 +18,7 @@ import java.util.Calendar;
 import java.util.Locale;
 
 /**
- * Ayuda a validar un formulario como hace el componente Campo de la web:
+ * Ayuda a validar un formulario:
  * cada caja tiene debajo un texto rojo con el error, que aparece mientras se escribe
  * (si la caja no está vacía) y, al pulsar Guardar, en todas las cajas que estén mal.
  *

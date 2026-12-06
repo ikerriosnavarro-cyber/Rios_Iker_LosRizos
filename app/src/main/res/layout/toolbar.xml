@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Cabecera de los paneles (header de AppShell en la web): botón de menú, título,
+<!-- Cabecera de los paneles: botón de menú, título,
      fecha de hoy · Semana en curso, idioma y campana de notificaciones -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

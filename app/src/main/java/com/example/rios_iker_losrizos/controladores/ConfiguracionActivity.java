@@ -13,7 +13,7 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 import com.example.rios_iker_losrizos.utilidades.Validacion;
 
 /**
- * Configuración del administrador (routes/admin.configuracion.tsx): datos del centro, mi cuenta,
+ * Configuración del administrador: datos del centro, mi cuenta,
  * cambiar contraseña, notificaciones y restablecer los datos de demostración
  *
  * @author Iker Ríos Navarro

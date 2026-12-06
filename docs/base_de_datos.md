@@ -1,6 +1,6 @@
 # Base de datos de la app Los Rizos
 
-La web guardaba los datos en Supabase (PostgreSQL). La app guarda **los mismos datos** en una
+La app guarda los datos en una
 base de datos **SQLite** que vive dentro del móvil: el archivo `losrizos.db`.
 
 - La crea y la rellena la clase `bbdd/DBHelper.java` (hereda de `SQLiteOpenHelper`).
@@ -12,7 +12,7 @@ base de datos **SQLite** que vive dentro del móvil: el archivo `losrizos.db`.
 
 1. La primera vez que se abre la app, Android llama a `DBHelper.onCreate()`.
 2. `crearTablas()` crea las 24 tablas, sus restricciones y sus índices.
-3. `datosDeEjemplo()` mete los datos de demostración (los mismos que el `seed.ts` de la web).
+3. `datosDeEjemplo()` mete los datos de demostración.
 4. `onConfigure()` activa las **claves foráneas**: en SQLite vienen apagadas por defecto,
    y sin esto `REFERENCES` y `ON DELETE CASCADE` no harían nada.
 5. El administrador puede volver a los datos de ejemplo en **Configuración → Restablecer datos**
@@ -28,7 +28,7 @@ y `configuracion` (clave: `clave`). Las fechas se guardan como texto `yyyy-MM-dd
 | Tabla | Para qué sirve | Restricciones importantes |
 |---|---|---|
 | `usuarios` | Todas las personas que entran en la app (correo, contraseña, nombre, teléfono) | `email` UNIQUE · `rol` CHECK (admin, monitor, cliente, nutricionista) · `estado` CHECK (activo, inactivo) |
-| `user_roles` | El rol de cada usuario (en la web el rol "bueno" está aquí) | FK `user_id` → usuarios, CASCADE · UNIQUE (user_id, role) |
+| `user_roles` | El rol de cada usuario (el rol "bueno" está aquí) | FK `user_id` → usuarios, CASCADE · UNIQUE (user_id, role) |
 | `clientes` | Datos extra del cliente: nacimiento y fecha de alta | FK `usuario_id` → usuarios UNIQUE, CASCADE |
 | `monitores` | Especialidad, descripción y horario del monitor | FK `usuario_id` → usuarios UNIQUE, CASCADE |
 | `nutricionistas` | Número de colegiado, especialidad y presentación | FK `usuario_id` UNIQUE, CASCADE · `numero_colegiado` UNIQUE |
@@ -74,7 +74,7 @@ y `configuracion` (clave: `clave`). Las fechas se guardan como texto `yyyy-MM-dd
 
 ### Índices
 
-Los mismos que la web, para que las búsquedas más usadas vayan rápidas:
+Para que las búsquedas más usadas vayan rápidas:
 `clases(monitor_id)`, `clases(sala_id)`, `reservas(cliente_id)`, `reservas(clase_id)`, `espera(clase_id)`,
 `notificaciones(usuario_id)`, `movimientos_puntos(cliente_id)` y `diario_comidas(cliente_id, fecha)`.
 
@@ -103,7 +103,7 @@ Algunas reglas no se pueden poner como `CHECK` porque dependen de otras tablas. 
   que se pisen el mismo día (mira toda la duración de la clase, no solo la hora de inicio).
 - **Correo y colegiado repetidos**: `emailExiste()` y `colegiadoExiste()` se comprueban antes de guardar.
 - **Canjes**: `canjear()` mira el saldo, crea el canje y resta los puntos en una sola transacción.
-- **Puntos**: `otorgarPuntos()` da 100 puntos por hora de clase ya terminada (como la función de la web).
+- **Puntos**: `otorgarPuntos()` da 100 puntos por hora de clase ya terminada.
 - **Semana nueva**: `actualizarSemana()` pone las clases en las fechas de esta semana y pasa
   las reservas de la semana anterior al historial (también en una transacción).
 - **Borrar**: antes de borrar siempre se pide confirmación, y el aviso explica qué más se borra

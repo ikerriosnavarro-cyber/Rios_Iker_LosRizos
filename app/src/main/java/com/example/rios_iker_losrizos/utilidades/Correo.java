@@ -274,7 +274,7 @@ public class Correo {
     }
 
     /**
-     * Diseño del correo: los colores de la web (naranja #EB5708 y azul marino #151D2D).
+     * Diseño del correo: los colores de la app (naranja #EB5708 y azul marino #151D2D).
      * Se usan tablas y estilos dentro de cada etiqueta porque es lo que entienden todos los programas de correo.
      */
     private static String htmlRecuperacion(Context c, String nombre, String codigo) {

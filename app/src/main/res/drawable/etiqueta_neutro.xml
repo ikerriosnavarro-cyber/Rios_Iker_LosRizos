@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Etiqueta de color (tono neutro de la web) -->
+<!-- Etiqueta de color (tono neutro) -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
     <solid android:color="@color/marino_suave" />
     <corners android:radius="20dp" />

@@ -14,8 +14,7 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 import com.example.rios_iker_losrizos.utilidades.Validacion;
 
 /**
- * Restablecer la contraseña con el código de recuperación (routes/recuperar.tsx).
- * En la web el código venía en el enlace del correo; aquí llega desde el "correo simulado".
+ * Restablecer la contraseña con el código de recuperación.
  *
  * @author Iker Ríos Navarro
  * @version 1.0

@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.Locale;
 
 /**
- * Horario semanal del monitor en cuadrícula de 07:00 a 21:00 (routes/monitor.horario.tsx)
+ * Horario semanal del monitor en cuadrícula de 07:00 a 21:00
  *
  * @author Iker Ríos Navarro
  * @version 1.0
@@ -43,7 +43,7 @@ public class MiHorarioActivity extends PanelActivity {
     }
 
     /**
-     * ¿Tiene el monitor clase en esa hora de ese día? (misma regla que la web)
+     * ¿Tiene el monitor clase en esa hora de ese día?
      */
     public static Clase claseEn(ArrayList<Clase> clases, int dia, String hora) {
         for (Clase k : clases) {

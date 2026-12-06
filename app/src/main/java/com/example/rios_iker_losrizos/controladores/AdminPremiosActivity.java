@@ -17,7 +17,7 @@ import com.example.rios_iker_losrizos.utilidades.Validacion;
 import java.util.ArrayList;
 
 /**
- * Recompensas y canjes de los clientes (routes/admin.premios.tsx)
+ * Recompensas y canjes de los clientes
  *
  * @author Iker Ríos Navarro
  * @version 1.0

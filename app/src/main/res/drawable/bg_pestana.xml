@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pestaña: naranja si está elegida y blanca con borde si no (botones primario/suave de la web) -->
+<!-- Pestaña: naranja si está elegida y blanca con borde si no -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_checked="true">
         <shape>

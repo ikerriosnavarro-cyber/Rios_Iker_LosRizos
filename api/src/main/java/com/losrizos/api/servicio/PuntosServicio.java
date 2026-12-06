@@ -36,7 +36,7 @@ public class PuntosServicio {
     }
 
     /**
-     * 100 puntos por cada hora de clase reservada y ya terminada (función otorgar_puntos de la web).
+     * 100 puntos por cada hora de clase reservada y ya terminada.
      * Como reserva_id es UNIQUE en movimientos_puntos, una reserva nunca da puntos dos veces.
      */
     public void otorgarPuntos() {

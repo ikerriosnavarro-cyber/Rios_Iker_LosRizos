@@ -17,7 +17,7 @@ import com.example.rios_iker_losrizos.utilidades.Validacion;
 import java.util.ArrayList;
 
 /**
- * Dietas del nutricionista: crear, editar, activar/archivar y abrir sus comidas (DietasNutricionista en la web)
+ * Dietas del nutricionista: crear, editar, activar/archivar y abrir sus comidas
  *
  * @author Iker Ríos Navarro
  * @version 1.0

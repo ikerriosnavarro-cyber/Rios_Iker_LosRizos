@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Textos de la app (es). Los mismos que el diccionario de idiomas de la web. -->
+<!-- Textos de la app (es). -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="es">
     <string name="abrir_enlace">Abrir enlace</string>
     <string name="abrir_menu">Abrir menú</string>

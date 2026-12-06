@@ -10,7 +10,7 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 import java.util.ArrayList;
 
 /**
- * Clases disponibles para reservar (routes/cliente.clases.tsx)
+ * Clases disponibles para reservar
  *
  * @author Iker Ríos Navarro
  * @version 1.0
@@ -61,7 +61,7 @@ public class ClasesActivity extends ListaActivity {
             t.derecha = k.horaInicio;
             t.detalle = k.descripcion;
             t.fecha = Utilidades.fechaLarga(this, k.fecha);
-            // Botón según la situación (como en la web)
+            // Botón según la situación
             if (bd.tieneReserva(cliente, k.id)) {
                 t.accion = getString(R.string.ya_reservada);
                 t.etiqueta2 = getString(R.string.reservada);

@@ -1,5 +1,5 @@
 <resources>
-    <!-- Tema claro como la web: fondo gris azulado, tarjetas blancas y naranja de acento -->
+    <!-- Tema claro: fondo gris azulado, tarjetas blancas y naranja de acento -->
     <style name="Theme.LosRizos" parent="Theme.MaterialComponents.Light.NoActionBar">
         <item name="colorPrimary">@color/naranja</item>
         <item name="colorPrimaryVariant">@color/naranja_oscuro</item>
@@ -16,7 +16,7 @@
         <item name="android:spinnerItemStyle">@style/ItemSpinner</item>
     </style>
 
-    <!-- Ventanas de aviso (como los Dialog de la web) -->
+    <!-- Ventanas de aviso -->
     <style name="Dialogo" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">
         <item name="colorPrimary">@color/naranja</item>
         <item name="colorAccent">@color/naranja</item>
@@ -35,7 +35,7 @@
         <item name="android:textSize">14sp</item>
     </style>
 
-    <!-- ===== Textos (Barlow y JetBrains Mono en la web) ===== -->
+    <!-- ===== Textos ===== -->
 
     <!-- Título de sección (h2 de TituloSeccion) -->
     <style name="TituloSeccion">
@@ -116,7 +116,7 @@
         <item name="android:textColor">@color/texto_suave</item>
     </style>
 
-    <!-- ===== Botones (variantes de Boton en la web) ===== -->
+    <!-- ===== Botones ===== -->
 
     <style name="Boton" parent="Widget.MaterialComponents.Button.UnelevatedButton">
         <item name="android:layout_width">wrap_content</item>
@@ -144,7 +144,7 @@
         <item name="android:textColor">@color/rojo</item>
     </style>
 
-    <!-- Tarjeta blanca con borde (Panel / .surface de la web) -->
+    <!-- Tarjeta blanca con borde -->
     <style name="Panel">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>

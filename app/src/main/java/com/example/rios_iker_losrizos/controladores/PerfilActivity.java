@@ -20,14 +20,14 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 /**
- * Mi perfil de cliente, monitor y nutricionista (PaginaPerfil y * /perfil.tsx en la web)
+ * Mi perfil de cliente, monitor y nutricionista
  *
  * @author Iker Ríos Navarro
  * @version 1.0
  */
 public class PerfilActivity extends PanelActivity {
 
-    // Tramos horarios de los monitores (HORARIOS_MONITOR en la web)
+    // Tramos horarios de los monitores
     public static final String[] HORARIOS_MONITOR = {
             "Lunes a viernes, 07:00 - 15:00",
             "Lunes a viernes, 09:00 - 17:00",

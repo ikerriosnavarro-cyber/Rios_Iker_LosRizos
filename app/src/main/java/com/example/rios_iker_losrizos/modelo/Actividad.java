@@ -12,7 +12,7 @@ public class Actividad {
     public String nombre, descripcion, nivel, imagen, estado;
 
     /**
-     * Cada actividad tiene una foto (copiadas de la web)
+     * Cada actividad tiene una foto
      */
     public static int fotoDe(String imagen) {
         if (imagen == null) return R.drawable.logo;

@@ -11,7 +11,7 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 import java.util.ArrayList;
 
 /**
- * Clientes vinculados al nutricionista (ClientesNutricionista en la web):
+ * Clientes vinculados al nutricionista:
  * aceptar solicitudes, asignar o cambiar la dieta y ver sus últimas anotaciones
  *
  * @author Iker Ríos Navarro

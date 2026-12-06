@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Tarjeta de las listas (Panel de la web): foto opcional, título, hora, datos,
+<!-- Tarjeta de las listas: foto opcional, título, hora, datos,
      barra de plazas, etiqueta de color y texto de acción -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/tarjeta"
@@ -82,7 +82,7 @@
             style="@style/Mono"
             android:layout_marginTop="6dp" />
 
-        <!-- Barra de plazas (BarraPlazas en la web) -->
+        <!-- Barra de plazas -->
         <LinearLayout
             android:id="@+id/filaBarra"
             android:layout_width="match_parent"

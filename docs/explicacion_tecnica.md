@@ -3,7 +3,7 @@
 Este documento explica cómo está hecha la app y, sobre todo, las piezas un poco más avanzadas:
 **qué son**, **por qué se usan** y **dónde están en el código**.
 
-La app es la web «Los Rizos Fit Hub» pasada a Android nativo: **Java + XML**, base de datos **SQLite**,
+La app «Los Rizos Fit Hub» es una app Android nativa: **Java + XML**, base de datos **SQLite**,
 mínimo Android 7 (API 24) y probada en Android 16 (API 36).
 
 ## 1. Organización del proyecto
@@ -19,7 +19,7 @@ Todo el código está en `app/src/main/java/com/example/rios_iker_losrizos/`:
 | `utilidades` | Código que usan muchas pantallas | `Utilidades`, `Formulario`, `Validacion`, `Cifrado` |
 
 Los diseños están en `res/layout/`, los textos en `res/values*/strings.xml` (5 idiomas),
-los colores en `res/values/colors.xml` y las fotos de la web en `res/drawable-nodpi/`.
+los colores en `res/values/colors.xml` y las fotos de las actividades en `res/drawable-nodpi/`.
 
 **Regla de oro:** las pantallas no escriben SQL. Siempre piden los datos a `Consultas`.
 Así, si cambia una tabla, solo hay que tocar un sitio.
@@ -37,8 +37,7 @@ Así, si cambia una tabla, solo hay que tocar un sitio.
 
 - **Qué es:** clases "madre" (abstractas) de las que heredan las pantallas.
 - **Por qué:** las 30 pantallas de los paneles hacen lo mismo al abrirse: comprobar que hay sesión y que
-  el rol es el correcto, poner la cabecera, el menú lateral, la campana y el idioma. En la web esto lo hacía
-  `AppShell.tsx`. Con la herencia ese código está **una sola vez**.
+  el rol es el correcto, poner la cabecera, el menú lateral, la campana y el idioma. Con la herencia ese código está **una sola vez**.
 - **Cómo:** cada pantalla solo dice su `layout()`, su `titulo()`, su `rol()` y qué datos carga en `cargar()`.
   `PanelActivity` vuelve a cargar los datos en `onResume()`, así al volver de otra pantalla todo está al día.
 - **Protección por rol:** si un cliente intentara abrir una pantalla del administrador, `prepararPantalla()`
@@ -47,7 +46,7 @@ Así, si cambia una tabla, solo hay que tocar un sitio.
 
 ## 4. Menú lateral (`DrawerLayout`)
 
-- **Qué es:** el menú que sale desde la izquierda con el botón ☰ (como la barra lateral de la web).
+- **Qué es:** el menú que sale desde la izquierda con el botón ☰.
 - **Detalles:** la sección actual sale en naranja, cada sección lleva su contador (reservas, clientes…)
   y el botón "atrás" primero cierra el menú si está abierto (`OnBackPressedCallback`).
 - **Dónde:** `res/layout/lateral.xml`, `adaptadores/SeccionAdapter.java`, `Utilidades.secciones()`.
@@ -65,7 +64,7 @@ Así, si cambia una tabla, solo hay que tocar un sitio.
 ## 6. Listas: `ListView` + adaptador propio
 
 - **Qué es:** un adaptador decide cómo se pinta cada elemento de una lista.
-- **Por qué:** casi todas las listas de la web son "tarjetas" (foto, título, subtítulo, etiqueta de color
+- **Por qué:** casi todas las listas de la app son "tarjetas" (foto, título, subtítulo, etiqueta de color
   y botón). Con un solo adaptador (`TarjetaAdapter`) y una sola fila (`fila_tarjeta.xml`) se pintan
   clientes, monitores, clases, reservas, premios, notificaciones…
 - **Rendimiento:** el adaptador reutiliza las filas que ya no se ven (`convertView`), en vez de crear una nueva.
@@ -73,13 +72,13 @@ Así, si cambia una tabla, solo hay que tocar un sitio.
 
 ## 7. Formularios con validación en directo
 
-- **Qué es:** cada caja tiene debajo un texto rojo con el error (como el componente `Campo` de la web).
+- **Qué es:** cada caja tiene debajo un texto rojo con el error.
 - **Cómo funciona:**
   - mientras escribes (`TextWatcher`), el error aparece o desaparece al momento;
   - al pulsar Guardar se comprueban **todas** las cajas y se marcan las que están mal;
   - en las listas desplegables, el error se quita en cuanto eliges una opción válida.
 - **Las reglas** (nombre, correo, teléfono español de 9 cifras, contraseña con mayúscula y número, fechas,
-  números entre un mínimo y un máximo…) son las mismas que `validacion.ts` de la web.
+  números entre un mínimo y un máximo…) están todas juntas en `Validacion`.
 - **Fechas y horas:** las cajas de fecha y hora abren el calendario y el reloj de Android
   (`DatePickerDialog`, `TimePickerDialog`), así no se puede escribir una fecha mal.
 - **Dónde:** `utilidades/Formulario.java` y `utilidades/Validacion.java`.
@@ -88,7 +87,7 @@ Así, si cambia una tabla, solo hay que tocar un sitio.
 
 - **Textos:** no hay ningún texto escrito en el código. Todos están en `strings.xml`, en castellano (`values/`),
   inglés (`values-en/`), francés (`values-fr/`), catalán (`values-ca/`) y euskera (`values-eu/`),
-  con las traducciones del diccionario de la web.
+  con las traducciones.
 - **Plurales (`<plurals>`):** Android elige la forma según el número: «1 reserva» / «3 reservas».
   `Utilidades.plural()` lo usa en toda la app.
 - **Idioma por app:** con `AppCompatDelegate.setApplicationLocales()` la app cambia de idioma al momento
@@ -161,28 +160,28 @@ Si estuviera en el código, cualquiera que viera el repositorio la tendría. Por
 - **Hilo aparte:** conectarse a internet en el hilo principal está prohibido en Android (la pantalla se congelaría
   y salta `NetworkOnMainThreadException`). El envío se hace en un `ExecutorService` y el resultado vuelve a la
   pantalla con un `Handler` del hilo principal. Mientras tanto sale la ventana «Enviando el correo…».
-- **El correo:** HTML con los colores de la web (azul marino y naranja), el logo metido dentro del correo
+- **El correo:** HTML con los colores de la app (azul marino y naranja), el logo metido dentro del correo
   (`cid:logo`), el código grande, «caduca en 30 minutos» y el aviso «si no has sido tú…». Lleva también
   una versión en texto normal. Está en el idioma que tenga la app. El remitente se ve como
   «Los Rizos Fit Hub».
 - **El código:** 6 cifras con `SecureRandom` (no se puede adivinar), guardado en `recuperaciones`; caduca en
   30 minutos y solo sirve una vez. Se escribe a mano en la pantalla «Restablecer contraseña»
-  (en la web era un enlace, pero Gmail no deja abrir una app desde un enlace del correo).
+  (no uso un enlace porque Gmail no deja abrir una app desde un enlace del correo).
 - **Plan B:** si faltan los datos en `local.properties`, si no hay internet, si Gmail no acepta el usuario
   o la contraseña, o si el servidor no responde, la app lo explica con un mensaje claro y enseña el
   **correo simulado** con el código, para que se pueda seguir igual.
 - **Permisos:** `INTERNET` (para enviar) y `ACCESS_NETWORK_STATE` (para saber si hay conexión antes de intentarlo).
 - **Dónde:** `utilidades/Correo.java`, `LoginActivity.enviarCorreo()`, `Consultas.crearRecuperacion()`.
 
-## 12. Cosas de la web que funcionan de otra forma en el móvil
+## 12. Decisiones para que funcione bien en el móvil
 
-| En la web | En la app | Por qué |
+| Qué | Cómo lo hace la app | Por qué |
 |---|---|---|
-| Supabase (PostgreSQL en internet) | SQLite dentro del móvil y, si está puesta `API_URL`, la API de Render con Supabase (apartado 14) | Sin API la app funciona sola; con API todos los móviles ven los mismos datos |
-| Correo para recuperar la contraseña (Gmail, con enlace) | Correo real por SMTP con Gmail y un código de 6 cifras; si no se puede enviar, correo simulado en pantalla | Gmail no deja abrir la app desde un enlace; el código se escribe a mano |
-| Función de servidor `otorgar_puntos` (cada cierto tiempo) | `Consultas.otorgarPuntos()` se ejecuta al entrar, al abrir el inicio del cliente y la pantalla de premios | No hay servidor que lo lance |
-| Tipografías Barlow y JetBrains Mono | `sans-serif-condensed` y `monospace` del sistema | Se parecen mucho y no hace falta incluir archivos de fuentes |
-| Choques de horario: solo misma hora de inicio | Se mira toda la duración de la clase | Así no se pueden pisar dos clases (mejora) |
+| Base de datos | SQLite dentro del móvil y, si está puesta `API_URL`, la API de Render con Supabase (apartado 14) | Sin API la app funciona sola; con API todos los móviles ven los mismos datos |
+| Recuperar la contraseña | Correo real por SMTP con Gmail y un código de 6 cifras; si no se puede enviar, correo simulado en pantalla | Gmail no deja abrir la app desde un enlace; el código se escribe a mano |
+| Dar los puntos de las clases | `Consultas.otorgarPuntos()` se ejecuta al entrar, al abrir el inicio del cliente y la pantalla de premios | Sin API no hay un servidor que lo lance cada cierto tiempo |
+| Tipografías | `sans-serif-condensed` y `monospace` del sistema | No hace falta incluir archivos de fuentes y la app pesa menos |
+| Choques de horario | Se mira toda la duración de la clase, no solo la hora de inicio | Así no se pueden pisar dos clases |
 
 ## 13. Calidad
 

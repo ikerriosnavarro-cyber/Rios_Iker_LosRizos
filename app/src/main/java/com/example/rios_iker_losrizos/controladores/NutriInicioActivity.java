@@ -7,7 +7,7 @@ import com.example.rios_iker_losrizos.R;
 import com.example.rios_iker_losrizos.utilidades.Utilidades;
 
 /**
- * Inicio del nutricionista (InicioNutricionista en la web)
+ * Inicio del nutricionista
  *
  * @author Iker Ríos Navarro
  * @version 1.0

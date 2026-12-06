@@ -18,7 +18,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * Inicio del cliente (routes/cliente.index.tsx)
+ * Inicio del cliente
  *
  * @author Iker Ríos Navarro
  * @version 1.0

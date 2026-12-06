@@ -14,7 +14,6 @@ import java.util.ArrayList;
 
 /**
  * Seguimiento de los clientes activos: cumplimiento de los últimos 7 días y comentarios
- * (SeguimientoNutricionista en la web)
  *
  * @author Iker Ríos Navarro
  * @version 1.0

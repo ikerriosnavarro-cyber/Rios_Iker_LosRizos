@@ -22,7 +22,7 @@ import com.example.rios_iker_losrizos.utilidades.Validacion;
 import java.util.ArrayList;
 
 /**
- * Planificación semanal de clases (routes/admin.horarios.tsx).
+ * Planificación semanal de clases.
  * No deja poner al mismo monitor ni la misma sala en dos clases a la vez.
  *
  * @author Iker Ríos Navarro

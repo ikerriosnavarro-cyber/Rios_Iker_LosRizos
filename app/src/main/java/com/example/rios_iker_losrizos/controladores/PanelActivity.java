@@ -14,7 +14,7 @@ import com.example.rios_iker_losrizos.modelo.Usuario;
 import com.example.rios_iker_losrizos.utilidades.Utilidades;
 
 /**
- * Clase madre de todas las pantallas de los paneles (lo que en la web hacía AppShell):
+ * Clase madre de todas las pantallas de los paneles:
  * comprueba la sesión y el rol, pone la cabecera y el menú lateral y vuelve a cargar
  * los datos cada vez que la pantalla aparece (onResume).
  * Cada pantalla solo tiene que decir su layout, su título, su rol y qué datos carga.

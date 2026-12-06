@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Colores sacados de styles.css de la web (estaban en oklch y los he pasado a hexadecimal) -->
+<!-- Colores de la app -->
 <resources>
     <color name="white">#FFFFFFFF</color>
 

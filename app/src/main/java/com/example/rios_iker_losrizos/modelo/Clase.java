@@ -27,7 +27,7 @@ public class Clase {
      */
     public boolean completa() { return libres() == 0; }
     /**
-     * Como en la web: quedan 1 o 2 plazas
+     * Quedan 1 o 2 plazas
      */
     public boolean ultimasPlazas() { return libres() > 0 && libres() <= 2; }
 }

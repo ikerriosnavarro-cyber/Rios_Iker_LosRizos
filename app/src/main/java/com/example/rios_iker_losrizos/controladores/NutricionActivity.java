@@ -26,7 +26,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 /**
- * Nutrición del cliente con 4 pestañas (routes/cliente.nutricion.tsx):
+ * Nutrición del cliente con 4 pestañas:
  * Mi nutricionista · Mi dieta · Diario de comidas · Seguimiento
  *
  * @author Iker Ríos Navarro
@@ -35,7 +35,7 @@ import java.util.Arrays;
 public class NutricionActivity extends PanelActivity {
 
     /**
-     * Momentos del día (en la base de datos se guardan en castellano, como en la web)
+     * Momentos del día (en la base de datos se guardan en castellano)
      */
     public static final String[] MOMENTOS = {"Desayuno", "Media mañana", "Comida", "Merienda", "Cena", "Otro"};
 

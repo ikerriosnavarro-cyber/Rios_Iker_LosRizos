@@ -5,7 +5,7 @@ import android.content.Context;
 import com.example.rios_iker_losrizos.R;
 
 /**
- * Las mismas validaciones que validacion.ts de la web.
+ * Validaciones de los campos de los formularios.
  * Cada método devuelve null si el dato está bien o el mensaje de error.
  *
  * @author Iker Ríos Navarro

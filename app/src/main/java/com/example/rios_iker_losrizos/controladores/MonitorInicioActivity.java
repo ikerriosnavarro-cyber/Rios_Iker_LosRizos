@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.Locale;
 
 /**
- * Inicio del monitor (routes/monitor.index.tsx)
+ * Inicio del monitor
  *
  * @author Iker Ríos Navarro
  * @version 1.0
@@ -46,7 +46,7 @@ public class MonitorInicioActivity extends PanelActivity {
                 if (proxima == null && k.horaInicio.compareTo(ahora) >= 0) proxima = k;
             }
         }
-        // Próxima hora libre (como en la web)
+        // Próxima hora libre
         String libre;
         if (proxima != null) {
             libre = getString(R.string.desde_hora, proxima.horaFin);

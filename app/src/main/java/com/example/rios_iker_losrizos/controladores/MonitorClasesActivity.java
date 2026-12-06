@@ -21,7 +21,7 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 import java.util.ArrayList;
 
 /**
- * Clases del monitor con la lista de alumnos y su asistencia (routes/monitor.clases.tsx)
+ * Clases del monitor con la lista de alumnos y su asistencia
  *
  * @author Iker Ríos Navarro
  * @version 1.0
@@ -109,7 +109,7 @@ public class MonitorClasesActivity extends ListaActivity {
     }
 
     /**
-     * Presente en naranja y Ausente en rojo cuando están marcados (como en la web)
+     * Presente en naranja y Ausente en rojo cuando están marcados
      */
     private void pintarAsistencia(Button presente, Button ausente, String estado) {
         boolean si = estado.equals("asistio"), no = estado.equals("no_asistio");

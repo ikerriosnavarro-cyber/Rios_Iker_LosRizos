@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pantalla de acceso (routes/index.tsx): foto del centro, formulario y cuentas de demostración -->
+<!-- Pantalla de acceso: foto del centro, formulario y cuentas de demostración -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto"

@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 
 /**
- * Alumnos inscritos en las clases del monitor (routes/monitor.alumnos.tsx)
+ * Alumnos inscritos en las clases del monitor
  *
  * @author Iker Ríos Navarro
  * @version 1.0

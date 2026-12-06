@@ -29,7 +29,6 @@ import org.json.JSONObject;
 
 /**
  * Todas las consultas a la base de datos (SELECT, INSERT, UPDATE y DELETE).
- * Es lo que en la web hacía store.tsx contra Supabase.
  * Los métodos que pueden fallar devuelven null si todo va bien o el texto del error.
  *
  * @author Iker Ríos Navarro
@@ -134,7 +133,7 @@ public class Consultas {
     // USUARIOS, LOGIN Y SESIÓN
     // ==================================================================
 
-    // El rol se lee de user_roles (como la función verificar_login de la web).
+    // El rol se lee de user_roles.
     // Solo pueden entrar los usuarios activos.
     private static final String SELECT_USUARIO = "SELECT u.id, u.email, u.password, "
             + "COALESCE((SELECT role FROM user_roles r WHERE r.user_id = u.id ORDER BY r.id DESC LIMIT 1), u.rol), "
@@ -322,7 +321,7 @@ public class Consultas {
                 new Object[]{usuarioId});
     }
 
-    // ---------- Sesión (tabla sesiones, 30 días como la web) ----------
+    // ---------- Sesión (tabla sesiones, dura 30 días) ----------
     /**
      * Crea una sesión de 30 días para no tener que volver a entrar.
      * @param usuarioId id del usuario que ha entrado
@@ -363,7 +362,7 @@ public class Consultas {
 
     // ---------- Recuperar contraseña (tabla recuperaciones) ----------
     /**
-     * Devuelve el token (lo que en la web iba en el enlace del correo) o null si el correo no existe
+     * Devuelve el token (el código que se manda por correo) o null si el correo no existe
      */
     public String crearRecuperacion(String email) {
         if (apiDisponible()) {
@@ -640,7 +639,7 @@ public class Consultas {
     }
 
     /**
-     * Registro público de nutricionistas (función registrar_nutricionista de la web)
+     * Registro público de nutricionistas
      */
     public String registrarNutricionista(Usuario u) {
         if (apiDisponible()) {
@@ -947,7 +946,7 @@ public class Consultas {
 
     /**
      * Guarda un horario. No deja poner al mismo monitor ni la misma sala en dos clases que se pisen
-     * (la web solo miraba la hora de inicio; aquí se mira todo el rato que dura la clase).
+     * (se mira todo el rato que dura la clase, no solo la hora de inicio).
      */
     public String guardarClase(Clase k) {
         if (remoto()) {
@@ -1022,7 +1021,7 @@ public class Consultas {
     }
 
     /**
-     * Las fechas de las clases son siempre las de la semana actual (como en la web).
+     * Las fechas de las clases son siempre las de la semana actual.
      * Cuando empieza una semana nueva, las reservas de la anterior pasan al historial.
      */
     public void actualizarSemana() {
@@ -1172,7 +1171,7 @@ public class Consultas {
         escribir().insert("reservas", null, v);
         notificar(usuarioDeCliente(clienteId), "Reserva confirmada",
                 "Tu reserva de " + k.actividad + " ha sido confirmada.", "exito");
-        // Aviso al monitor, como en los datos de la web
+        // Aviso al monitor
         int usuarioMonitor = numero("SELECT usuario_id FROM monitores WHERE id = ?", s(k.monitorId));
         Usuario cliente = buscarCliente(clienteId);
         if (cliente != null) {
@@ -1409,7 +1408,7 @@ public class Consultas {
     // ==================================================================
 
     /**
-     * 100 puntos por cada hora de clase reservada y ya terminada (función otorgar_puntos de la web).
+     * 100 puntos por cada hora de clase reservada y ya terminada.
      * Como reserva_id es UNIQUE en movimientos_puntos, una reserva nunca da puntos dos veces.
      */
     public void otorgarPuntos() {

@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 /**
- * Todas las reservas con filtros y cambio de estado (routes/admin.reservas.tsx)
+ * Todas las reservas con filtros y cambio de estado
  *
  * @author Iker Ríos Navarro
  * @version 1.0

@@ -9,7 +9,7 @@ import com.example.rios_iker_losrizos.utilidades.Utilidades;
 import java.util.ArrayList;
 
 /**
- * Horas libres y ocupadas del monitor (routes/monitor.disponibilidad.tsx)
+ * Horas libres y ocupadas del monitor
  *
  * @author Iker Ríos Navarro
  * @version 1.0
