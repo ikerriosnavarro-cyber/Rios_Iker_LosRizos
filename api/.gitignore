@@ -38,3 +38,6 @@ application-local.properties
 
 ### Clave del relé de correo (Apps Script) ###
 apps-script/SECRETO_LEEME.txt
+
+### Informes de cuelgues de Java ###
+hs_err_pid*.log

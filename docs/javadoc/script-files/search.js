@@ -6,57 +6,57 @@
  */
 "use strict";
 const messages = {
-    enterTerm: "Enter a search term",
-    noResult: "No results found",
-    oneResult: "Found one result",
-    manyResults: "Found {0} results",
-    loading: "Loading search index...",
-    searching: "Searching...",
-    redirecting: "Redirecting to first result...",
+    enterTerm: "Escribe lo que quieres buscar",
+    noResult: "No hay resultados",
+    oneResult: "Un resultado",
+    manyResults: "{0} resultados",
+    loading: "Cargando el índice de búsqueda...",
+    searching: "Buscando...",
+    redirecting: "Yendo al primer resultado...",
 }
 const categories = {
-    modules: "Modules",
-    packages: "Packages",
-    types: "Classes and Interfaces",
-    members: "Members",
-    searchTags: "Search Tags"
+    modules: "Módulos",
+    packages: "Paquetes",
+    types: "Clases e interfaces",
+    members: "Miembros",
+    searchTags: "Etiquetas"
 };
 // Localized element descriptors must match values in enum IndexItem.Kind.
 const itemDesc = [
     // Members
-    ["Enum constant in {0}"],
-    ["Variable in {0}"],
-    ["Static variable in {0}"],
-    ["Constructor for {0}"],
-    ["Element in {0}"],
-    ["Method in {0}"],
-    ["Static method in {0}"],
-    ["Record component of {0}"],
+    ["Constante de {0}"],
+    ["Atributo de {0}"],
+    ["Atributo estático de {0}"],
+    ["Constructor de {0}"],
+    ["Elemento de {0}"],
+    ["Método de {0}"],
+    ["Método estático de {0}"],
+    ["Componente de {0}"],
     // Types in upper and lower case
-    ["Annotation Interface", "annotation interface"],
-    ["Enum Class",           "enum class"],
-    ["Interface",      "interface"],
-    ["Record Class",    "record class"],
-    ["Class",          "class"],
-    ["Exception Class", "exception class"],
+    ["Anotación", "annotation interface"],
+    ["Enumerado",           "enum class"],
+    ["Interfaz",      "interface"],
+    ["Record",    "record class"],
+    ["Clase",          "class"],
+    ["Excepción", "exception class"],
     // Tags
-    ["Search tag in {0}"],
-    ["System property in {0}"],
-    ["Section in {0}"],
-    ["External specification in {0}"],
+    ["Etiqueta en {0}"],
+    ["Propiedad del sistema en {0}"],
+    ["Sección de {0}"],
+    ["Especificación externa en {0}"],
     // Other
-    ["Summary Page"],
+    ["Página de resumen"],
 ];
-const mbrDesc = "Member";
-const clsDesc = "Class"
-const pkgDesc = "Package";
-const mdlDesc = "Module";
+const mbrDesc = "Miembro";
+const clsDesc = "Clase"
+const pkgDesc = "Paquete";
+const mdlDesc = "Módulo";
 const pkgDescLower = "package";
 const mdlDescLower = "module";
-const tagDesc = "Search Tag";
+const tagDesc = "Etiqueta";
 const inDesc = "{0} in {1}";
-const descDesc = "Description";
-const linkLabel = "Go to search page";
+const descDesc = "Descripción";
+const linkLabel = "Ir a la página de búsqueda";
 const NO_MATCH = {};
 const MAX_RESULTS = 300;
 const UNICODE_LETTER = 0;
@@ -464,13 +464,13 @@ function getResultDescription(item) {
             var pkgName = checkUnnamed(item.indexItem.p, "");
             kind = itemDesc[item.indexItem.k || 12][0];
             if (!pkgName) {
-                // Handle "All Classes" summary page and unnamed package
+                // Handle "Todas las clases" summary page and unnamed package
                 return item.indexItem.k === "18" ? kind : kind + " " + item.indexItem.l;
             }
             return getEnclosingDescription(kind, pkgDescLower, pkgName);
         case "packages":
             if (item.indexItem.k === "18") {
-                return itemDesc[item.indexItem.k][0]; // "All Packages" summary page
+                return itemDesc[item.indexItem.k][0]; // "Todos los paquetes" summary page
             } else if (!item.indexItem.m) {
                 return pkgDesc + " " + item.indexItem.l;
             }

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?><!--
-   Sample data extraction rules file; uncomment and customize as necessary.
-   See https://developer.android.com/about/versions/12/backup-restore#xml-changes
-   for details.
+   Reglas de copia de seguridad para Android 12 o superior. Ahora no se usa ninguna regla:
+   se pueden descomentar y adaptar si hiciera falta.
+   Más información en https://developer.android.com/about/versions/12/backup-restore#xml-changes
 -->
 <data-extraction-rules>
     <cloud-backup>
-        <!-- TODO: Use <include> and <exclude> to control what is backed up.
+        <!-- Con <include> y <exclude> se elige qué se guarda en la copia de seguridad.
         <include .../>
         <exclude .../>
         -->

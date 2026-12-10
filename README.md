@@ -103,7 +103,7 @@ En la pantalla de login aparecen también y se rellenan solas al pulsar «Usar»
 - [Base de datos](docs/base_de_datos.md): las 24 tablas, relaciones, restricciones y datos de ejemplo.
 - [Explicación técnica](docs/explicacion_tecnica.md): cómo está hecha la app y por qué.
 - [API](docs/api.md): seguridad, rutas, despliegue en Render y correos.
-- [JavaDoc](docs/javadoc/index.html): documentación del código de la app.
+- [JavaDoc](docs/javadoc/index.html): documentación del código de la app. Para verlo, descarga el repo y abre docs/javadoc/index.html en el navegador (GitHub solo muestra el código HTML).
 
 ---
 
